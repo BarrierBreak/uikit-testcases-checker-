@@ -215,6 +215,20 @@ enum UIKitTestCasesScan {
         A11yScreen("Error suggestion Partial", AccessibleErrorSuggestionPartialViewController()),
         A11yScreen("Error suggestion Fail", AccessibleErrorSuggestionFailViewController()),
 
+        // Modal pass rules (BB40116 / BB40245), loading indicator pass (BB40065), live region (BB40103 / BB40104).
+        A11yScreen("Modal screen reader Pass", AccessibleModalScreenReaderPassViewController()),
+        A11yScreen("Modal screen reader Partial", AccessibleModalScreenReaderPartialViewController()),
+        A11yScreen("Modal screen reader Fail", AccessibleModalScreenReaderFailViewController()),
+        A11yScreen("Modal keyboard Pass", AccessibleModalKeyboardPassViewController()),
+        A11yScreen("Modal keyboard Partial", AccessibleModalKeyboardPartialViewController()),
+        A11yScreen("Modal keyboard Fail", AccessibleModalKeyboardFailViewController()),
+        A11yScreen("Loading contrast Pass", AccessibleLoadingContrastPassViewController()),
+        A11yScreen("Loading contrast Partial", AccessibleLoadingContrastPartialViewController()),
+        A11yScreen("Loading contrast Fail", AccessibleLoadingContrastFailViewController()),
+        A11yScreen("Live region Pass", AccessibleLiveRegionPassViewController()),
+        A11yScreen("Live region Partial", AccessibleLiveRegionPartialViewController()),
+        A11yScreen("Live region Fail", AccessibleLiveRegionFailViewController()),
+
         // Modal close — (BB40114 / BB40115).
         A11yScreen("Modal close Pass", AccessibleModalClosePassViewController()),
         A11yScreen("Modal close Partial", AccessibleModalClosePartialViewController()),

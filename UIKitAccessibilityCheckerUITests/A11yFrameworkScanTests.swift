@@ -426,6 +426,11 @@ final class A11yDemoScanTests: XCTestCase {
         static let adjustablePass = "Adjustable element exposes accessibilityValue"
         static let adjustableFail = "Adjustable element missing accessibilityValue"
         static let errorSuggestion = "Error message is accessible and includes a suggestion to fix it"
+        static let modalScreenReaderPass = "Modal dialog is accessible for screen reader users"                       // BB40116
+        static let modalKeyboardPass = "Modal contains keyboard-focusable controls — keyboard focus can be contained"  // BB40245
+        static let loadingContrastPass = "Loading indicator has sufficient contrast with its background"              // BB40065
+        static let liveRegionFail = "Live region not defined for dynamic content"                                      // BB40103
+        static let liveRegionPass = "Live region is defined for dynamic content"                                       // BB40104
     }
 
     private let allTitles: Set<String> = [
@@ -438,6 +443,8 @@ final class A11yDemoScanTests: XCTestCase {
         Title.focusOrderOk, Title.focusOrderCheck, Title.linkNotOperable, Title.controlNoFocus,
         Title.orientationCheck, Title.orientationLocked,
         Title.mapPass, Title.mapFail, Title.adjustablePass, Title.adjustableFail, Title.errorSuggestion,
+        Title.modalScreenReaderPass, Title.modalKeyboardPass, Title.loadingContrastPass,
+        Title.liveRegionFail, Title.liveRegionPass,
     ]
 
     /// "<status> <title>" for every row of the eleven rules, sorted, so a screen's whole
@@ -451,7 +458,9 @@ final class A11yDemoScanTests: XCTestCase {
                         "Modal": "modal", "TabControl": "tabControl", "ScreenTitle": "screenTitle",
                         "GestureKeyboard": "gestureKeyboard", "Autocomplete": "autocomplete", "ModalClose": "modalClose",
                         "LanguageChange": "languageChange", "FocusOrder": "focusOrder", "FocusOrderOverlap": "focusOrder", "KeyboardLink": "keyboard", "Orientation": "orientation",
-                        "Map": "map", "AdjustableValue": "adjustableValue", "ErrorSuggestion": "errorSuggestion"]
+                        "Map": "map", "AdjustableValue": "adjustableValue", "ErrorSuggestion": "errorSuggestion",
+                        "ModalScreenReader": "modalScreenReader", "ModalKeyboard": "modalKeyboard",
+                        "LoadingContrast": "nonTextContrast", "LiveRegion": "liveRegion"]
         // Longest stem first: "AccessibleModalClose…" also contains "AccessibleModal".
         return families.filter { screen.contains("Accessible\($0.key)") }
             .max { $0.key.count < $1.key.count }?.value
@@ -469,6 +478,69 @@ final class A11yDemoScanTests: XCTestCase {
         let expected = pairs.flatMap { Array(repeating: "\($0.1) \($0.2)", count: $0.0) }.sorted()
         XCTAssertEqual(try rows(screen, family: family, file: file, line: line), expected, file: file, line: line)
     }
+
+    // MARK: - Modal screen reader (BB40116), modal keyboard (BB40245), loading contrast (BB40065), live region (BB40103 / BB40104)
+    // Each screen is scanned in the family of the rule it demonstrates; the failing side of the two modal
+    // rules is read from family "modal".
+
+    func testAccessibleModalScreenReaderPassViewController() throws {
+        try expect([(2, "Pass", Title.modalScreenReaderPass)], screen: "AccessibleModalScreenReaderPassViewController")
+        try expect([], screen: "AccessibleModalScreenReaderPassViewController", family: "modal")
+    }
+
+    func testAccessibleModalScreenReaderPartialViewController() throws {
+        try expect([(1, "Pass", Title.modalScreenReaderPass)], screen: "AccessibleModalScreenReaderPartialViewController")
+        try expect([(1, "Fail", Title.modalInaccessible)], screen: "AccessibleModalScreenReaderPartialViewController", family: "modal")
+    }
+
+    func testAccessibleModalScreenReaderFailViewController() throws {
+        try expect([], screen: "AccessibleModalScreenReaderFailViewController")
+        try expect([(1, "Fail", Title.modalInaccessible)], screen: "AccessibleModalScreenReaderFailViewController", family: "modal")
+    }
+
+    func testAccessibleModalKeyboardPassViewController() throws {
+        try expect([(1, "Pass", Title.modalKeyboardPass)], screen: "AccessibleModalKeyboardPassViewController")
+        try expect([], screen: "AccessibleModalKeyboardPassViewController", family: "modal")
+    }
+
+    func testAccessibleModalKeyboardPartialViewController() throws {
+        try expect([(1, "Pass", Title.modalKeyboardPass)], screen: "AccessibleModalKeyboardPartialViewController")
+        try expect([(1, "Fail", Title.modalNoControls), (1, "Fail", Title.modalInaccessible)],
+                   screen: "AccessibleModalKeyboardPartialViewController", family: "modal")
+    }
+
+    func testAccessibleModalKeyboardFailViewController() throws {
+        try expect([], screen: "AccessibleModalKeyboardFailViewController")
+        try expect([(1, "Fail", Title.modalNoControls), (1, "Fail", Title.modalInaccessible)],
+                   screen: "AccessibleModalKeyboardFailViewController", family: "modal")
+    }
+
+    func testAccessibleLoadingContrastPassViewController() throws {
+        try expect([(2, "Pass", Title.loadingContrastPass)], screen: "AccessibleLoadingContrastPassViewController")
+    }
+
+    func testAccessibleLoadingContrastPartialViewController() throws {
+        try expect([(1, "Fail", Title.loadingContrast), (1, "Pass", Title.loadingContrastPass)],
+                   screen: "AccessibleLoadingContrastPartialViewController")
+    }
+
+    func testAccessibleLoadingContrastFailViewController() throws {
+        try expect([(2, "Fail", Title.loadingContrast)], screen: "AccessibleLoadingContrastFailViewController")
+    }
+
+    func testAccessibleLiveRegionPassViewController() throws {
+        try expect([(2, "Pass", Title.liveRegionPass)], screen: "AccessibleLiveRegionPassViewController")
+    }
+
+    func testAccessibleLiveRegionPartialViewController() throws {
+        try expect([(1, "Pass", Title.liveRegionPass), (1, "Fail", Title.liveRegionFail)],
+                   screen: "AccessibleLiveRegionPartialViewController")
+    }
+
+    func testAccessibleLiveRegionFailViewController() throws {
+        try expect([(2, "Fail", Title.liveRegionFail)], screen: "AccessibleLiveRegionFailViewController")
+    }
+
 
     // MARK: - Map text alternative (BB40140 / BB40141)
 
@@ -645,11 +717,11 @@ final class A11yDemoScanTests: XCTestCase {
     // Non-text contrast
 
     func testAccessibleNonTextContrastPassViewController() throws {
-        try expect([], screen: "AccessibleNonTextContrastPassViewController")
+        try expect([(2, "Pass", Title.loadingContrastPass)], screen: "AccessibleNonTextContrastPassViewController")
     }
 
     func testAccessibleNonTextContrastPartialViewController() throws {
-        try expect([(1, "Fail", Title.loadingContrast), (1, "Fail", Title.nonTextContrast)], screen: "AccessibleNonTextContrastPartialViewController")
+        try expect([(1, "Fail", Title.loadingContrast), (1, "Pass", Title.loadingContrastPass), (1, "Fail", Title.nonTextContrast)], screen: "AccessibleNonTextContrastPartialViewController")
     }
 
     func testAccessibleNonTextContrastFailViewController() throws {

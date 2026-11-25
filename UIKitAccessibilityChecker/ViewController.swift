@@ -141,6 +141,18 @@ class ViewController: UIViewController {
     private let newErrorSuggestionPassButton = UIButton(type: .system)
     private let newErrorSuggestionPartialButton = UIButton(type: .system)
     private let newErrorSuggestionFailButton = UIButton(type: .system)
+    private let newModalScreenReaderPassButton = UIButton(type: .system)
+    private let newModalScreenReaderPartialButton = UIButton(type: .system)
+    private let newModalScreenReaderFailButton = UIButton(type: .system)
+    private let newModalKeyboardPassButton = UIButton(type: .system)
+    private let newModalKeyboardPartialButton = UIButton(type: .system)
+    private let newModalKeyboardFailButton = UIButton(type: .system)
+    private let newLoadingContrastPassButton = UIButton(type: .system)
+    private let newLoadingContrastPartialButton = UIButton(type: .system)
+    private let newLoadingContrastFailButton = UIButton(type: .system)
+    private let newLiveRegionPassButton = UIButton(type: .system)
+    private let newLiveRegionPartialButton = UIButton(type: .system)
+    private let newLiveRegionFailButton = UIButton(type: .system)
     private let newModalClosePassButton = UIButton(type: .system)
     private let newModalClosePartialButton = UIButton(type: .system)
     private let newModalCloseFailButton = UIButton(type: .system)
@@ -290,6 +302,18 @@ class ViewController: UIViewController {
         newErrorSuggestionPassButton.accessibilityLabel = "Accessibility-ErrorSuggestion-Pass"
         newErrorSuggestionPartialButton.accessibilityLabel = "Accessibility-ErrorSuggestion-Partial"
         newErrorSuggestionFailButton.accessibilityLabel = "Accessibility-ErrorSuggestion-Fail"
+        newModalScreenReaderPassButton.accessibilityLabel = "Accessibility-ModalScreenReader-Pass"
+        newModalScreenReaderPartialButton.accessibilityLabel = "Accessibility-ModalScreenReader-Partial"
+        newModalScreenReaderFailButton.accessibilityLabel = "Accessibility-ModalScreenReader-Fail"
+        newModalKeyboardPassButton.accessibilityLabel = "Accessibility-ModalKeyboard-Pass"
+        newModalKeyboardPartialButton.accessibilityLabel = "Accessibility-ModalKeyboard-Partial"
+        newModalKeyboardFailButton.accessibilityLabel = "Accessibility-ModalKeyboard-Fail"
+        newLoadingContrastPassButton.accessibilityLabel = "Accessibility-LoadingContrast-Pass"
+        newLoadingContrastPartialButton.accessibilityLabel = "Accessibility-LoadingContrast-Partial"
+        newLoadingContrastFailButton.accessibilityLabel = "Accessibility-LoadingContrast-Fail"
+        newLiveRegionPassButton.accessibilityLabel = "Accessibility-LiveRegion-Pass"
+        newLiveRegionPartialButton.accessibilityLabel = "Accessibility-LiveRegion-Partial"
+        newLiveRegionFailButton.accessibilityLabel = "Accessibility-LiveRegion-Fail"
         newModalClosePassButton.accessibilityLabel = "Accessibility-ModalClose-Pass"
         newModalClosePartialButton.accessibilityLabel = "Accessibility-ModalClose-Partial"
         newModalCloseFailButton.accessibilityLabel = "Accessibility-ModalClose-Fail"
@@ -448,6 +472,18 @@ class ViewController: UIViewController {
         configureButton(newErrorSuggestionPassButton, title: "Accessibility-ErrorSuggestion-Pass", action: #selector(openErrorSuggestionPassScreen))
         configureButton(newErrorSuggestionPartialButton, title: "Accessibility-ErrorSuggestion-Partial", action: #selector(openErrorSuggestionPartialScreen))
         configureButton(newErrorSuggestionFailButton, title: "Accessibility-ErrorSuggestion-Fail", action: #selector(openErrorSuggestionFailScreen))
+        configureButton(newModalScreenReaderPassButton, title: "Accessibility-ModalScreenReader-Pass", action: #selector(openModalScreenReaderPassScreen))
+        configureButton(newModalScreenReaderPartialButton, title: "Accessibility-ModalScreenReader-Partial", action: #selector(openModalScreenReaderPartialScreen))
+        configureButton(newModalScreenReaderFailButton, title: "Accessibility-ModalScreenReader-Fail", action: #selector(openModalScreenReaderFailScreen))
+        configureButton(newModalKeyboardPassButton, title: "Accessibility-ModalKeyboard-Pass", action: #selector(openModalKeyboardPassScreen))
+        configureButton(newModalKeyboardPartialButton, title: "Accessibility-ModalKeyboard-Partial", action: #selector(openModalKeyboardPartialScreen))
+        configureButton(newModalKeyboardFailButton, title: "Accessibility-ModalKeyboard-Fail", action: #selector(openModalKeyboardFailScreen))
+        configureButton(newLoadingContrastPassButton, title: "Accessibility-LoadingContrast-Pass", action: #selector(openLoadingContrastPassScreen))
+        configureButton(newLoadingContrastPartialButton, title: "Accessibility-LoadingContrast-Partial", action: #selector(openLoadingContrastPartialScreen))
+        configureButton(newLoadingContrastFailButton, title: "Accessibility-LoadingContrast-Fail", action: #selector(openLoadingContrastFailScreen))
+        configureButton(newLiveRegionPassButton, title: "Accessibility-LiveRegion-Pass", action: #selector(openLiveRegionPassScreen))
+        configureButton(newLiveRegionPartialButton, title: "Accessibility-LiveRegion-Partial", action: #selector(openLiveRegionPartialScreen))
+        configureButton(newLiveRegionFailButton, title: "Accessibility-LiveRegion-Fail", action: #selector(openLiveRegionFailScreen))
         configureButton(newModalClosePassButton, title: "Accessibility-ModalClose-Pass", action: #selector(openModalClosePassScreen))
         configureButton(newModalClosePartialButton, title: "Accessibility-ModalClose-Partial", action: #selector(openModalClosePartialScreen))
         configureButton(newModalCloseFailButton, title: "Accessibility-ModalClose-Fail", action: #selector(openModalCloseFailScreen))
@@ -517,6 +553,10 @@ class ViewController: UIViewController {
             newMapPassButton, newMapPartialButton, newMapFailButton,
             newAdjustableValuePassButton, newAdjustableValuePartialButton, newAdjustableValueFailButton,
             newErrorSuggestionPassButton, newErrorSuggestionPartialButton, newErrorSuggestionFailButton,
+            newModalScreenReaderPassButton, newModalScreenReaderPartialButton, newModalScreenReaderFailButton,
+            newModalKeyboardPassButton, newModalKeyboardPartialButton, newModalKeyboardFailButton,
+            newLoadingContrastPassButton, newLoadingContrastPartialButton, newLoadingContrastFailButton,
+            newLiveRegionPassButton, newLiveRegionPartialButton, newLiveRegionFailButton,
             newModalClosePassButton, newModalClosePartialButton, newModalCloseFailButton,
             newLanguageChangePassButton, newLanguageChangePartialButton, newLanguageChangeFailButton,
             newFocusOrderPassButton, newFocusOrderPartialButton, newFocusOrderFailButton,
@@ -943,6 +983,54 @@ class ViewController: UIViewController {
 
     @objc private func openErrorSuggestionFailScreen() {
         navigationController?.pushViewController(AccessibleErrorSuggestionFailViewController(), animated: true)
+    }
+
+    @objc private func openModalScreenReaderPassScreen() {
+        navigationController?.pushViewController(AccessibleModalScreenReaderPassViewController(), animated: true)
+    }
+
+    @objc private func openModalScreenReaderPartialScreen() {
+        navigationController?.pushViewController(AccessibleModalScreenReaderPartialViewController(), animated: true)
+    }
+
+    @objc private func openModalScreenReaderFailScreen() {
+        navigationController?.pushViewController(AccessibleModalScreenReaderFailViewController(), animated: true)
+    }
+
+    @objc private func openModalKeyboardPassScreen() {
+        navigationController?.pushViewController(AccessibleModalKeyboardPassViewController(), animated: true)
+    }
+
+    @objc private func openModalKeyboardPartialScreen() {
+        navigationController?.pushViewController(AccessibleModalKeyboardPartialViewController(), animated: true)
+    }
+
+    @objc private func openModalKeyboardFailScreen() {
+        navigationController?.pushViewController(AccessibleModalKeyboardFailViewController(), animated: true)
+    }
+
+    @objc private func openLoadingContrastPassScreen() {
+        navigationController?.pushViewController(AccessibleLoadingContrastPassViewController(), animated: true)
+    }
+
+    @objc private func openLoadingContrastPartialScreen() {
+        navigationController?.pushViewController(AccessibleLoadingContrastPartialViewController(), animated: true)
+    }
+
+    @objc private func openLoadingContrastFailScreen() {
+        navigationController?.pushViewController(AccessibleLoadingContrastFailViewController(), animated: true)
+    }
+
+    @objc private func openLiveRegionPassScreen() {
+        navigationController?.pushViewController(AccessibleLiveRegionPassViewController(), animated: true)
+    }
+
+    @objc private func openLiveRegionPartialScreen() {
+        navigationController?.pushViewController(AccessibleLiveRegionPartialViewController(), animated: true)
+    }
+
+    @objc private func openLiveRegionFailScreen() {
+        navigationController?.pushViewController(AccessibleLiveRegionFailViewController(), animated: true)
     }
 
     @objc private func openModalClosePassScreen() {
