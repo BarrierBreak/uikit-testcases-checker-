@@ -1,0 +1,15 @@
+{
+  "originHash" : "c687b735b118cb62e5fcb41966bb1132b8ad299533bc16226503346db9965b26",
+  "pins" : [
+    {
+      "identity" : "a11yinspect-ios-spm",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/BarrierBreak/A11yInspect-iOS-SPM",
+      "state" : {
+        "revision" : "f8e404c945dbb20d3b68f09aec49df0e67534662",
+        "version" : "1.2.1"
+      }
+    }
+  ],
+  "version" : 3
+}

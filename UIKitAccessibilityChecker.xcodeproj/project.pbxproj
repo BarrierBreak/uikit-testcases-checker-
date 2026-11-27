@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		04F7C09D30B93741009C3E18 /* A11yInspect_Accessibility_Framework in Frameworks */ = {isa = PBXBuildFile; productRef = 04F7C09C30B93741009C3E18 /* A11yInspect_Accessibility_Framework */; };
 		BB1000000000000000000002 /* A11yInspectTestCases.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = BB1000000000000000000001 /* A11yInspectTestCases.xcframework */; };
 		BB1000000000000000000003 /* A11yInspectTestCases.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = BB1000000000000000000001 /* A11yInspectTestCases.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
@@ -72,6 +73,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				04F7C09D30B93741009C3E18 /* A11yInspect_Accessibility_Framework in Frameworks */,
 				BB1000000000000000000002 /* A11yInspectTestCases.xcframework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -126,6 +128,9 @@
 				6A45E623301C8535005E5422 /* UIKitAccessibilityChecker */,
 			);
 			name = UIKitAccessibilityChecker;
+			packageProductDependencies = (
+				04F7C09C30B93741009C3E18 /* A11yInspect_Accessibility_Framework */,
+			);
 			productName = UIKitAccessibilityChecker;
 			productReference = 6A45E621301C8535005E5422 /* UIKitAccessibilityChecker.app */;
 			productType = "com.apple.product-type.application";
@@ -179,6 +184,9 @@
 			);
 			mainGroup = 6A45E618301C8535005E5422;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				04F7C09930B93741009C3E18 /* XCRemoteSwiftPackageReference "A11yInspect-iOS-SPM" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 6A45E622301C8535005E5422 /* Products */;
 			projectDirPath = "";
@@ -525,6 +533,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		04F7C09930B93741009C3E18 /* XCRemoteSwiftPackageReference "A11yInspect-iOS-SPM" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/BarrierBreak/A11yInspect-iOS-SPM";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.2.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		04F7C09C30B93741009C3E18 /* A11yInspect_Accessibility_Framework */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 04F7C09930B93741009C3E18 /* XCRemoteSwiftPackageReference "A11yInspect-iOS-SPM" */;
+			productName = A11yInspect_Accessibility_Framework;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 6A45E619301C8535005E5422 /* Project object */;
 }
