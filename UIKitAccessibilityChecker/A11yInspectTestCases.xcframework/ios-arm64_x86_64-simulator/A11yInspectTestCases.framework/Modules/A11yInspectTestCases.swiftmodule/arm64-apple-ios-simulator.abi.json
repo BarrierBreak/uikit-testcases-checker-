@@ -8059,6 +8059,58 @@
               "AccessControl"
             ],
             "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Var",
+            "name": "authFailedPrefix",
+            "printedName": "authFailedPrefix",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:20A11yInspectTestCases0A12ScanReporterC16authFailedPrefixSSvpZ",
+            "mangledName": "$s20A11yInspectTestCases0A12ScanReporterC16authFailedPrefixSSvpZ",
+            "moduleName": "A11yInspectTestCases",
+            "static": true,
+            "declAttributes": [
+              "HasInitialValue",
+              "Final",
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:20A11yInspectTestCases0A12ScanReporterC16authFailedPrefixSSvgZ",
+                "mangledName": "$s20A11yInspectTestCases0A12ScanReporterC16authFailedPrefixSSvgZ",
+                "moduleName": "A11yInspectTestCases",
+                "static": true,
+                "implicit": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "get"
+              }
+            ]
           }
         ],
         "declKind": "Class",
@@ -19658,14 +19710,21 @@
     {
       "filePath": "\/Users\/azharuddhin\/Desktop\/BB Work\/XCtestcases\/framework\/Untitled\/A11yInspectTestCases\/A11yInspectTestCases\/AccessibilityWorkflow\/LiveRegionWorkflow.swift",
       "kind": "StringLiteral",
-      "offset": 566,
-      "length": 97,
-      "value": "\"\\b(loading|errors?|success|successful|successfully|saved|updated|failed|complete|completed)\\b\""
+      "offset": 579,
+      "length": 147,
+      "value": "\"\\b(loading|errors?|success|successful|successfully|saved|updated|failed|failure|complete|completed|uploaded|downloaded|synced|sent|submitted)\\b\""
+    },
+    {
+      "filePath": "\/Users\/azharuddhin\/Desktop\/BB Work\/XCtestcases\/framework\/Untitled\/A11yInspectTestCases\/A11yInspectTestCases\/AccessibilityWorkflow\/LiveRegionWorkflow.swift",
+      "kind": "StringLiteral",
+      "offset": 1035,
+      "length": 155,
+      "value": "\"\\b(starting|started|uploading|downloading|saving|sending|processing|syncing|connecting|refreshing|retrying|searching|installing|updating|in progress)\\b\""
     },
     {
       "filePath": "\/Users\/azharuddhin\/Desktop\/BB Work\/XCtestcases\/framework\/Untitled\/A11yInspectTestCases\/A11yInspectTestCases\/AccessibilityWorkflow\/LiveRegionWorkflow.swift",
       "kind": "IntegerLiteral",
-      "offset": 886,
+      "offset": 1413,
       "length": 1,
       "value": "7"
     },
@@ -20587,6 +20646,13 @@
       "value": "[]"
     },
     {
+      "filePath": "\/Users\/azharuddhin\/Desktop\/BB Work\/XCtestcases\/framework\/Untitled\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yScanReporter.swift",
+      "kind": "StringLiteral",
+      "offset": 29166,
+      "length": 27,
+      "value": "\"A11YINSPECT_AUTH_FAILED: \""
+    },
+    {
       "filePath": "\/Users\/azharuddhin\/Desktop\/BB Work\/XCtestcases\/framework\/Untitled\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11ySourceIndex.swift",
       "kind": "Dictionary",
       "offset": 2980,
@@ -20639,8 +20705,8 @@
       "filePath": "\/Users\/azharuddhin\/Desktop\/BB Work\/XCtestcases\/framework\/Untitled\/A11yInspectTestCases\/A11yInspectTestCases\/ViewController\/FrameworkAuth.swift",
       "kind": "StringLiteral",
       "offset": 779,
-      "length": 67,
-      "value": "\"https:\/\/a11ynow-backend-api-dev.barrierbreak.net\/nonAuthExtension\""
+      "length": 65,
+      "value": "\"https:\/\/a11ynowbackend-api-v2.barrierbreak.net\/nonAuthExtension\""
     },
     {
       "filePath": "\/Users\/azharuddhin\/Desktop\/BB Work\/XCtestcases\/framework\/Untitled\/A11yInspectTestCases\/A11yInspectTestCases\/ViewController\/FrameworkAuth.swift",
@@ -20687,28 +20753,28 @@
     {
       "filePath": "\/Users\/azharuddhin\/Desktop\/BB Work\/XCtestcases\/framework\/Untitled\/A11yInspectTestCases\/A11yInspectTestCases\/AccessibilityFloatingButton.swift",
       "kind": "StringLiteral",
-      "offset": 35912,
+      "offset": 35674,
       "length": 31,
       "value": "\"accessibilityCleanupRequested\""
     },
     {
       "filePath": "\/Users\/azharuddhin\/Desktop\/BB Work\/XCtestcases\/framework\/Untitled\/A11yInspectTestCases\/A11yInspectTestCases\/AccessibilityFloatingButton.swift",
       "kind": "StringLiteral",
-      "offset": 36012,
+      "offset": 35774,
       "length": 33,
       "value": "\"accessibilityPopupShouldDismiss\""
     },
     {
       "filePath": "\/Users\/azharuddhin\/Desktop\/BB Work\/XCtestcases\/framework\/Untitled\/A11yInspectTestCases\/A11yInspectTestCases\/AccessibilityFloatingButton.swift",
       "kind": "BooleanLiteral",
-      "offset": 36270,
+      "offset": 36032,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/azharuddhin\/Desktop\/BB Work\/XCtestcases\/framework\/Untitled\/A11yInspectTestCases\/A11yInspectTestCases\/AccessibilityFloatingButton.swift",
       "kind": "StringLiteral",
-      "offset": 39406,
+      "offset": 39168,
       "length": 47,
       "value": "\"com.barrierbreak.a11y.viewControllerDidAppear\""
     },

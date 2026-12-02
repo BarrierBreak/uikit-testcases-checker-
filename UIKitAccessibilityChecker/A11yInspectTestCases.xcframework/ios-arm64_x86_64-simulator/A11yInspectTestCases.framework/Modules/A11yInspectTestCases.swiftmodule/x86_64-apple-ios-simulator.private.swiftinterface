@@ -195,6 +195,7 @@ public enum A11yRuleSet {
   final public func reset()
   final public func formatted() -> Swift::String
   final public func writeSummary()
+  public static let authFailedPrefix: Swift::String
   @objc deinit
 }
 @_hasMissingDesignatedInitializers public class AccessibilityDatabase {

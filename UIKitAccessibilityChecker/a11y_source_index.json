@@ -2374,6 +2374,113 @@
       ]
     },
     {
+      "type": "AccessibleLiveRegionAutoUpdateFailViewController",
+      "file": "AccessibleLiveRegionAutoUpdateFailViewController.swift",
+      "elements": [
+        {
+          "line": 14,
+          "kind": "UILabel",
+          "label": "Upload starting\u2026",
+          "property": "statusLabel",
+          "ordinal": 0
+        }
+      ]
+    },
+    {
+      "type": "AccessibleLiveRegionSpinnerFailViewController",
+      "file": "AccessibleLiveRegionSpinnerFailViewController.swift",
+      "elements": [
+        {
+          "line": 23,
+          "kind": "UIActivityIndicatorView",
+          "label": "",
+          "property": "spinner",
+          "ordinal": 0
+        },
+        {
+          "line": 24,
+          "kind": "UILabel",
+          "label": "Account balance: \u20b912,450\\nLast payment: 28 Nov",
+          "property": "detailsLabel",
+          "ordinal": 0
+        },
+        {
+          "line": 43,
+          "kind": "UIStackView",
+          "label": "",
+          "property": "stack",
+          "ordinal": 0
+        },
+        {
+          "line": 87,
+          "kind": "DispatchWorkItem",
+          "label": "",
+          "property": "work",
+          "ordinal": 0
+        }
+      ]
+    },
+    {
+      "type": "AccessibleLoadingContrastFailViewController",
+      "file": "AccessibleLoadingContrastFailViewController.swift",
+      "elements": [
+        {
+          "line": 16,
+          "kind": "UIActivityIndicatorView",
+          "label": "",
+          "property": "spinner",
+          "ordinal": 0
+        },
+        {
+          "line": 24,
+          "kind": "UIProgressView",
+          "label": "",
+          "property": "bar",
+          "ordinal": 0
+        }
+      ]
+    },
+    {
+      "type": "AccessibleLoadingContrastPartialViewController",
+      "file": "AccessibleLoadingContrastPartialViewController.swift",
+      "elements": [
+        {
+          "line": 16,
+          "kind": "UIActivityIndicatorView",
+          "label": "",
+          "property": "spinner",
+          "ordinal": 0
+        },
+        {
+          "line": 24,
+          "kind": "UIProgressView",
+          "label": "",
+          "property": "bar",
+          "ordinal": 0
+        }
+      ]
+    },
+    {
+      "type": "AccessibleLoadingContrastPassViewController",
+      "file": "AccessibleLoadingContrastPassViewController.swift",
+      "elements": [
+        {
+          "line": 16,
+          "kind": "UIActivityIndicatorView",
+          "label": "",
+          "property": "spinner",
+          "ordinal": 0
+        },
+        {
+          "line": 24,
+          "kind": "UIProgressView",
+          "label": "",
+          "property": "bar",
+          "ordinal": 0
+        }
+      ]
+    },
+    {
       "type": "AccessibleModalCloseFailViewController",
       "file": "AccessibleModalCloseFailViewController.swift",
       "elements": [
@@ -4306,21 +4413,21 @@
           "ordinal": 0
         },
         {
-          "line": 178,
+          "line": 179,
           "kind": "UILabel",
           "label": "",
           "property": "label",
           "ordinal": 1
         },
         {
-          "line": 181,
+          "line": 182,
           "kind": "UIStackView",
           "label": "",
           "property": "container",
           "ordinal": 1
         },
         {
-          "line": 189,
+          "line": 190,
           "kind": "UIStackView",
           "label": "",
           "property": "stack",
@@ -7030,6 +7137,47 @@
       ]
     },
     {
+      "type": "NewRuleScreen",
+      "file": "ModalAndStatusSupport.swift",
+      "elements": [
+        {
+          "line": 19,
+          "kind": "UILabel",
+          "label": "",
+          "property": "title",
+          "ordinal": 0
+        },
+        {
+          "line": 22,
+          "kind": "UILabel",
+          "label": "",
+          "property": "body",
+          "ordinal": 1
+        },
+        {
+          "line": 27,
+          "kind": "UIButton",
+          "label": "",
+          "property": "button",
+          "ordinal": 0
+        },
+        {
+          "line": 37,
+          "kind": "UILabel",
+          "label": "",
+          "property": "label",
+          "ordinal": 2
+        },
+        {
+          "line": 46,
+          "kind": "UILabel",
+          "label": "",
+          "property": "label",
+          "ordinal": 3
+        }
+      ]
+    },
+    {
       "type": "OperableLinkView",
       "file": "KeyboardLinkDemoViewController.swift",
       "elements": [
@@ -7375,6 +7523,18 @@
           "kind": "UILabel",
           "label": "",
           "property": "label",
+          "ordinal": 0
+        }
+      ]
+    },
+    {
+      "type": "SceneDelegate",
+      "file": "SceneDelegate.swift",
+      "elements": [
+        {
+          "line": 121,
+          "kind": "AccessibilityFloatingButton",
+          "label": "",
           "ordinal": 0
         }
       ]
@@ -8237,201 +8397,285 @@
         {
           "line": 144,
           "kind": "UIButton",
-          "label": "Accessibility-ModalClose-Pass",
-          "property": "newModalClosePassButton",
+          "label": "Accessibility-ModalScreenReader-Pass",
+          "property": "newModalScreenReaderPassButton",
           "ordinal": 114
         },
         {
           "line": 145,
           "kind": "UIButton",
-          "label": "Accessibility-ModalClose-Partial",
-          "property": "newModalClosePartialButton",
+          "label": "Accessibility-ModalScreenReader-Partial",
+          "property": "newModalScreenReaderPartialButton",
           "ordinal": 115
         },
         {
           "line": 146,
           "kind": "UIButton",
-          "label": "Accessibility-ModalClose-Fail",
-          "property": "newModalCloseFailButton",
+          "label": "Accessibility-ModalScreenReader-Fail",
+          "property": "newModalScreenReaderFailButton",
           "ordinal": 116
         },
         {
           "line": 147,
           "kind": "UIButton",
-          "label": "Accessibility-LanguageChange-Pass",
-          "property": "newLanguageChangePassButton",
+          "label": "Accessibility-ModalKeyboard-Pass",
+          "property": "newModalKeyboardPassButton",
           "ordinal": 117
         },
         {
           "line": 148,
           "kind": "UIButton",
-          "label": "Accessibility-LanguageChange-Partial",
-          "property": "newLanguageChangePartialButton",
+          "label": "Accessibility-ModalKeyboard-Partial",
+          "property": "newModalKeyboardPartialButton",
           "ordinal": 118
         },
         {
           "line": 149,
           "kind": "UIButton",
-          "label": "Accessibility-LanguageChange-Fail",
-          "property": "newLanguageChangeFailButton",
+          "label": "Accessibility-ModalKeyboard-Fail",
+          "property": "newModalKeyboardFailButton",
           "ordinal": 119
         },
         {
           "line": 150,
           "kind": "UIButton",
-          "label": "Accessibility-FocusOrder-Pass",
-          "property": "newFocusOrderPassButton",
+          "label": "Accessibility-LoadingContrast-Pass",
+          "property": "newLoadingContrastPassButton",
           "ordinal": 120
         },
         {
           "line": 151,
           "kind": "UIButton",
-          "label": "Accessibility-FocusOrder-Partial",
-          "property": "newFocusOrderPartialButton",
+          "label": "Accessibility-LoadingContrast-Partial",
+          "property": "newLoadingContrastPartialButton",
           "ordinal": 121
         },
         {
           "line": 152,
           "kind": "UIButton",
-          "label": "Accessibility-FocusOrder-Fail",
-          "property": "newFocusOrderFailButton",
+          "label": "Accessibility-LoadingContrast-Fail",
+          "property": "newLoadingContrastFailButton",
           "ordinal": 122
         },
         {
           "line": 153,
           "kind": "UIButton",
-          "label": "Accessibility-TouchEvent-Pass",
-          "property": "newTouchEventPassButton",
+          "label": "Accessibility-LiveRegion-Pass",
+          "property": "newLiveRegionPassButton",
           "ordinal": 123
         },
         {
           "line": 154,
           "kind": "UIButton",
-          "label": "Accessibility-TouchEvent-Partial",
-          "property": "newTouchEventPartialButton",
+          "label": "Accessibility-LiveRegion-Partial",
+          "property": "newLiveRegionPartialButton",
           "ordinal": 124
         },
         {
           "line": 155,
           "kind": "UIButton",
-          "label": "Accessibility-TouchEvent-Fail",
-          "property": "newTouchEventFailButton",
+          "label": "Accessibility-LiveRegion-Fail",
+          "property": "newLiveRegionFailButton",
           "ordinal": 125
         },
         {
           "line": 156,
           "kind": "UIButton",
-          "label": "Accessibility-ReadingOrder-Pass",
-          "property": "readingOrderPassButton",
+          "label": "Accessibility-ModalClose-Pass",
+          "property": "newModalClosePassButton",
           "ordinal": 126
         },
         {
           "line": 157,
           "kind": "UIButton",
-          "label": "Accessibility-ReadingOrder-Partial",
-          "property": "readingOrderPartialButton",
+          "label": "Accessibility-ModalClose-Partial",
+          "property": "newModalClosePartialButton",
           "ordinal": 127
         },
         {
           "line": 158,
           "kind": "UIButton",
-          "label": "Accessibility-ReadingOrder-Fail",
-          "property": "readingOrderFailButton",
+          "label": "Accessibility-ModalClose-Fail",
+          "property": "newModalCloseFailButton",
           "ordinal": 128
         },
         {
           "line": 159,
           "kind": "UIButton",
-          "label": "Accessibility-Focus-Pass",
-          "property": "focusPassButton",
+          "label": "Accessibility-LanguageChange-Pass",
+          "property": "newLanguageChangePassButton",
           "ordinal": 129
         },
         {
           "line": 160,
           "kind": "UIButton",
-          "label": "Accessibility-Focus-Partial",
-          "property": "focusPartialButton",
+          "label": "Accessibility-LanguageChange-Partial",
+          "property": "newLanguageChangePartialButton",
           "ordinal": 130
         },
         {
           "line": 161,
           "kind": "UIButton",
-          "label": "Accessibility-Focus-Fail",
-          "property": "focusFailButton",
+          "label": "Accessibility-LanguageChange-Fail",
+          "property": "newLanguageChangeFailButton",
           "ordinal": 131
         },
         {
           "line": 162,
           "kind": "UIButton",
-          "label": "Accessibility-Link-Pass",
-          "property": "linkPassButton",
+          "label": "Accessibility-FocusOrder-Pass",
+          "property": "newFocusOrderPassButton",
           "ordinal": 132
         },
         {
           "line": 163,
           "kind": "UIButton",
-          "label": "Accessibility-Link-Partial",
-          "property": "linkPartialButton",
+          "label": "Accessibility-FocusOrder-Partial",
+          "property": "newFocusOrderPartialButton",
           "ordinal": 133
         },
         {
           "line": 164,
           "kind": "UIButton",
-          "label": "Accessibility-Link-Fail",
-          "property": "linkFailButton",
+          "label": "Accessibility-FocusOrder-Fail",
+          "property": "newFocusOrderFailButton",
           "ordinal": 134
+        },
+        {
+          "line": 165,
+          "kind": "UIButton",
+          "label": "Accessibility-TouchEvent-Pass",
+          "property": "newTouchEventPassButton",
+          "ordinal": 135
         },
         {
           "line": 166,
           "kind": "UIButton",
-          "label": "Accessibility-TextContrast-Pass",
-          "property": "textContrastPassButton",
-          "ordinal": 135
+          "label": "Accessibility-TouchEvent-Partial",
+          "property": "newTouchEventPartialButton",
+          "ordinal": 136
         },
         {
           "line": 167,
           "kind": "UIButton",
-          "label": "Accessibility-TextContrast-Partial",
-          "property": "textContrastPartialButton",
-          "ordinal": 136
+          "label": "Accessibility-TouchEvent-Fail",
+          "property": "newTouchEventFailButton",
+          "ordinal": 137
         },
         {
           "line": 168,
           "kind": "UIButton",
-          "label": "Accessibility-TextContrast-Fail",
-          "property": "textContrastFailButton",
-          "ordinal": 137
+          "label": "Accessibility-ReadingOrder-Pass",
+          "property": "readingOrderPassButton",
+          "ordinal": 138
+        },
+        {
+          "line": 169,
+          "kind": "UIButton",
+          "label": "Accessibility-ReadingOrder-Partial",
+          "property": "readingOrderPartialButton",
+          "ordinal": 139
         },
         {
           "line": 170,
           "kind": "UIButton",
-          "label": "Accessibility-CompositedContrast-Pass",
-          "property": "compositedContrastPassButton",
-          "ordinal": 138
+          "label": "Accessibility-ReadingOrder-Fail",
+          "property": "readingOrderFailButton",
+          "ordinal": 140
         },
         {
           "line": 171,
           "kind": "UIButton",
-          "label": "Accessibility-CompositedContrast-Partial",
-          "property": "compositedContrastPartialButton",
-          "ordinal": 139
+          "label": "Accessibility-Focus-Pass",
+          "property": "focusPassButton",
+          "ordinal": 141
         },
         {
           "line": 172,
           "kind": "UIButton",
-          "label": "Accessibility-CompositedContrast-Fail",
-          "property": "compositedContrastFailButton",
-          "ordinal": 140
+          "label": "Accessibility-Focus-Partial",
+          "property": "focusPartialButton",
+          "ordinal": 142
         },
         {
-          "line": 479,
+          "line": 173,
+          "kind": "UIButton",
+          "label": "Accessibility-Focus-Fail",
+          "property": "focusFailButton",
+          "ordinal": 143
+        },
+        {
+          "line": 174,
+          "kind": "UIButton",
+          "label": "Accessibility-Link-Pass",
+          "property": "linkPassButton",
+          "ordinal": 144
+        },
+        {
+          "line": 175,
+          "kind": "UIButton",
+          "label": "Accessibility-Link-Partial",
+          "property": "linkPartialButton",
+          "ordinal": 145
+        },
+        {
+          "line": 176,
+          "kind": "UIButton",
+          "label": "Accessibility-Link-Fail",
+          "property": "linkFailButton",
+          "ordinal": 146
+        },
+        {
+          "line": 178,
+          "kind": "UIButton",
+          "label": "Accessibility-TextContrast-Pass",
+          "property": "textContrastPassButton",
+          "ordinal": 147
+        },
+        {
+          "line": 179,
+          "kind": "UIButton",
+          "label": "Accessibility-TextContrast-Partial",
+          "property": "textContrastPartialButton",
+          "ordinal": 148
+        },
+        {
+          "line": 180,
+          "kind": "UIButton",
+          "label": "Accessibility-TextContrast-Fail",
+          "property": "textContrastFailButton",
+          "ordinal": 149
+        },
+        {
+          "line": 182,
+          "kind": "UIButton",
+          "label": "Accessibility-CompositedContrast-Pass",
+          "property": "compositedContrastPassButton",
+          "ordinal": 150
+        },
+        {
+          "line": 183,
+          "kind": "UIButton",
+          "label": "Accessibility-CompositedContrast-Partial",
+          "property": "compositedContrastPartialButton",
+          "ordinal": 151
+        },
+        {
+          "line": 184,
+          "kind": "UIButton",
+          "label": "Accessibility-CompositedContrast-Fail",
+          "property": "compositedContrastFailButton",
+          "ordinal": 152
+        },
+        {
+          "line": 515,
           "kind": "UIScrollView",
           "label": "",
           "property": "scrollView",
           "ordinal": 0
         },
         {
-          "line": 483,
+          "line": 519,
           "kind": "UIStackView",
           "label": "",
           "property": "stackView",

@@ -537,6 +537,14 @@ final class A11yDemoScanTests: XCTestCase {
                    screen: "AccessibleLiveRegionPartialViewController")
     }
 
+    func testAccessibleLiveRegionSpinnerFailViewController() throws {
+        try expect([(1, "Fail", Title.liveRegionFail)], screen: "AccessibleLiveRegionSpinnerFailViewController", family: "liveRegion")
+    }
+
+    func testAccessibleLiveRegionAutoUpdateFailViewController() throws {
+        try expect([(1, "Fail", Title.liveRegionFail)], screen: "AccessibleLiveRegionAutoUpdateFailViewController", family: "liveRegion")
+    }
+
     func testAccessibleLiveRegionFailViewController() throws {
         try expect([(2, "Fail", Title.liveRegionFail)], screen: "AccessibleLiveRegionFailViewController")
     }

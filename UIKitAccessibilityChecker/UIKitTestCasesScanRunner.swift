@@ -228,6 +228,8 @@ enum UIKitTestCasesScan {
         A11yScreen("Live region Pass", AccessibleLiveRegionPassViewController()),
         A11yScreen("Live region Partial", AccessibleLiveRegionPartialViewController()),
         A11yScreen("Live region Fail", AccessibleLiveRegionFailViewController()),
+        A11yScreen("Live region auto-update Fail", AccessibleLiveRegionAutoUpdateFailViewController()),
+        A11yScreen("Live region spinner Fail", AccessibleLiveRegionSpinnerFailViewController()),
 
         // Modal close — (BB40114 / BB40115).
         A11yScreen("Modal close Pass", AccessibleModalClosePassViewController()),
