@@ -19729,6 +19729,13 @@
       "value": "7"
     },
     {
+      "filePath": "\/Users\/azharuddhin\/Desktop\/BB Work\/XCtestcases\/framework\/Untitled\/A11yInspectTestCases\/A11yInspectTestCases\/AccessibilityWorkflow\/LiveRegionWorkflow.swift",
+      "kind": "StringLiteral",
+      "offset": 5510,
+      "length": 57,
+      "value": "\"status|progress|tracker|ticker|countdown|toast|snackbar\""
+    },
+    {
       "filePath": "\/Users\/azharuddhin\/Desktop\/BB Work\/XCtestcases\/framework\/Untitled\/A11yInspectTestCases\/A11yInspectTestCases\/AccessibilityWorkflow\/MapAccessibilityWorkflow.swift",
       "kind": "Array",
       "offset": 372,

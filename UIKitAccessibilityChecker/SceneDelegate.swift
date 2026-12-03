@@ -95,7 +95,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
         // Framework authentication — before any scan. Each framework keeps its own auth
         // state, so both are authenticated with the same key.
-        let apiKey = "ak_akZga9OES04sz88NMW7V61ForR6g7IyLHpUvBWhHYDs"
+        let apiKey = "ak_KLt1q1zqoiRc2KvqN84jjrwtjaM0Ysaa4qn7ZmhSt6M"
         do {
             try A11yInspect_Accessibility_Framework.FrameworkAuth.shared.authenticate(apiKey: apiKey)
             try A11yInspectTestCases.FrameworkAuth.shared.authenticate(apiKey: apiKey)

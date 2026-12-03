@@ -6592,6 +6592,47 @@
       ]
     },
     {
+      "type": "DeliveryStatusCardView",
+      "file": "AccessibleLiveRegionFailViewController.swift",
+      "elements": [
+        {
+          "line": 138,
+          "kind": "UIImageView",
+          "label": "shippingbox.fill",
+          "property": "iconView",
+          "ordinal": 0
+        },
+        {
+          "line": 140,
+          "kind": "UILabel",
+          "label": "",
+          "property": "statusLabel",
+          "ordinal": 0
+        },
+        {
+          "line": 142,
+          "kind": "UILabel",
+          "label": "",
+          "property": "etaLabel",
+          "ordinal": 1
+        },
+        {
+          "line": 180,
+          "kind": "UIStackView",
+          "label": "",
+          "property": "textStack",
+          "ordinal": 0
+        },
+        {
+          "line": 186,
+          "kind": "UIStackView",
+          "label": "",
+          "property": "row",
+          "ordinal": 1
+        }
+      ]
+    },
+    {
       "type": "DetailSheetFailViewController",
       "file": "AccessibleNameExtrasFailViewController.swift",
       "elements": [
