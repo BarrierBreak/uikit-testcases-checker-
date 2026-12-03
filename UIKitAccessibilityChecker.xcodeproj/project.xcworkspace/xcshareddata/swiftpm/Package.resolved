@@ -6,8 +6,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/BarrierBreak/A11yInspect-iOS-SPM",
       "state" : {
-        "revision" : "189166035b765750294d5067a3748c23db4edfd3",
-        "version" : "1.2.7"
+        "revision" : "2409807737a27fc2b70a5971a8132fa68365fab3",
+        "version" : "1.2.8"
       }
     }
   ],
