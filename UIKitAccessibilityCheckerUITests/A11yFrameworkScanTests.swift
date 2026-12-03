@@ -605,7 +605,8 @@ final class A11yDemoScanTests: XCTestCase {
     }
 
     func testAccessibleLiveRegionFailViewController() throws {
-        try expect([(2, "Fail", Title.liveRegionFail)], screen: "AccessibleLiveRegionFailViewController")
+        // The screen is one custom status card (DeliveryStatusCardView) with no live region: one Fail (BB40103).
+        try expect([(1, "Fail", Title.liveRegionFail)], screen: "AccessibleLiveRegionFailViewController")
     }
 
 
