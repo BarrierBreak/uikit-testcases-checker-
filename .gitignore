@@ -8,3 +8,10 @@ build/
 
 # macOS
 .DS_Store
+
+# Backups / merge leftovers
+*.orig
+*.bak
+
+# Debug symbols
+*.dSYM/

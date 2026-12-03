@@ -190,6 +190,15 @@ enum UIKitTestCasesScan {
         // Gesture keyboard — (BB40071 / BB40072).
         A11yScreen("Orientation Pass", AccessibleOrientationPassViewController()),
         A11yScreen("Orientation Fail", AccessibleOrientationFailViewController()),
+        // The eight ORIENT-FAIL demos the Orientation Fail menu opens, each scanned as its own screen.
+        A11yScreen("ORIENT-FAIL-01 Locked to portrait", PortraitOnlyLockDemo(failCase: .portraitOnlyLock)),
+        A11yScreen("ORIENT-FAIL-02 Locked to landscape", LandscapeOnlyLockDemo(failCase: .landscapeOnlyLock)),
+        A11yScreen("ORIENT-FAIL-03 Forced back to portrait", RuntimeForcedPortraitDemo(failCase: .runtimeForcedPortrait)),
+        A11yScreen("ORIENT-FAIL-04 Rotate-device overlay", RotateDeviceOverlayDemo(failCase: .rotateDeviceOverlay)),
+        A11yScreen("ORIENT-FAIL-05 Counter-rotated content", CounterRotatedContentDemo(failCase: .counterRotatedContent)),
+        A11yScreen("ORIENT-FAIL-06 Content hidden in landscape", ContentHiddenInLandscapeDemo(failCase: .contentHiddenInLandscape)),
+        A11yScreen("ORIENT-FAIL-07 Controls disabled in landscape", ControlsDisabledInLandscapeDemo(failCase: .controlsDisabledInLandscape)),
+        A11yScreen("ORIENT-FAIL-08 Content clipped in landscape", ContentClippedInLandscapeDemo(failCase: .contentClippedInLandscape)),
         A11yScreen("Orientation Partial", AccessibleOrientationPartialViewController()),
         A11yScreen("Gesture keyboard Pass", AccessibleGestureKeyboardPassViewController()),
         A11yScreen("Gesture keyboard Partial", AccessibleGestureKeyboardPartialViewController()),
