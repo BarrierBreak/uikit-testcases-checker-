@@ -126,10 +126,11 @@ final class A11yDemoScanTests: XCTestCase {
         try expect([(1, "Validate", Title.orientationCheck)], screen: "AccessibleOrientationFailViewController")
     }
 
-    // MARK: - ORIENT-FAIL-01…08 (BB40056, BB40590–BB40593)
+    // MARK: - ORIENT-FAIL-01…08 (BB40055 / BB40056)
     //
-    // The scan lays each screen out in portrait and in landscape, so a failure that only shows
-    // in landscape is found whichever way the simulator is held.
+    // Only a screen locked to one orientation fails (BB40056). A screen that rotates gets the
+    // manual check (BB40055), even when its content is blocked, sideways, disabled or cut off
+    // in one orientation: the tester confirms that by rotating the device.
 
     /// 01: locked to portrait.
     func testPortraitOnlyLockDemo() throws {
@@ -150,14 +151,12 @@ final class A11yDemoScanTests: XCTestCase {
 
     /// 04: a full-screen "Please rotate your device to portrait" overlay in landscape.
     func testRotateDeviceOverlayDemo() throws {
-        try expect([(1, "Validate", Title.orientationCheck), (1, "Fail", Title.orientationLocked)],
-                   screen: "RotateDeviceOverlayDemo", family: "orientation")
+        try expect([(1, "Validate", Title.orientationCheck)], screen: "RotateDeviceOverlayDemo", family: "orientation")
     }
 
     /// 05: the content container is turned −90° in landscape.
     func testCounterRotatedContentDemo() throws {
-        try expect([(1, "Validate", Title.orientationCheck), (1, "Fail", Title.orientationLocked)],
-                   screen: "CounterRotatedContentDemo", family: "orientation")
+        try expect([(1, "Validate", Title.orientationCheck)], screen: "CounterRotatedContentDemo", family: "orientation")
     }
 
     /// 06: the terms and Submit button are hidden in landscape. Hidden content leaves nothing
@@ -168,14 +167,12 @@ final class A11yDemoScanTests: XCTestCase {
 
     /// 07: UPI ID, Amount and Pay are disabled in landscape under "Available in portrait only".
     func testControlsDisabledInLandscapeDemo() throws {
-        try expect([(1, "Validate", Title.orientationCheck), (3, "Fail", Title.orientationLocked)],
-                   screen: "ControlsDisabledInLandscapeDemo", family: "orientation")
+        try expect([(1, "Validate", Title.orientationCheck)], screen: "ControlsDisabledInLandscapeDemo", family: "orientation")
     }
 
     /// 08: in landscape the fixed-height, clipping container cuts off Phone and Save address.
     func testContentClippedInLandscapeDemo() throws {
-        try expect([(1, "Validate", Title.orientationCheck), (2, "Fail", Title.orientationLocked)],
-                   screen: "ContentClippedInLandscapeDemo", family: "orientation")
+        try expect([(1, "Validate", Title.orientationCheck)], screen: "ContentClippedInLandscapeDemo", family: "orientation")
     }
 
     func testAccessibleOrientationPartialViewController() throws {

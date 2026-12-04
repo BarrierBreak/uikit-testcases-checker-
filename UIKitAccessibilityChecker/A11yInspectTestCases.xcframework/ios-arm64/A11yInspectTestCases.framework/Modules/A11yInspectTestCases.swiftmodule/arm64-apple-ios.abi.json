@@ -19792,55 +19792,6 @@
       "value": "[]"
     },
     {
-      "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/AccessibilityWorkflow\/OrientationIssueWorkFlow.swift",
-      "kind": "Array",
-      "offset": 3082,
-      "length": 103,
-      "value": "[\"rotate\", \"orientation\", \"portrait\", \"landscape\", \"turn your device\", \"turn your phone\"]"
-    },
-    {
-      "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/AccessibilityWorkflow\/OrientationIssueWorkFlow.swift",
-      "kind": "IntegerLiteral",
-      "offset": 8858,
-      "length": 1,
-      "value": "0"
-    },
-    {
-      "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/AccessibilityWorkflow\/OrientationIssueWorkFlow.swift",
-      "kind": "FloatLiteral",
-      "offset": 8877,
-      "length": 3,
-      "value": "0.5"
-    },
-    {
-      "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/AccessibilityWorkflow\/OrientationIssueWorkFlow.swift",
-      "kind": "StringLiteral",
-      "offset": 8967,
-      "length": 72,
-      "value": "\"Content is cut off in \""
-    },
-    {
-      "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/AccessibilityWorkflow\/OrientationIssueWorkFlow.swift",
-      "kind": "StringLiteral",
-      "offset": 9004,
-      "length": 11,
-      "value": "\" orientation and cannot be reached\""
-    },
-    {
-      "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/AccessibilityWorkflow\/OrientationIssueWorkFlow.swift",
-      "kind": "IntegerLiteral",
-      "offset": 9350,
-      "length": 1,
-      "value": "1"
-    },
-    {
-      "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/AccessibilityWorkflow\/OrientationIssueWorkFlow.swift",
-      "kind": "IntegerLiteral",
-      "offset": 9370,
-      "length": 1,
-      "value": "1"
-    },
-    {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/AccessibilityWorkflow\/ReduceMotionWorkflow.swift",
       "kind": "Array",
       "offset": 377,
