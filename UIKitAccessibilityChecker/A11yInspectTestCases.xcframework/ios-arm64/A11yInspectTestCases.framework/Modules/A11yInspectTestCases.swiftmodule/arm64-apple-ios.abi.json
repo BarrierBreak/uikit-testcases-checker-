@@ -19729,6 +19729,13 @@
       "value": "7"
     },
     {
+      "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/AccessibilityWorkflow\/LiveRegionWorkflow.swift",
+      "kind": "StringLiteral",
+      "offset": 1724,
+      "length": 57,
+      "value": "\"status|progress|tracker|ticker|countdown|toast|snackbar\""
+    },
+    {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/AccessibilityWorkflow\/MapAccessibilityWorkflow.swift",
       "kind": "Array",
       "offset": 372,
