@@ -19794,49 +19794,42 @@
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/AccessibilityWorkflow\/OrientationIssueWorkFlow.swift",
       "kind": "IntegerLiteral",
-      "offset": 8863,
+      "offset": 8858,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/AccessibilityWorkflow\/OrientationIssueWorkFlow.swift",
       "kind": "FloatLiteral",
-      "offset": 8882,
+      "offset": 8877,
       "length": 3,
       "value": "0.5"
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/AccessibilityWorkflow\/OrientationIssueWorkFlow.swift",
       "kind": "StringLiteral",
-      "offset": 8919,
-      "length": 9,
-      "value": "\"BB40593\""
-    },
-    {
-      "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/AccessibilityWorkflow\/OrientationIssueWorkFlow.swift",
-      "kind": "StringLiteral",
-      "offset": 8983,
+      "offset": 8967,
       "length": 72,
       "value": "\"Content is cut off in \""
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/AccessibilityWorkflow\/OrientationIssueWorkFlow.swift",
       "kind": "StringLiteral",
-      "offset": 9020,
+      "offset": 9004,
       "length": 11,
       "value": "\" orientation and cannot be reached\""
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/AccessibilityWorkflow\/OrientationIssueWorkFlow.swift",
       "kind": "IntegerLiteral",
-      "offset": 9366,
+      "offset": 9350,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/AccessibilityWorkflow\/OrientationIssueWorkFlow.swift",
       "kind": "IntegerLiteral",
-      "offset": 9386,
+      "offset": 9370,
       "length": 1,
       "value": "1"
     },
@@ -20285,370 +20278,370 @@
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "Array",
       "offset": 12463,
-      "length": 579,
-      "value": "[\"BB40055\", \"BB40056\", \"BB40590\", \"BB40591\", \"BB40592\", \"BB40593\"]"
+      "length": 204,
+      "value": "[\"BB40055\", \"BB40056\"]"
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "Array",
-      "offset": 13191,
+      "offset": 12816,
       "length": 186,
       "value": "[\"BB40071\", \"BB40072\"]"
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "Array",
-      "offset": 13490,
+      "offset": 13115,
       "length": 192,
       "value": "[\"BB40091\", \"BB40092\"]"
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "Array",
-      "offset": 13828,
+      "offset": 13453,
       "length": 76,
       "value": "[\"BB40114\"]"
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "Array",
-      "offset": 14037,
+      "offset": 13662,
       "length": 90,
       "value": "[\"BB40107\"]"
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "Array",
-      "offset": 14245,
+      "offset": 13870,
       "length": 172,
       "value": "[\"BB40053\", \"BB40054\"]"
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "Array",
-      "offset": 14622,
+      "offset": 14247,
       "length": 159,
       "value": "[\"BB40140\", \"BB40141\"]"
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "Array",
-      "offset": 15186,
+      "offset": 14811,
       "length": 183,
       "value": "[\"BB40278\", \"BB40279\"]"
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "Array",
-      "offset": 15609,
+      "offset": 15234,
       "length": 113,
       "value": "[\"BB40097\"]"
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "Array",
-      "offset": 15906,
+      "offset": 15531,
       "length": 100,
       "value": "[\"BB40116\"]"
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "Array",
-      "offset": 16203,
+      "offset": 15828,
       "length": 128,
       "value": "[\"BB40245\"]"
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "Array",
-      "offset": 16472,
+      "offset": 16097,
       "length": 178,
       "value": "[\"BB40103\", \"BB40104\"]"
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "StringLiteral",
-      "offset": 16783,
+      "offset": 16408,
       "length": 6,
       "value": "\"name\""
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "StringLiteral",
-      "offset": 16805,
+      "offset": 16430,
       "length": 6,
       "value": "\"role\""
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "StringLiteral",
-      "offset": 16827,
+      "offset": 16452,
       "length": 7,
       "value": "\"state\""
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "StringLiteral",
-      "offset": 16851,
+      "offset": 16476,
       "length": 12,
       "value": "\"targetSize\""
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "StringLiteral",
-      "offset": 16885,
+      "offset": 16510,
       "length": 10,
       "value": "\"keyboard\""
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "StringLiteral",
-      "offset": 16915,
+      "offset": 16540,
       "length": 16,
       "value": "\"colourContrast\""
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "StringLiteral",
-      "offset": 16957,
+      "offset": 16582,
       "length": 12,
       "value": "\"textResize\""
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "StringLiteral",
-      "offset": 16991,
+      "offset": 16616,
       "length": 14,
       "value": "\"textClipping\""
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "StringLiteral",
-      "offset": 17029,
+      "offset": 16654,
       "length": 20,
       "value": "\"screenReaderHidden\""
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "StringLiteral",
-      "offset": 17079,
+      "offset": 16704,
       "length": 10,
       "value": "\"language\""
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "StringLiteral",
-      "offset": 17109,
+      "offset": 16734,
       "length": 8,
       "value": "\"motion\""
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "StringLiteral",
-      "offset": 17135,
+      "offset": 16760,
       "length": 7,
       "value": "\"image\""
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "StringLiteral",
-      "offset": 17159,
+      "offset": 16784,
       "length": 14,
       "value": "\"readingOrder\""
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "StringLiteral",
-      "offset": 17197,
+      "offset": 16822,
       "length": 7,
       "value": "\"focus\""
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "StringLiteral",
-      "offset": 17221,
+      "offset": 16846,
       "length": 6,
       "value": "\"link\""
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "StringLiteral",
-      "offset": 17243,
+      "offset": 16868,
       "length": 11,
       "value": "\"roleTrait\""
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "StringLiteral",
-      "offset": 17275,
+      "offset": 16900,
       "length": 12,
       "value": "\"stateTrait\""
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "StringLiteral",
-      "offset": 17309,
+      "offset": 16934,
       "length": 8,
       "value": "\"button\""
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "StringLiteral",
-      "offset": 17335,
+      "offset": 16960,
       "length": 11,
       "value": "\"formLabel\""
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "StringLiteral",
-      "offset": 17367,
+      "offset": 16992,
       "length": 14,
       "value": "\"customAction\""
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "StringLiteral",
-      "offset": 17405,
+      "offset": 17030,
       "length": 21,
       "value": "\"pointerCancellation\""
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "StringLiteral",
-      "offset": 17457,
+      "offset": 17082,
       "length": 14,
       "value": "\"errorMessage\""
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "StringLiteral",
-      "offset": 17495,
+      "offset": 17120,
       "length": 17,
       "value": "\"nonTextContrast\""
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "StringLiteral",
-      "offset": 17539,
+      "offset": 17164,
       "length": 15,
       "value": "\"focusObscured\""
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "StringLiteral",
-      "offset": 17579,
+      "offset": 17204,
       "length": 7,
       "value": "\"modal\""
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "StringLiteral",
-      "offset": 17603,
+      "offset": 17228,
       "length": 12,
       "value": "\"tabControl\""
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "StringLiteral",
-      "offset": 17637,
+      "offset": 17262,
       "length": 13,
       "value": "\"screenTitle\""
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "StringLiteral",
-      "offset": 17673,
+      "offset": 17298,
       "length": 17,
       "value": "\"gestureKeyboard\""
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "StringLiteral",
-      "offset": 17717,
+      "offset": 17342,
       "length": 14,
       "value": "\"autocomplete\""
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "StringLiteral",
-      "offset": 17755,
+      "offset": 17380,
       "length": 12,
       "value": "\"modalClose\""
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "StringLiteral",
-      "offset": 17789,
+      "offset": 17414,
       "length": 16,
       "value": "\"languageChange\""
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "StringLiteral",
-      "offset": 17831,
+      "offset": 17456,
       "length": 12,
       "value": "\"focusOrder\""
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "StringLiteral",
-      "offset": 17865,
+      "offset": 17490,
       "length": 13,
       "value": "\"orientation\""
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "StringLiteral",
-      "offset": 17901,
+      "offset": 17526,
       "length": 5,
       "value": "\"map\""
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "StringLiteral",
-      "offset": 17936,
+      "offset": 17561,
       "length": 17,
       "value": "\"adjustableValue\""
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "StringLiteral",
-      "offset": 17980,
+      "offset": 17605,
       "length": 17,
       "value": "\"errorSuggestion\""
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "StringLiteral",
-      "offset": 18024,
+      "offset": 17649,
       "length": 19,
       "value": "\"modalScreenReader\""
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "StringLiteral",
-      "offset": 18072,
+      "offset": 17697,
       "length": 15,
       "value": "\"modalKeyboard\""
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "StringLiteral",
-      "offset": 18112,
+      "offset": 17737,
       "length": 12,
       "value": "\"liveRegion\""
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "StringLiteral",
-      "offset": 19522,
+      "offset": 19147,
       "length": 9,
       "value": "\"BB40125\""
     },
     {
       "filePath": "\/Users\/ravishkumar\/Desktop\/accessibility-framework-ios\/A11yInspectTestCases\/A11yInspectTestCases\/ScanEngine\/A11yRuleSet.swift",
       "kind": "StringLiteral",
-      "offset": 19554,
+      "offset": 19179,
       "length": 9,
       "value": "\"BB40514\""
     },

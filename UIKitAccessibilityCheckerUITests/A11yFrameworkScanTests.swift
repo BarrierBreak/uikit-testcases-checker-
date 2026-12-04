@@ -150,13 +150,13 @@ final class A11yDemoScanTests: XCTestCase {
 
     /// 04: a full-screen "Please rotate your device to portrait" overlay in landscape.
     func testRotateDeviceOverlayDemo() throws {
-        try expect([(1, "Validate", Title.orientationCheck), (1, "Fail", Title.orientationRotatePrompt)],
+        try expect([(1, "Validate", Title.orientationCheck), (1, "Fail", Title.orientationLocked)],
                    screen: "RotateDeviceOverlayDemo", family: "orientation")
     }
 
     /// 05: the content container is turned −90° in landscape.
     func testCounterRotatedContentDemo() throws {
-        try expect([(1, "Validate", Title.orientationCheck), (1, "Fail", Title.orientationSideways)],
+        try expect([(1, "Validate", Title.orientationCheck), (1, "Fail", Title.orientationLocked)],
                    screen: "CounterRotatedContentDemo", family: "orientation")
     }
 
@@ -168,13 +168,13 @@ final class A11yDemoScanTests: XCTestCase {
 
     /// 07: UPI ID, Amount and Pay are disabled in landscape under "Available in portrait only".
     func testControlsDisabledInLandscapeDemo() throws {
-        try expect([(1, "Validate", Title.orientationCheck), (3, "Fail", Title.orientationDisabled)],
+        try expect([(1, "Validate", Title.orientationCheck), (3, "Fail", Title.orientationLocked)],
                    screen: "ControlsDisabledInLandscapeDemo", family: "orientation")
     }
 
     /// 08: in landscape the fixed-height, clipping container cuts off Phone and Save address.
     func testContentClippedInLandscapeDemo() throws {
-        try expect([(1, "Validate", Title.orientationCheck), (2, "Fail", Title.orientationCutOff)],
+        try expect([(1, "Validate", Title.orientationCheck), (2, "Fail", Title.orientationLocked)],
                    screen: "ContentClippedInLandscapeDemo", family: "orientation")
     }
 
@@ -475,10 +475,6 @@ final class A11yDemoScanTests: XCTestCase {
         static let hiddenFocus = "Hidden content receives keyboard focus"                // BB41015
         static let orientationCheck = "Check if all the content is available when the device orientation is changed to landscape or portrait mode"
         static let orientationLocked = "Screen is locked in orientation"
-        static let orientationRotatePrompt = "Content is blocked by a rotate-device prompt"                  // BB40590
-        static let orientationSideways = "Content is rotated sideways to keep one orientation's layout"     // BB40591
-        static let orientationDisabled = "Controls are disabled in one orientation"                         // BB40592
-        static let orientationCutOff = "Content is cut off in one orientation and cannot be reached"        // BB40593
         static let mapPass = "Map view has a text alternative"
         static let mapFail = "Missing textual description for map"
         static let adjustablePass = "Adjustable element exposes accessibilityValue"
@@ -500,7 +496,6 @@ final class A11yDemoScanTests: XCTestCase {
         Title.autocompleteSpecified, Title.autocompleteMissing, Title.modalCloseable, Title.languageChange,
         Title.focusOrderOk, Title.focusOrderCheck, Title.linkNotOperable, Title.controlNoFocus,
         Title.orientationCheck, Title.orientationLocked,
-        Title.orientationRotatePrompt, Title.orientationSideways, Title.orientationDisabled, Title.orientationCutOff,
         Title.mapPass, Title.mapFail, Title.adjustablePass, Title.adjustableFail, Title.errorSuggestion,
         Title.modalScreenReaderPass, Title.modalKeyboardPass, Title.loadingContrastPass,
         Title.liveRegionFail, Title.liveRegionPass,
