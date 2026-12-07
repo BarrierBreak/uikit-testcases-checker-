@@ -408,13 +408,13 @@ final class A11yDemoScanTests: XCTestCase {
 
     func testAccessibleLanguageContentPartialViewController() throws {
         XCTAssertEqual(try languageRows("AccessibleLanguageContentPartialViewController"),
-                       (Array(repeating: "Fail \(LanguageTitle.mismatch)", count: 3)
+                       (Array(repeating: "Fail \(LanguageTitle.missing)", count: 3)
                         + Array(repeating: "Pass \(LanguageTitle.matches)", count: 2)).sorted())
     }
 
     func testAccessibleLanguageContentFailViewController() throws {
         XCTAssertEqual(try languageRows("AccessibleLanguageContentFailViewController"),
-                       Array(repeating: "Fail \(LanguageTitle.mismatch)", count: 5))
+                       Array(repeating: "Fail \(LanguageTitle.missing)", count: 5))
     }
 
     // MARK: - Hidden from Screen Reader screens
