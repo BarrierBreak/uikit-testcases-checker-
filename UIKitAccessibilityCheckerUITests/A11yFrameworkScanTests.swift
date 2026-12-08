@@ -576,7 +576,9 @@ final class A11yDemoScanTests: XCTestCase {
     }
 
     func testAccessibleLoadingContrastFailViewController() throws {
-        try expect([(2, "Fail", Title.loadingContrast)], screen: "AccessibleLoadingContrastFailViewController")
+        // Eight cases, LOAD-CONTRAST-FAIL-01…08, each one Fail (BB40064): spinner, progress default,
+        // progress bar, pull-to-refresh, button spinner, progress ring, animated dots, skeleton.
+        try expect([(8, "Fail", Title.loadingContrast)], screen: "AccessibleLoadingContrastFailViewController")
     }
 
     func testAccessibleLiveRegionPassViewController() throws {
