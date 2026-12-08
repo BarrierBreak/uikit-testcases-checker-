@@ -15,3 +15,8 @@ build/
 
 # Debug symbols
 *.dSYM/
+
+# Prebuilt framework: regenerated and copied in by
+# accessibility-framework-ios/Scripts/build_and_embed_xcframework.sh.
+# Run that script after cloning to get it.
+UIKitAccessibilityChecker/A11yInspectTestCases.xcframework/

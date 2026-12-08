@@ -233,14 +233,14 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		BBA11Y00000000000000PD02 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			productRef = BBA11Y00000000000000PD01 /* A11yInspectSourceIndex */;
-		};
 		A11AC0DE00000000000000E7 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 6A45E620301C8535005E5422 /* UIKitAccessibilityChecker */;
 			targetProxy = A11AC0DE00000000000000E8 /* PBXContainerItemProxy */;
+		};
+		BBA11Y00000000000000PD02 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			productRef = BBA11Y00000000000000PD01 /* A11yInspectSourceIndex */;
 		};
 /* End PBXTargetDependency section */
 
@@ -528,15 +528,15 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		BBA11Y00000000000000PD01 /* A11yInspectSourceIndex */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 04F7C09930B93741009C3E18 /* XCRemoteSwiftPackageReference "A11yInspect-iOS-SPM" */;
-			productName = "plugin:A11yInspectSourceIndex";
-		};
 		04F7C09C30B93741009C3E18 /* A11yInspect_Accessibility_Framework */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 04F7C09930B93741009C3E18 /* XCRemoteSwiftPackageReference "A11yInspect-iOS-SPM" */;
 			productName = A11yInspect_Accessibility_Framework;
+		};
+		BBA11Y00000000000000PD01 /* A11yInspectSourceIndex */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 04F7C09930B93741009C3E18 /* XCRemoteSwiftPackageReference "A11yInspect-iOS-SPM" */;
+			productName = "plugin:A11yInspectSourceIndex";
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
