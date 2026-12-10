@@ -8,8 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		04F7C09D30B93741009C3E18 /* A11yInspect_Accessibility_Framework in Frameworks */ = {isa = PBXBuildFile; productRef = 04F7C09C30B93741009C3E18 /* A11yInspect_Accessibility_Framework */; };
-		BB1000000000000000000002 /* A11yInspectTestCases.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = BB1000000000000000000001 /* A11yInspectTestCases.xcframework */; };
-		BB1000000000000000000003 /* A11yInspectTestCases.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = BB1000000000000000000001 /* A11yInspectTestCases.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		6A1BAD3730CA911800511945 /* A11yInspectTestCases in Frameworks */ = {isa = PBXBuildFile; productRef = 6A1BAD3630CA911800511945 /* A11yInspectTestCases */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -29,7 +28,6 @@
 			dstPath = "";
 			dstSubfolderSpec = 10;
 			files = (
-				BB1000000000000000000003 /* A11yInspectTestCases.xcframework in Embed Frameworks */,
 			);
 			name = "Embed Frameworks";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -39,7 +37,6 @@
 /* Begin PBXFileReference section */
 		6A45E621301C8535005E5422 /* UIKitAccessibilityChecker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = UIKitAccessibilityChecker.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A11AC0DE00000000000000E2 /* UIKitAccessibilityCheckerUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = UIKitAccessibilityCheckerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		BB1000000000000000000001 /* A11yInspectTestCases.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = A11yInspectTestCases.xcframework; path = UIKitAccessibilityChecker/A11yInspectTestCases.xcframework; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -74,7 +71,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				04F7C09D30B93741009C3E18 /* A11yInspect_Accessibility_Framework in Frameworks */,
-				BB1000000000000000000002 /* A11yInspectTestCases.xcframework in Frameworks */,
+				6A1BAD3730CA911800511945 /* A11yInspectTestCases in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -88,13 +85,20 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		6A1BAD3530CA911800511945 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		6A45E618301C8535005E5422 = {
 			isa = PBXGroup;
 			children = (
 				6A45E623301C8535005E5422 /* UIKitAccessibilityChecker */,
 				A11AC0DE00000000000000E3 /* UIKitAccessibilityCheckerUITests */,
+				6A1BAD3530CA911800511945 /* Frameworks */,
 				6A45E622301C8535005E5422 /* Products */,
-				BB1000000000000000000001 /* A11yInspectTestCases.xcframework */,
 			);
 			sourceTree = "<group>";
 		};
@@ -130,6 +134,7 @@
 			name = UIKitAccessibilityChecker;
 			packageProductDependencies = (
 				04F7C09C30B93741009C3E18 /* A11yInspect_Accessibility_Framework */,
+				6A1BAD3630CA911800511945 /* A11yInspectTestCases */,
 			);
 			productName = UIKitAccessibilityChecker;
 			productReference = 6A45E621301C8535005E5422 /* UIKitAccessibilityChecker.app */;
@@ -532,6 +537,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 04F7C09930B93741009C3E18 /* XCRemoteSwiftPackageReference "A11yInspect-iOS-SPM" */;
 			productName = A11yInspect_Accessibility_Framework;
+		};
+		6A1BAD3630CA911800511945 /* A11yInspectTestCases */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 04F7C09930B93741009C3E18 /* XCRemoteSwiftPackageReference "A11yInspect-iOS-SPM" */;
+			productName = A11yInspectTestCases;
 		};
 		BBA11Y00000000000000PD01 /* A11yInspectSourceIndex */ = {
 			isa = XCSwiftPackageProductDependency;
