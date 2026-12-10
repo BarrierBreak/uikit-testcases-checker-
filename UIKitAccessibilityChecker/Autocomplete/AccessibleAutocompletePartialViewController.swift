@@ -3,8 +3,8 @@ import UIKit
 /// AUTOCOMPLETE — Partial tier.
 ///
 /// Elements covered (2):
-///   1. Email address — textContentType .emailAddress          → BB40092 Pass
-///   2. Phone number  — phone keyboard, no textContentType     → BB40091 Fail
+///   1. Email address — textContentType .emailAddress          → no finding
+///   2. Phone number  — phone keyboard, no textContentType     → BB40091 Validate
 final class AccessibleAutocompletePartialViewController: NewRuleScreen {
 
     override var screenTitle: String { "Autocomplete (Partial)" }

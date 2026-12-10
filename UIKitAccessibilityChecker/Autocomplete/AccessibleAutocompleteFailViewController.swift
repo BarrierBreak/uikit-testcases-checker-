@@ -3,8 +3,8 @@ import UIKit
 /// AUTOCOMPLETE — Fail tier.
 ///
 /// Elements covered (2) — every one is a defect:
-///   1. Email address — email keyboard, no textContentType   → BB40091 Fail
-///   2. Phone number  — phone keyboard, no textContentType   → BB40091 Fail
+///   1. Email address — email keyboard, no textContentType   → BB40091 Validate
+///   2. Phone number  — phone keyboard, no textContentType   → BB40091 Validate
 final class AccessibleAutocompleteFailViewController: NewRuleScreen {
 
     override var screenTitle: String { "Autocomplete (Fail)" }

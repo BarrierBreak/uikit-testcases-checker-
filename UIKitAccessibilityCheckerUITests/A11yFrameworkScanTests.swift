@@ -461,8 +461,7 @@ final class A11yDemoScanTests: XCTestCase {
         static let titleSpecified = "Title is specified for screen"
         static let gestureOperable = "Gesture-only control is operable with keyboard"
         static let gestureNotOperable = "Gesture-only control not operable with keyboard"
-        static let autocompleteSpecified = "Autocomplete information is specified for form field"
-        static let autocompleteMissing = "Missing autocomplete information for form field"
+        static let autocompleteVerify = "Verify if correct autocomplete information is provided for form field"
         static let modalCloseable = "Modal dialog can be closed"
         static let languageChange = "Change in language not defined correctly"
         static let focusOrderOk = "Screen has correct focus order"
@@ -490,7 +489,7 @@ final class A11yDemoScanTests: XCTestCase {
         Title.touchDown, Title.touchUp, Title.errorNotAnnounced, Title.borderContrast, Title.nonTextContrast,
         Title.loadingContrast, Title.focusObscured, Title.modalNoControls, Title.modalInaccessible,
         Title.tabHidden, Title.titleSpecified, Title.gestureOperable, Title.gestureNotOperable,
-        Title.autocompleteSpecified, Title.autocompleteMissing, Title.modalCloseable, Title.languageChange,
+        Title.autocompleteVerify, Title.modalCloseable, Title.languageChange,
         Title.focusOrderOk, Title.focusOrderCheck, Title.linkNotOperable, Title.controlNoFocus,
         Title.orientationCheck, Title.orientationLocked,
         Title.mapPass, Title.mapFail, Title.adjustablePass, Title.adjustableFail, Title.errorSuggestion,
@@ -865,15 +864,15 @@ final class A11yDemoScanTests: XCTestCase {
     // Autocomplete
 
     func testAccessibleAutocompletePassViewController() throws {
-        try expect([(2, "Pass", Title.autocompleteSpecified)], screen: "AccessibleAutocompletePassViewController")
+        try expect([], screen: "AccessibleAutocompletePassViewController")
     }
 
     func testAccessibleAutocompleteFailViewController() throws {
-        try expect([(2, "Fail", Title.autocompleteMissing)], screen: "AccessibleAutocompleteFailViewController")
+        try expect([(2, "Validate", Title.autocompleteVerify)], screen: "AccessibleAutocompleteFailViewController")
     }
 
     func testAccessibleAutocompletePartialViewController() throws {
-        try expect([(1, "Pass", Title.autocompleteSpecified), (1, "Fail", Title.autocompleteMissing)], screen: "AccessibleAutocompletePartialViewController")
+        try expect([(1, "Validate", Title.autocompleteVerify)], screen: "AccessibleAutocompletePartialViewController")
     }
 
     // ModalClose

@@ -204,7 +204,7 @@ enum UIKitTestCasesScan {
         A11yScreen("Gesture keyboard Partial", AccessibleGestureKeyboardPartialViewController()),
         A11yScreen("Gesture keyboard Fail", AccessibleGestureKeyboardFailViewController()),
 
-        // Autocomplete — (BB40091 / BB40092).
+        // Autocomplete — (BB40091).
         A11yScreen("Autocomplete Pass", AccessibleAutocompletePassViewController()),
         A11yScreen("Autocomplete Partial", AccessibleAutocompletePartialViewController()),
         A11yScreen("Autocomplete Fail", AccessibleAutocompleteFailViewController()),

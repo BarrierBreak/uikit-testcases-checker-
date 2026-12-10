@@ -3,8 +3,8 @@ import UIKit
 /// AUTOCOMPLETE — Pass tier.
 ///
 /// Elements covered (2) — none is a defect:
-///   1. Email address — textContentType .emailAddress   → BB40092 Pass
-///   2. Password      — textContentType .password       → BB40092 Pass
+///   1. Email address — textContentType .emailAddress   → no finding
+///   2. Password      — textContentType .password       → no finding
 final class AccessibleAutocompletePassViewController: NewRuleScreen {
 
     override var screenTitle: String { "Autocomplete (Pass)" }
