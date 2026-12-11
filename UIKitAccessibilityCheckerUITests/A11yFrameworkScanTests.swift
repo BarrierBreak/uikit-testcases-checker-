@@ -479,6 +479,7 @@ final class A11yDemoScanTests: XCTestCase {
         static let modalScreenReaderPass = "Modal dialog is accessible for screen reader users"                       // BB40116
         static let modalKeyboardPass = "Modal contains keyboard-focusable controls — keyboard focus can be contained"  // BB40245
         static let loadingContrastPass = "Loading indicator has sufficient contrast with its background"              // BB40065
+        static let nonTextContrastPass = "Non-text element has sufficient contrast with its background"         //BB40061
         static let liveRegionFail = "Live region not defined for dynamic content"                                      // BB40103
         static let liveRegionPass = "Live region is defined for dynamic content"                                       // BB40104
     }
@@ -494,7 +495,7 @@ final class A11yDemoScanTests: XCTestCase {
         Title.orientationCheck, Title.orientationLocked,
         Title.mapPass, Title.mapFail, Title.adjustablePass, Title.adjustableFail, Title.errorSuggestion,
         Title.modalScreenReaderPass, Title.modalKeyboardPass, Title.loadingContrastPass,
-        Title.liveRegionFail, Title.liveRegionPass,
+        Title.liveRegionFail, Title.liveRegionPass,Title.nonTextContrastPass,
     ]
 
     /// "<status> <title>" for every row of the eleven rules, sorted, so a screen's whole
@@ -778,11 +779,11 @@ final class A11yDemoScanTests: XCTestCase {
     // Non-text contrast
 
     func testAccessibleNonTextContrastPassViewController() throws {
-        try expect([(2, "Pass", Title.loadingContrastPass)], screen: "AccessibleNonTextContrastPassViewController")
+        try expect([(2, "Pass", Title.loadingContrastPass), (2, "Pass", Title.nonTextContrastPass)], screen: "AccessibleNonTextContrastPassViewController")
     }
 
     func testAccessibleNonTextContrastPartialViewController() throws {
-        try expect([(1, "Fail", Title.loadingContrast), (1, "Pass", Title.loadingContrastPass), (1, "Fail", Title.nonTextContrast)], screen: "AccessibleNonTextContrastPartialViewController")
+        try expect([(1, "Fail", Title.loadingContrast), (1, "Pass", Title.loadingContrastPass), (1, "Fail", Title.nonTextContrast), (1, "Pass", Title.nonTextContrastPass)], screen: "AccessibleNonTextContrastPartialViewController")
     }
 
     func testAccessibleNonTextContrastFailViewController() throws {
