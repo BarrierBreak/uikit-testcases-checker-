@@ -20,3 +20,4 @@ build/
 # accessibility-framework-ios/Scripts/build_and_embed_xcframework.sh.
 # Run that script after cloning to get it.
 UIKitAccessibilityChecker/A11yInspectTestCases.xcframework/
+UIKitAccessibilityChecker.xcodeproj/xcshareddata/xcschemes/UIKitAccessibilityChecker.xcscheme

@@ -412,9 +412,16 @@ final class A11yDemoScanTests: XCTestCase {
                         + Array(repeating: "Pass \(LanguageTitle.matches)", count: 2)).sorted())
     }
 
+    /// Every element declares a language, but the wrong one (BB40111), plus one correct
+    /// control (ILANG-CTRL-08, BB40112).
+    ///
+    /// ILANG-FAIL-05 is not counted: A11yInspectTestCases 1.3.9 does not check the
+    /// .accessibilitySpeechLanguage of a part of an attributed string, so the Japanese phrase
+    /// tagged "zh-CN" gets no row. When the framework learns to check it, this becomes 7 fails.
     func testAccessibleLanguageContentFailViewController() throws {
         XCTAssertEqual(try languageRows("AccessibleLanguageContentFailViewController"),
-                       Array(repeating: "Fail \(LanguageTitle.missing)", count: 5))
+                       (Array(repeating: "Fail \(LanguageTitle.wrong)", count: 6)
+                        + ["Pass \(LanguageTitle.matches)"]).sorted())
     }
 
     // MARK: - Hidden from Screen Reader screens
