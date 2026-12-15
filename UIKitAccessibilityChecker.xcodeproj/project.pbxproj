@@ -43,7 +43,6 @@
 		6A45E633301C8536005E5422 /* Exceptions for "UIKitAccessibilityChecker" folder in "UIKitAccessibilityChecker" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				A11yInspectTestCases.xcframework,
 				Info.plist,
 			);
 			target = 6A45E620301C8535005E5422 /* UIKitAccessibilityChecker */;
@@ -538,11 +537,6 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		04DB4CBD30CFC08800F05BCD /* A11yInspectSourceIndex */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 04DB4CB830CFC08800F05BCD /* XCRemoteSwiftPackageReference "A11yInspect-iOS-SPM" */;
-			productName = "plugin:A11yInspectSourceIndex";
-		};
 		04DB4CB930CFC08800F05BCD /* A11yInspectTestCases */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 04DB4CB830CFC08800F05BCD /* XCRemoteSwiftPackageReference "A11yInspect-iOS-SPM" */;
@@ -552,6 +546,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 04DB4CB830CFC08800F05BCD /* XCRemoteSwiftPackageReference "A11yInspect-iOS-SPM" */;
 			productName = A11yInspect_Accessibility_Framework;
+		};
+		04DB4CBD30CFC08800F05BCD /* A11yInspectSourceIndex */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 04DB4CB830CFC08800F05BCD /* XCRemoteSwiftPackageReference "A11yInspect-iOS-SPM" */;
+			productName = "plugin:A11yInspectSourceIndex";
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
