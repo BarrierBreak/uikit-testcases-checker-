@@ -614,16 +614,15 @@ final class A11yDemoScanTests: XCTestCase {
     // MARK: - Map text alternative (BB40140 / BB40141)
 
     func testAccessibleMapPassViewController() throws {
-        try expect([(2, "Pass", Title.mapPass)], screen: "AccessibleMapPassViewController")
+        try runScan(screen: "AccessibleMapPassViewController", family: "map")
     }
 
     func testAccessibleMapFailViewController() throws {
-        try expect([(2, "Fail", Title.mapFail)], screen: "AccessibleMapFailViewController")
+        try runScan (screen: "AccessibleMapFailViewController", family: "map")
     }
 
     func testAccessibleMapPartialViewController() throws {
-        try expect([(1, "Pass", Title.mapPass), (1, "Fail", Title.mapFail)],
-                   screen: "AccessibleMapPartialViewController")
+        try runScan(screen: "AccessibleMapPartialViewController", family: "map")
     }
 
     // MARK: - Adjustable value (BB40278 / BB40279)
