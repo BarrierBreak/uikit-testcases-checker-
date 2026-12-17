@@ -6,7 +6,7 @@ import UIKit
 ///
 /// Elements covered (2):
 ///   1. Email       — label above the field, accessibilityLabel set   → no row
-///   2. Promo code  — placeholder only, no label anywhere near it      → BB40034 Fail
+///   2. Promo code  — placeholder only, no label anywhere near it      → BB40093 Fail
 final class AccessibleFormLabelPartialViewController: NewRuleScreen {
 
     override var screenTitle: String { "Form Label (Partial)" }

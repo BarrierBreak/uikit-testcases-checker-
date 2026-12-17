@@ -112,6 +112,13 @@ extension XCTestCase {
 
         print("\n\(readableReport(reportText))\n")
 
+        // When the framework rejects the API key it returns this one-line message instead of a
+        // report. Say so, rather than letting it surface below as a missing JSON section.
+        if reportText.hasPrefix("A11YINSPECT_AUTH_FAILED") {
+            XCTFail("No scan ran: \(reportText) Check the apiKey in SceneDelegate.swift.", file: file, line: line)
+            return []
+        }
+
         // The JSON summary is always the last section of the report — everything from the
         // first "{" after its heading to the end of the string is the JSON blob itself.
         guard let headingRange = reportText.range(of: "JSON SUMMARY"),

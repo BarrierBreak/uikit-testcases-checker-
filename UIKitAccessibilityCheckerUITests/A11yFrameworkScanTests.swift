@@ -452,7 +452,7 @@ final class A11yDemoScanTests: XCTestCase {
         static let notInteractive = "Verify if button does not require interaction"
         static let disabledUndefined = "Disabled state of button not defined"
         static let hiddenButton = "Button hidden from screen reader users"
-        static let placeholderOnly = "Placeholder text used as the only accessible name — no visible label present"
+        static let missingVisualLabel = "Missing visual label for form control"
         static let gestureNoAlternative = "Complex gesture has no accessibility alternative"
         static let gestureAlternative = "Custom action present for gesture"
         static let touchDown = "Action fires on touch down instead of touch up"
@@ -493,7 +493,7 @@ final class A11yDemoScanTests: XCTestCase {
 
     private let allTitles: Set<String> = [
         Title.roleFail, Title.rolePass, Title.statePass, Title.notInteractive, Title.disabledUndefined,
-        Title.hiddenButton, Title.placeholderOnly, Title.gestureNoAlternative, Title.gestureAlternative,
+        Title.hiddenButton, Title.missingVisualLabel, Title.gestureNoAlternative, Title.gestureAlternative,
         Title.touchDown, Title.touchUp, Title.errorNotAnnounced, Title.borderContrast, Title.nonTextContrast,
         Title.loadingContrast, Title.focusObscured, Title.modalNoControls, Title.modalInaccessible,
         Title.tabHidden, Title.titleSpecified, Title.gestureOperable, Title.gestureNotOperable,
@@ -722,18 +722,18 @@ final class A11yDemoScanTests: XCTestCase {
         try expect([(1, "Fail", Title.disabledUndefined)], screen: "AccessibleButtonDisabledPartialViewController")
     }
 
-    // MARK: - Form label (BB40034) — no Pass id exists
+    // MARK: - Form label (BB40093) — the Pass id, BB40094, is not reported
 
     func testAccessibleFormLabelPassViewController() throws {
         try expect([], screen: "AccessibleFormLabelPassViewController")
     }
 
     func testAccessibleFormLabelFailViewController() throws {
-        try expect([(2, "Fail", Title.placeholderOnly)], screen: "AccessibleFormLabelFailViewController")
+        try expect([(2, "Fail", Title.missingVisualLabel)], screen: "AccessibleFormLabelFailViewController")
     }
 
     func testAccessibleFormLabelPartialViewController() throws {
-        try expect([(1, "Fail", Title.placeholderOnly)], screen: "AccessibleFormLabelPartialViewController")
+        try expect([(1, "Fail", Title.missingVisualLabel)], screen: "AccessibleFormLabelPartialViewController")
     }
 
     // MARK: - Custom action (BB40190 / BB40191)

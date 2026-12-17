@@ -142,7 +142,7 @@ enum UIKitTestCasesScan {
         A11yScreen("Button Disabled Partial", AccessibleButtonDisabledPartialViewController()),
         A11yScreen("Button Disabled Fail", AccessibleButtonDisabledFailViewController()),
 
-        // Form label — a field is not named by its placeholder alone (BB40034).
+        // Form label — a field has a visible label (BB40093).
         A11yScreen("Form Label Pass", AccessibleFormLabelPassViewController()),
         A11yScreen("Form Label Partial", AccessibleFormLabelPartialViewController()),
         A11yScreen("Form Label Fail", AccessibleFormLabelFailViewController()),

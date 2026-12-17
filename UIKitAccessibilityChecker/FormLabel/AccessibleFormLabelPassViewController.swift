@@ -3,8 +3,8 @@ import UIKit
 /// FORM LABEL — Pass tier.
 ///
 /// Both fields have a persistent visible label and an explicit accessible name, so the
-/// placeholder is a hint rather than the only name. BB40034 reports only the failure, so this
-/// screen produces no BB40034 row.
+/// placeholder is a hint rather than the only name. BB40093 reports only the failure, so this
+/// screen produces no BB40093 row.
 ///
 /// Elements covered (2) — neither is a defect:
 ///   1. Email      — label above the field, accessibilityLabel set

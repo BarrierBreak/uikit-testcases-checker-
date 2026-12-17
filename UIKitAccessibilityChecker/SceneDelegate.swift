@@ -95,12 +95,18 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
         // Framework authentication — before any scan. Each framework keeps its own auth
         // state, so both are authenticated with the same key.
-        let apiKey = "ak_KLt1q1zqoiRc2KvqN84jjrwtjaM0Ysaa4qn7ZmhSt6M"
+        let apiKey = "ak_QGxyWXkXXqOYsJpR0cokNfY-mtcjJuBtGCRRqD6oacI"
         do {
             try A11yInspect_Accessibility_Framework.FrameworkAuth.shared.authenticate(apiKey: apiKey)
+        } catch {
+            print("A11yInspect_Accessibility_Framework authentication failed: \(error)")
+        }
+        // Separate from the one above: a key that framework rejects must not stop this one,
+        // which runs the scans, from being authenticated.
+        do {
             try A11yInspectTestCases.FrameworkAuth.shared.authenticate(apiKey: apiKey)
         } catch {
-            print("Framework authentication failed: \(error)")
+            print("A11yInspectTestCases authentication failed: \(error)")
         }
 
         // Run automated accessibility scan when requested; no floating button over a scan.
