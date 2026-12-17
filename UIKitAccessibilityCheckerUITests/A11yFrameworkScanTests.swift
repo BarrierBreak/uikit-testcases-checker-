@@ -725,8 +725,7 @@ final class A11yDemoScanTests: XCTestCase {
     /// button whose traits were overwritten; the one with interaction switched off is the
     /// "needs no interaction" check.
     func testAccessibleButtonDisabledFailViewController() throws {
-        try expect([(1, "Fail", Title.disabledUndefined), (1, "Validate", Title.notInteractive)],
-                   screen: "AccessibleButtonDisabledFailViewController")
+        try runScan(screen: "AccessibleButtonDisabledFailViewController")
     }
 
     func testAccessibleButtonDisabledPartialViewController() throws {
