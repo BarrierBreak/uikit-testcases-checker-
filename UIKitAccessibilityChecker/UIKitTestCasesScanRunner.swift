@@ -85,6 +85,7 @@ enum UIKitTestCasesScan {
         // skips that a person should confirm is meant to be skipped (Validate).
         A11yScreen("Hidden Pass", AccessibleHiddenPassViewController()),
         A11yScreen("Hidden Fail", AccessibleHiddenFailViewController()),
+        A11yScreen("Hidden Tabs Fail", AccessibleHiddenTabsFailViewController()),
         A11yScreen("Hidden Partial", AccessibleHiddenPartialViewController()),
 
         // Language — whether the app has one, and whether each piece of text declares a

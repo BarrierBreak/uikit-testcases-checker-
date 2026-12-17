@@ -66,6 +66,7 @@ class ViewController: UIViewController {
     private let hiddenPassButton = UIButton(type: .system)
     private let hiddenPartialButton = UIButton(type: .system)
     private let hiddenFailButton = UIButton(type: .system)
+    private let hiddenTabsFailButton = UIButton(type: .system)
     private let languagePassButton = UIButton(type: .system)
     private let languagePartialButton = UIButton(type: .system)
     private let languageFailButton = UIButton(type: .system)
@@ -227,6 +228,7 @@ class ViewController: UIViewController {
         hiddenPassButton.accessibilityLabel = "Accessibility-Hidden-Pass"
         hiddenPartialButton.accessibilityLabel = "Accessibility-Hidden-Partial"
         hiddenFailButton.accessibilityLabel = "Accessibility-Hidden-Fail"
+        hiddenTabsFailButton.accessibilityLabel = "Accessibility-HiddenTabs-Fail"
         languagePassButton.accessibilityLabel = "Accessibility-Language-Pass"
         languagePartialButton.accessibilityLabel = "Accessibility-Language-Partial"
         languageFailButton.accessibilityLabel = "Accessibility-Language-Fail"
@@ -397,6 +399,7 @@ class ViewController: UIViewController {
         configureButton(hiddenPassButton, title: "Accessibility-Hidden-Pass", action: #selector(openHiddenPassScreen))
         configureButton(hiddenPartialButton, title: "Accessibility-Hidden-Partial", action: #selector(openHiddenPartialScreen))
         configureButton(hiddenFailButton, title: "Accessibility-Hidden-Fail", action: #selector(openHiddenFailScreen))
+        configureButton(hiddenTabsFailButton, title: "Accessibility-HiddenTabs-Fail", action: #selector(openHiddenTabsFailScreen))
         configureButton(languagePassButton, title: "Accessibility-Language-Pass", action: #selector(openLanguagePassScreen))
         configureButton(languagePartialButton, title: "Accessibility-Language-Partial", action: #selector(openLanguagePartialScreen))
         configureButton(languageFailButton, title: "Accessibility-Language-Fail", action: #selector(openLanguageFailScreen))
@@ -527,7 +530,7 @@ class ViewController: UIViewController {
             keyboardExtrasPassButton, keyboardExtrasPartialButton, keyboardExtrasFailButton,
             nativeKeyboardPassButton, nativeKeyboardPartialButton, nativeKeyboardFailButton,
             targetSizePassButton, targetSizePartialButton, targetSizeFailButton,
-            hiddenPassButton, hiddenPartialButton, hiddenFailButton,
+            hiddenPassButton, hiddenPartialButton, hiddenFailButton, hiddenTabsFailButton,
             languagePassButton, languagePartialButton, languageFailButton,
             languageContentPassButton, languageContentPartialButton, languageContentFailButton,
             motionPassButton, motionPartialButton, motionFailButton,
@@ -1151,6 +1154,10 @@ class ViewController: UIViewController {
 
     @objc private func openHiddenFailScreen() {
         navigationController?.pushViewController(AccessibleHiddenFailViewController(), animated: true)
+    }
+
+    @objc private func openHiddenTabsFailScreen() {
+        navigationController?.pushViewController(AccessibleHiddenTabsFailViewController(), animated: true)
     }
 
     @objc private func openTargetSizePassScreen() {

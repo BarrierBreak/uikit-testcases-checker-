@@ -434,6 +434,17 @@ final class A11yDemoScanTests: XCTestCase {
         try runScan(screen: "AccessibleHiddenFailViewController")
     }
 
+    /// Segments and custom tabs VoiceOver cannot reach are BB40046 Fails, one per control:
+    /// cases 01, 02 and 07 give one each, 05 gives two tabs and 06 three. The two tab bars
+    /// (03, 04) are BB40036, which asks a person to confirm. 08 is reachable and gives none.
+    func testAccessibleHiddenTabsFailViewController() throws {
+        let screen = "AccessibleHiddenTabsFailViewController"
+        let controls = try runScan(screen: screen, family: "screenReaderHidden")
+            .filter { $0.rule == "Interactive controls hidden from screen reader user" }
+        XCTAssertEqual(controls.map(\.status), Array(repeating: "Fail", count: 8))
+        try expect([(2, "Validate", Title.tabHidden)], screen: screen, family: "tabControl")
+    }
+
     func testAccessibleHiddenPartialViewController() throws {
         try runScan(screen: "AccessibleHiddenPartialViewController")
     }
