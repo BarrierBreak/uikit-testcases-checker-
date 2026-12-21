@@ -184,6 +184,12 @@ class ViewController: UIViewController {
     private let compositedContrastPartialButton = UIButton(type: .system)
     private let compositedContrastFailButton = UIButton(type: .system)
 
+    /// Search bar shown in the navigation bar, used to filter the test-case buttons.
+    private let searchController = UISearchController(searchResultsController: nil)
+    /// Every test-case button in display order, so the filter can show/hide them.
+    private var testCaseButtons: [UIButton] = []
+    private weak var listScrollView: UIScrollView?
+
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -344,6 +350,33 @@ class ViewController: UIViewController {
         compositedContrastPartialButton.accessibilityLabel = "Accessibility-CompositedContrast-Partial"
         compositedContrastFailButton.accessibilityLabel = "Accessibility-CompositedContrast-Fail"
         setupButtons()
+        configureSearch()
+    }
+
+    // MARK: - Search
+
+    private func configureSearch() {
+        searchController.searchResultsUpdater = self
+        searchController.obscuresBackgroundDuringPresentation = false
+        searchController.searchBar.placeholder = "Search test cases"
+        navigationItem.searchController = searchController
+        // Keep the search bar pinned at the top instead of hiding it on scroll.
+        navigationItem.hidesSearchBarWhenScrolling = false
+        definesPresentationContext = true
+    }
+
+    /// Shows only the buttons whose title contains the query (case- and
+    /// accent-insensitive). Each title already includes its group name
+    /// (e.g. "Accessibility-Button-Fail"), so this also matches by group.
+    private func applyFilter(_ query: String) {
+        let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        for button in testCaseButtons {
+            let title = button.title(for: .normal) ?? ""
+            button.isHidden = !trimmed.isEmpty && !title.localizedStandardContains(trimmed)
+        }
+        if let scrollView = listScrollView {
+            scrollView.setContentOffset(CGPoint(x: 0, y: -scrollView.adjustedContentInset.top), animated: false)
+        }
     }
 
     private func setupButtons() {
@@ -574,9 +607,13 @@ class ViewController: UIViewController {
 
         stackView.axis = .vertical
         stackView.spacing = 16
-        stackView.distribution = .fillEqually
+        // Buttons have a fixed 56pt height, so `.fill` looks the same as `.fillEqually`
+        // and lets buttons hidden by the search filter collapse cleanly.
+        stackView.distribution = .fill
         stackView.translatesAutoresizingMaskIntoConstraints = false
         scrollView.addSubview(stackView)
+        testCaseButtons = stackView.arrangedSubviews.compactMap { $0 as? UIButton }
+        listScrollView = scrollView
 
         NSLayoutConstraint.activate([
             scrollView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
@@ -588,8 +625,7 @@ class ViewController: UIViewController {
             stackView.leadingAnchor.constraint(equalTo: scrollView.leadingAnchor, constant: 30),
             stackView.trailingAnchor.constraint(equalTo: scrollView.trailingAnchor, constant: -30),
             stackView.bottomAnchor.constraint(equalTo: scrollView.bottomAnchor, constant: -20),
-            stackView.widthAnchor.constraint(equalTo: scrollView.widthAnchor, constant: -60),
-            stackView.heightAnchor.constraint(greaterThanOrEqualToConstant: CGFloat(36 * 56 + 35 * 16))
+            stackView.widthAnchor.constraint(equalTo: scrollView.widthAnchor, constant: -60)
         ])
     }
 
@@ -1222,5 +1258,13 @@ class ViewController: UIViewController {
 
     @objc private func openCompositedContrastFailScreen() {
         navigationController?.pushViewController(AccessibleTextContrastCompositedFailViewController(), animated: true)
+    }
+}
+
+// MARK: - UISearchResultsUpdating
+
+extension ViewController: UISearchResultsUpdating {
+    func updateSearchResults(for searchController: UISearchController) {
+        applyFilter(searchController.searchBar.text ?? "")
     }
 }
