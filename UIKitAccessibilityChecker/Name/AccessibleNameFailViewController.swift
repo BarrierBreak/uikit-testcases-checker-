@@ -1,267 +1,407 @@
+//
+//  AccessibleNameFailViewController.swift
+//  A11yInspect – UIKit fixtures
+//
+//  FAIL fixtures for "Button missing a valid accessible name".
+//  WCAG 2.1 SC 4.1.2 Name, Role, Value (Level A),
+//          SC 1.1.1 Non-text Content (Level A) and
+//          SC 2.5.3 Label in Name (Level A).
+//
+//  Rule: every button needs an accessible name that tells a VoiceOver user
+//  what it does. A missing, empty, blank, generic or file-name label fails,
+//  and when the button shows text, its name must contain that text.
+//
+//  Icon images in this file are drawn in code (not SF Symbols), because iOS
+//  can guess a name for some SF Symbols (e.g. "magnifyingglass" → "Search"),
+//  which would hide the failure.
+//
+//  All buttons are on THIS screen (scrolls on smaller phones), and every
+//  button works: tapping it shows a short toast saying what it did.
+//
+//  Elements covered (17):
+//    NAME-FAIL-01  UIButton, icon only, no accessibilityLabel                → Fail (no name)
+//    NAME-FAIL-02  UIButton, empty title "" and no label                     → Fail (no name)
+//    NAME-FAIL-03  UIButton, title of spaces only "   "                      → Fail (blank name)
+//    NAME-FAIL-04  UIButton, title "Pay", but accessibilityLabel = ""        → Fail (name wiped out)
+//    NAME-FAIL-05  UIButton, icon only, accessibilityLabel "Button"          → Fail (generic name)
+//    NAME-FAIL-06  UIButton, icon only, accessibilityLabel "btn_submit"      → Fail (developer ID as name)
+//    NAME-FAIL-07  UIButton, icon only, accessibilityLabel "ic_cart_24.png"  → Fail (file name as name)
+//    NAME-FAIL-08  UIButton, title "›" only, no label                        → Fail (symbol, not a name)
+//    NAME-FAIL-09  UIButton, visible "Next", accessibilityLabel
+//                  "Continue to payment"                                     → Fail (label doesn't contain visible text)
+//    NAME-FAIL-10  Custom UIView, .button trait, icon only, no label         → Fail (no name)
+//    NAME-FAIL-11  Custom UIView with tap gesture, isAccessibilityElement
+//                  = true, no label and no text inside                       → Fail (no name)
+//    NAME-FAIL-12  UIBarButtonItem, icon only, no accessibilityLabel         → Fail (no name)
+//    NAME-CTRL-13  UIButton, title "Save"                                    → no row
+//
+//  Name put in the HINT instead of the label (VoiceOver users who turn hints
+//  off never hear it, and Voice Control can't use it):
+//    NAME-FAIL-14  UIButton, icon only, accessibilityHint "Search", no label   → Fail (name in hint)
+//    NAME-FAIL-15  Custom UIView, .button trait, hint "Gift wrap", no label    → Fail (name in hint)
+//    NAME-FAIL-16  UIBarButtonItem, icon only, hint "Share", no label          → Fail (name in hint)
+//    NAME-FAIL-17  UIButton, icon only, label "Button", real name in the
+//                  hint "Delete item"                                          → Fail (name in hint)
+//
+
 import UIKit
 
-/// UIKit equivalent of AccessibleNameFail. Worst case: no accessibilityLabel
-/// anywhere, AND no visible text/title/placeholder for VoiceOver to fall
-/// back on either. Row title UILabels have been removed entirely. VoiceOver
-/// will announce bare control types and raw SF Symbol names — "Button,
-/// trash", "Switch, off", "Slider, 50%", "Text Field, blank" — with no way
-/// to know what any of it does. Deliberately broken; reference only.
 final class AccessibleNameFailViewController: UIViewController {
 
-    // MARK: - Controls
-
-    private let deleteIconButton = UIButton(type: .system).srcLine()
-    private let notificationsSwitch = UISwitch().srcLine()
-    private let volumeSlider = UISlider().srcLine()
-    private let quantityStepper = UIStepper().srcLine()
-    private let colorSegmentedControl = UISegmentedControl(items: ["", "", ""]).srcLine()
-    private let moreActionsButton = UIButton(type: .system).srcLine()
-    private let usernameField = UITextField().srcLine()
-    private let passwordField = UITextField().srcLine()
-    private let notesTextView = UITextView().srcLine()
-    private let birthDatePicker = UIDatePicker().srcLine()
-    private let favoriteColorWell = NamedColorWell().srcLine()
-    private let openWebsiteButton = UIButton(type: .system).srcLine()
-    private let shareButton = UIButton(type: .system).srcLine()
-    private let openSettingsButton = UIButton(type: .system).srcLine()
-    private let favoriteStarButton = UIButton(type: .system).srcLine()
-    private let ratingControl = PlainRatingControl(maximumRating: 5).srcLine()
-    private let agreeSwitch = UISwitch().srcLine()
-    private let deleteAccountButton = UIButton(type: .system).srcLine()
-
-    // MARK: - Controls staging the remaining accessible-name defects
-    //
-    // Every button above is an SF Symbol image button, and UIKit derives an implicit
-    // accessibilityLabel from the symbol name ("trash", "favorite") — so none of them is
-    // ever actually nameless, and the rules for a missing or wrongly-provided button name
-    // could not fire on this screen. These five controls stage those remaining defects so
-    // the demo exercises the full accessible-name ruleset rather than only part of it.
-
-    /// No label, no title, no hint, no image → button has no accessible name at all.
-    private let namelessButton = UIButton(type: .system).srcLine()
-    /// Image button whose image carries no accessibility description (drawn, not an SF
-    /// Symbol), so nothing supplies a name.
-    private let unlabelledImageButton = UIButton(type: .system).srcLine()
-    /// Description supplied via accessibilityHint instead of accessibilityLabel.
-    private let hintOnlyButton = UIButton(type: .system).srcLine()
-    /// Visible title and accessible name say different things.
-    private let mismatchedNameButton = UIButton(type: .system).srcLine()
-    /// Non-button control described by a hint rather than a label.
-    private let hintOnlySwitch = UISwitch().srcLine()
-    /// Non-button control whose name is a generic word that conveys nothing.
-    /// A UIStepper, not a UISlider: ElementNameQualityWorkflow's element collector
-    /// explicitly skips UISwitch and UISlider, so a slider here would never be examined.
-    private let genericNameStepper = UIStepper().srcLine()
-
-    // MARK: - Controls staging the button ROLE defects
-    //
-    // These two are about the button *role* rather than its name, and nothing on the
-    // screens previously triggered either rule.
-
-    /// A button that cannot be tapped. If interaction is genuinely not wanted the element
-    /// should not look or behave like a button at all, so this needs a human to confirm.
-    private let nonInteractiveButton = UIButton(type: .system).srcLine()
-    /// A label wired to a tap gesture: it behaves as a button but announces as plain text,
-    /// so a screen reader user has no reason to think double-tapping does anything.
-    private let tappableLabel = UILabel().srcLine()
-
-    private var quantity = 1
-    private var isFavorite = false
+    private let scrollView = UIScrollView()
+    private let stack = UIStackView()
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        title = "NameFail"
         view.backgroundColor = .systemBackground
-        buildLayout()
-        // No title, no row labels, no accessibilityLabel calls anywhere.
-    }
+        view.accessibilityIdentifier = "AccessibleNameFail.root"
 
-    // MARK: - Layout
-
-    /// Stages the accessible-name defects the SF Symbol buttons above cannot express.
-    /// Each control is deliberately broken in exactly one way; the comment on each says
-    /// which rule it is there to trigger.
-    private func configureRemainingDefectControls() {
-        // No name of any kind — nothing for VoiceOver to announce but "Button".
-        namelessButton.backgroundColor = .systemGray5
-        namelessButton.heightAnchor.constraint(equalToConstant: 44).isActive = true
-
-        // An image with no accessibility description. An SF Symbol would supply one
-        // implicitly ("trash"), which is exactly why a drawn image is used here.
-        let blankIcon = UIGraphicsImageRenderer(size: CGSize(width: 24, height: 24)).image { context in
-            UIColor.systemBlue.setFill()
-            context.fill(CGRect(x: 0, y: 0, width: 24, height: 24))
-        }
-        unlabelledImageButton.setImage(blankIcon, for: .normal)
-
-        // Purpose described with a hint instead of a label — the wrong property.
-        hintOnlyButton.backgroundColor = .systemGray5
-        hintOnlyButton.heightAnchor.constraint(equalToConstant: 44).isActive = true
-        hintOnlyButton.accessibilityHint = "Deletes this item permanently"
-
-        // Visible text and accessible name disagree: a Voice Control user saying the
-        // words they can see ("Save") cannot activate a control named "Submit form".
-        mismatchedNameButton.setTitle("Save", for: .normal)
-        mismatchedNameButton.accessibilityLabel = "Submit form"
-
-        // Same wrong-property mistake on a non-button control.
-        hintOnlySwitch.accessibilityHint = "Turns notifications on and off"
-
-        // A name that conveys nothing about what the control does.
-        genericNameStepper.accessibilityLabel = "control"
-
-        // Looks like a button, cannot be operated.
-        nonInteractiveButton.setTitle("Submit application", for: .normal)
-        nonInteractiveButton.isUserInteractionEnabled = false
-        nonInteractiveButton.heightAnchor.constraint(equalToConstant: 44).isActive = true
-
-        // Text that acts as a button but never says so: no .button trait is added, so
-        // VoiceOver announces "Show more details" as plain text.
-        tappableLabel.text = "Show more details"
-        tappableLabel.isUserInteractionEnabled = true
-        tappableLabel.isAccessibilityElement = true
-        tappableLabel.textColor = .systemBlue
-        tappableLabel.addGestureRecognizer(
-            UITapGestureRecognizer(target: self, action: #selector(handleLabelTap))
-        )
-    }
-
-    @objc private func handleLabelTap() {
-        // Stand-in for whatever action the text performs.
-    }
-
-    private func buildLayout() {
-        let scrollView = UIScrollView()
         scrollView.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(scrollView)
-
-        let stack = UIStackView()
         stack.axis = .vertical
-        stack.spacing = 20
+        stack.spacing = 10
+        stack.alignment = .fill
         stack.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(scrollView)
         scrollView.addSubview(stack)
 
         NSLayoutConstraint.activate([
             scrollView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
-            scrollView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            scrollView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            scrollView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor),
+            scrollView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor),
             scrollView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
 
-            stack.topAnchor.constraint(equalTo: scrollView.topAnchor, constant: 16),
-            stack.leadingAnchor.constraint(equalTo: scrollView.leadingAnchor, constant: 16),
-            stack.trailingAnchor.constraint(equalTo: scrollView.trailingAnchor, constant: -16),
-            stack.bottomAnchor.constraint(equalTo: scrollView.bottomAnchor, constant: -16),
-            stack.widthAnchor.constraint(equalTo: scrollView.widthAnchor, constant: -32)
+            stack.topAnchor.constraint(equalTo: scrollView.contentLayoutGuide.topAnchor, constant: 12),
+            stack.leadingAnchor.constraint(equalTo: scrollView.frameLayoutGuide.leadingAnchor, constant: 16),
+            stack.trailingAnchor.constraint(equalTo: scrollView.frameLayoutGuide.trailingAnchor, constant: -16),
+            stack.bottomAnchor.constraint(equalTo: scrollView.contentLayoutGuide.bottomAnchor, constant: -12)
         ])
 
-        deleteIconButton.setImage(UIImage(systemName: "trash"), for: .normal)
+        // 01 — ❌ FAIL: icon only, no accessibilityLabel.
+        addRow("01 Icon only, no label",
+               iconButton(Icons.magnifier, id: "NAME-FAIL-01", toast: "Search opened"))
 
-        moreActionsButton.setImage(UIImage(systemName: "ellipsis.circle"), for: .normal)
-        moreActionsButton.showsMenuAsPrimaryAction = true
-        moreActionsButton.menu = UIMenu(children: [
-            UIAction(image: UIImage(systemName: "square.and.arrow.up")) { _ in },
-            UIAction(image: UIImage(systemName: "plus.square.on.square")) { _ in },
-            UIAction(image: UIImage(systemName: "trash"), attributes: .destructive) { _ in }
+        // 02 — ❌ FAIL: empty title and no label.
+        var c02 = UIButton.Configuration.filled()
+        c02.title = ""
+        let b02 = makeButton(c02, id: "NAME-FAIL-02", toast: "Submitted")
+        b02.widthAnchor.constraint(equalToConstant: 120).isActive = true
+        addRow("02 Empty title", b02)
+
+        // 03 — ❌ FAIL: title is only spaces.
+        var c03 = UIButton.Configuration.filled()
+        c03.title = "   "
+        let b03 = makeButton(c03, id: "NAME-FAIL-03", toast: "Saved")
+        b03.widthAnchor.constraint(equalToConstant: 120).isActive = true
+        addRow("03 Title of spaces only", b03)
+
+        // 04 — ❌ FAIL: visible title "Pay", but the label is set to "" and wipes it out.
+        var c04 = UIButton.Configuration.filled()
+        c04.title = "Pay"
+        let b04 = makeButton(c04, id: "NAME-FAIL-04", toast: "Payment started")
+        b04.accessibilityLabel = ""
+        addRow("04 Title wiped by empty label", b04)
+
+        // 05 — ❌ FAIL: generic name that says nothing about the action.
+        let b05 = iconButton(Icons.heart, id: "NAME-FAIL-05", toast: "Added to favourites")
+        b05.accessibilityLabel = "Button"
+        addRow("05 Generic label \"Button\"", b05)
+
+        // 06 — ❌ FAIL: a developer identifier used as the name.
+        let b06 = iconButton(Icons.arrow, id: "NAME-FAIL-06", toast: "Form submitted")
+        b06.accessibilityLabel = "btn_submit"
+        addRow("06 Developer ID \"btn_submit\"", b06)
+
+        // 07 — ❌ FAIL: an image file name used as the name.
+        let b07 = iconButton(Icons.cart, id: "NAME-FAIL-07", toast: "Cart opened")
+        b07.accessibilityLabel = "ic_cart_24.png"
+        addRow("07 File name \"ic_cart_24.png\"", b07)
+
+        // 08 — ❌ FAIL: a symbol as the only title; VoiceOver reads the symbol's name.
+        var c08 = UIButton.Configuration.bordered()
+        c08.title = "›"
+        addRow("08 Symbol \"›\" as title", makeButton(c08, id: "NAME-FAIL-08", toast: "Next page"))
+
+        // 09 — ❌ FAIL: the label does not contain the visible text "Next".
+        var c09 = UIButton.Configuration.filled()
+        c09.title = "Next"
+        let b09 = makeButton(c09, id: "NAME-FAIL-09", toast: "Going to payment")
+        b09.accessibilityLabel = "Continue to payment"
+        addRow("09 Label doesn't match visible \"Next\"", b09)
+
+        // 10 — ❌ FAIL: custom view with the button trait, icon only, no label.
+        let v10 = TappableView()
+        v10.backgroundColor = .secondarySystemBackground
+        v10.layer.cornerRadius = 8
+        pin(UIImageView(image: Icons.gift), in: v10, inset: 10)
+        v10.isAccessibilityElement = true
+        v10.accessibilityTraits = .button
+        v10.accessibilityIdentifier = "NAME-FAIL-10"
+        v10.onTap = { [weak self] in self?.showToast("Gift wrap added") }
+        sized(v10, 44, 44)
+        addRow("10 Custom view, no label", v10)
+
+        // 11 — ❌ FAIL: tappable view exposed to VoiceOver, but nothing to read.
+        let v11 = TappableView()
+        v11.backgroundColor = .systemBlue
+        v11.layer.cornerRadius = 22
+        v11.isAccessibilityElement = true
+        v11.accessibilityIdentifier = "NAME-FAIL-11"
+        v11.onTap = { [weak self] in self?.showToast("Chat opened") }
+        sized(v11, 44, 44)
+        addRow("11 Tappable circle, no label or text", v11)
+
+        // 12 — ❌ FAIL: toolbar icon button with no label.
+        let toolbar = UIToolbar()
+        let share = UIBarButtonItem(title: nil, image: Icons.share,
+                                    primaryAction: toastAction("Share sheet opened"), menu: nil)
+        share.accessibilityIdentifier = "NAME-FAIL-12"
+        toolbar.items = [share, .flexibleSpace()]
+        toolbar.accessibilityIdentifier = "NAME-FAIL-toolbar"
+        stack.addArrangedSubview(caption("12 Toolbar icon, no label"))
+        stack.addArrangedSubview(toolbar)
+
+        // 13 — Control: a normal button with a clear title.
+        var c13 = UIButton.Configuration.filled()
+        c13.title = "Save"
+        addRow("13 Control", makeButton(c13, id: "NAME-CTRL-13", toast: "Saved"))
+
+        // ── Name in the hint instead of the label ─────────────────────────
+
+        // 14 — ❌ FAIL: the name is only in the hint.
+        let b14 = iconButton(Icons.magnifier, id: "NAME-FAIL-14", toast: "Search opened")
+        b14.accessibilityHint = "Search"
+        addRow("14 Icon only: name in hint, no label", b14)
+
+        // 15 — ❌ FAIL: custom view, the name is only in the hint.
+        let v15 = TappableView()
+        v15.backgroundColor = .secondarySystemBackground
+        v15.layer.cornerRadius = 8
+        pin(UIImageView(image: Icons.gift), in: v15, inset: 10)
+        v15.isAccessibilityElement = true
+        v15.accessibilityTraits = .button
+        v15.accessibilityHint = "Gift wrap"
+        v15.accessibilityIdentifier = "NAME-FAIL-15"
+        v15.onTap = { [weak self] in self?.showToast("Gift wrap added") }
+        sized(v15, 44, 44)
+        addRow("15 Custom view: name in hint, no label", v15)
+
+        // 16 — ❌ FAIL: toolbar icon, the name is only in the hint.
+        let hintToolbar = UIToolbar()
+
+        var shareConfig = UIButton.Configuration.plain()
+        shareConfig.image = Icons.share
+        let shareButton = UIButton(configuration: shareConfig,
+                                   primaryAction: toastAction("Share sheet opened"))
+        shareButton.accessibilityHint = "Share"          // name only in the hint, no label
+        shareButton.accessibilityIdentifier = "NAME-FAIL-16"
+
+        let hintShare = UIBarButtonItem(customView: shareButton)
+        hintToolbar.items = [hintShare, .flexibleSpace()]
+        hintToolbar.accessibilityIdentifier = "NAME-FAIL-hintToolbar"
+        stack.addArrangedSubview(caption("16 Toolbar icon: name in hint, no label"))
+        stack.addArrangedSubview(hintToolbar)
+
+        // 17 — ❌ FAIL: generic label, the real name is in the hint.
+        let b17 = iconButton(Icons.arrow, id: "NAME-FAIL-17", toast: "Item deleted")
+        b17.accessibilityLabel = "Button"
+        b17.accessibilityHint = "Delete item"
+        addRow("17 Label \"Button\", real name in hint", b17)
+    }
+
+    // MARK: - Builders
+
+    private func makeButton(_ config: UIButton.Configuration, id: String, toast: String) -> UIButton {
+        let button = UIButton(configuration: config, primaryAction: toastAction(toast))
+        button.accessibilityIdentifier = id
+        button.heightAnchor.constraint(greaterThanOrEqualToConstant: 44).isActive = true
+        return button
+    }
+
+    /// Icon-only button using a drawn image (no name guessed by iOS).
+    private func iconButton(_ image: UIImage, id: String, toast: String) -> UIButton {
+        var config = UIButton.Configuration.plain()
+        config.image = image
+        let button = makeButton(config, id: id, toast: toast)
+        sized(button, 44, 44)
+        return button
+    }
+
+    private func toastAction(_ message: String) -> UIAction {
+        UIAction { [weak self] _ in self?.showToast(message) }
+    }
+
+    // MARK: - Layout
+
+    private func addRow(_ captionText: String, _ control: UIView) {
+        let row = UIStackView(arrangedSubviews: [caption(captionText), control])
+        row.axis = .vertical
+        row.alignment = .leading
+        row.spacing = 4
+        stack.addArrangedSubview(row)
+    }
+
+    private func caption(_ text: String) -> UILabel {
+        let label = UILabel()
+        label.text = text
+        label.font = .preferredFont(forTextStyle: .caption1)
+        label.adjustsFontForContentSizeCategory = true
+        label.textColor = .secondaryLabel
+        label.numberOfLines = 0
+        label.isAccessibilityElement = false // captions are for humans only
+        return label
+    }
+
+    private func pin(_ child: UIView, in parent: UIView, inset: CGFloat) {
+        child.translatesAutoresizingMaskIntoConstraints = false
+        parent.addSubview(child)
+        NSLayoutConstraint.activate([
+            child.topAnchor.constraint(equalTo: parent.topAnchor, constant: inset),
+            child.bottomAnchor.constraint(equalTo: parent.bottomAnchor, constant: -inset),
+            child.leadingAnchor.constraint(equalTo: parent.leadingAnchor, constant: inset),
+            child.trailingAnchor.constraint(equalTo: parent.trailingAnchor, constant: -inset)
         ])
-
-        usernameField.borderStyle = .roundedRect
-        // no placeholder
-
-        passwordField.borderStyle = .roundedRect
-        passwordField.isSecureTextEntry = true
-        // no placeholder
-
-        notesTextView.layer.borderWidth = 1
-        notesTextView.layer.borderColor = UIColor.separator.cgColor
-        notesTextView.heightAnchor.constraint(equalToConstant: 100).isActive = true
-
-        birthDatePicker.datePickerMode = .date
-        birthDatePicker.preferredDatePickerStyle = .compact
-
-        openWebsiteButton.setImage(UIImage(systemName: "figure.roll"), for: .normal)
-        openWebsiteButton.addAction(UIAction { [weak self] _ in
-            guard let url = URL(string: "https://www.apple.com/accessibility/") else { return }
-            self?.open(url: url)
-        }, for: .touchUpInside)
-
-        shareButton.setImage(UIImage(systemName: "square.and.arrow.up"), for: .normal)
-        shareButton.addAction(UIAction { [weak self] _ in
-            guard let url = URL(string: "https://developer.apple.com") else { return }
-            let activityVC = UIActivityViewController(activityItems: [url], applicationActivities: nil)
-            self?.present(activityVC, animated: true)
-        }, for: .touchUpInside)
-
-        openSettingsButton.setImage(UIImage(systemName: "gearshape"), for: .normal)
-        openSettingsButton.addAction(UIAction { [weak self] _ in
-            let settingsVC = UIViewController()
-            settingsVC.view.backgroundColor = .systemBackground
-            self?.navigationController?.pushViewController(settingsVC, animated: true)
-        }, for: .touchUpInside)
-
-        favoriteStarButton.setImage(UIImage(systemName: "star"), for: .normal)
-        favoriteStarButton.addAction(UIAction { [weak self] _ in
-            self?.toggleFavorite()
-        }, for: .touchUpInside)
-
-        deleteAccountButton.setImage(UIImage(systemName: "trash"), for: .normal)
-        deleteAccountButton.tintColor = .systemRed
-        deleteAccountButton.addAction(UIAction { [weak self] _ in
-            self?.presentDeleteConfirmation()
-        }, for: .touchUpInside)
-
-        quantityStepper.minimumValue = 1
-        quantityStepper.maximumValue = 10
-        quantityStepper.value = 1
-        quantityStepper.addAction(UIAction { [weak self] _ in
-            guard let self else { return }
-            self.quantity = Int(self.quantityStepper.value)
-        }, for: .valueChanged)
-
-        configureRemainingDefectControls()
-
-        [
-            deleteIconButton,
-            notificationsSwitch,
-            volumeSlider,
-            quantityStepper,
-            colorSegmentedControl,
-            moreActionsButton,
-            usernameField,
-            passwordField,
-            notesTextView,
-            birthDatePicker,
-            favoriteColorWell,
-            openWebsiteButton,
-            shareButton,
-            openSettingsButton,
-            favoriteStarButton,
-            ratingControl,
-            agreeSwitch,
-            deleteAccountButton,
-            namelessButton,
-            unlabelledImageButton,
-            hintOnlyButton,
-            mismatchedNameButton,
-            hintOnlySwitch,
-            genericNameStepper,
-            nonInteractiveButton,
-            tappableLabel
-        ].forEach { stack.addArrangedSubview($0) }
     }
 
-    private func open(url: URL) {
-        UIApplication.shared.open(url)
+    private func sized(_ v: UIView, _ w: CGFloat, _ h: CGFloat) {
+        v.translatesAutoresizingMaskIntoConstraints = false
+        v.widthAnchor.constraint(equalToConstant: w).isActive = true
+        v.heightAnchor.constraint(equalToConstant: h).isActive = true
     }
 
-    private func toggleFavorite() {
-        isFavorite.toggle()
-        let imageName = isFavorite ? "star.fill" : "star"
-        favoriteStarButton.setImage(UIImage(systemName: imageName), for: .normal)
+    // MARK: - Toast
+
+    private var toastLabel: UILabel?
+    private var toastHideWorkItem: DispatchWorkItem?
+
+    /// Shows a short message near the bottom of the screen for 2 seconds,
+    /// and announces it to VoiceOver.
+    private func showToast(_ message: String) {
+        toastHideWorkItem?.cancel()
+        toastLabel?.removeFromSuperview()
+
+        let toast = PaddedLabel()
+        toast.text = message
+        toast.font = .preferredFont(forTextStyle: .subheadline)
+        toast.adjustsFontForContentSizeCategory = true
+        toast.textColor = .white
+        toast.backgroundColor = UIColor.black.withAlphaComponent(0.85)
+        toast.textAlignment = .center
+        toast.numberOfLines = 0
+        toast.layer.cornerRadius = 10
+        toast.layer.masksToBounds = true
+        toast.alpha = 0
+        toast.accessibilityIdentifier = "toast"
+        toast.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(toast)
+
+        NSLayoutConstraint.activate([
+            toast.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            toast.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -16),
+            toast.leadingAnchor.constraint(greaterThanOrEqualTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 24),
+            toast.trailingAnchor.constraint(lessThanOrEqualTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -24)
+        ])
+        toastLabel = toast
+
+        UIView.animate(withDuration: 0.2) { toast.alpha = 1 }
+        UIAccessibility.post(notification: .announcement, argument: message)
+
+        let hide = DispatchWorkItem { [weak toast] in
+            UIView.animate(withDuration: 0.3, animations: { toast?.alpha = 0 },
+                           completion: { _ in toast?.removeFromSuperview() })
+        }
+        toastHideWorkItem = hide
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2, execute: hide)
+    }
+}
+
+// MARK: - Drawn icons (no names guessed by iOS)
+
+private enum Icons {
+    static let magnifier = draw { ctx in
+        ctx.strokeEllipse(in: CGRect(x: 3, y: 3, width: 12, height: 12))
+        ctx.move(to: CGPoint(x: 13.5, y: 13.5)); ctx.addLine(to: CGPoint(x: 20, y: 20)); ctx.strokePath()
+    }
+    static let heart = draw { ctx in
+        let p = UIBezierPath()
+        p.move(to: CGPoint(x: 12, y: 20))
+        p.addCurve(to: CGPoint(x: 12, y: 7), controlPoint1: CGPoint(x: 0, y: 12), controlPoint2: CGPoint(x: 6, y: 0))
+        p.addCurve(to: CGPoint(x: 12, y: 20), controlPoint1: CGPoint(x: 18, y: 0), controlPoint2: CGPoint(x: 24, y: 12))
+        ctx.addPath(p.cgPath); ctx.fillPath()
+    }
+    static let arrow = draw { ctx in
+        ctx.move(to: CGPoint(x: 4, y: 12)); ctx.addLine(to: CGPoint(x: 20, y: 12))
+        ctx.move(to: CGPoint(x: 14, y: 6)); ctx.addLine(to: CGPoint(x: 20, y: 12)); ctx.addLine(to: CGPoint(x: 14, y: 18))
+        ctx.strokePath()
+    }
+    static let cart = draw { ctx in
+        ctx.move(to: CGPoint(x: 2, y: 4)); ctx.addLine(to: CGPoint(x: 6, y: 4))
+        ctx.addLine(to: CGPoint(x: 8, y: 15)); ctx.addLine(to: CGPoint(x: 19, y: 15)); ctx.addLine(to: CGPoint(x: 21, y: 7))
+        ctx.addLine(to: CGPoint(x: 7, y: 7)); ctx.strokePath()
+        ctx.fillEllipse(in: CGRect(x: 8, y: 18, width: 3, height: 3))
+        ctx.fillEllipse(in: CGRect(x: 16, y: 18, width: 3, height: 3))
+    }
+    static let gift = draw { ctx in
+        ctx.stroke(CGRect(x: 4, y: 9, width: 16, height: 11))
+        ctx.stroke(CGRect(x: 3, y: 6, width: 18, height: 3))
+        ctx.move(to: CGPoint(x: 12, y: 6)); ctx.addLine(to: CGPoint(x: 12, y: 20)); ctx.strokePath()
+    }
+    static let share = draw { ctx in
+        ctx.move(to: CGPoint(x: 12, y: 3)); ctx.addLine(to: CGPoint(x: 12, y: 15))
+        ctx.move(to: CGPoint(x: 8, y: 7)); ctx.addLine(to: CGPoint(x: 12, y: 3)); ctx.addLine(to: CGPoint(x: 16, y: 7))
+        ctx.move(to: CGPoint(x: 6, y: 11)); ctx.addLine(to: CGPoint(x: 4, y: 11)); ctx.addLine(to: CGPoint(x: 4, y: 21))
+        ctx.addLine(to: CGPoint(x: 20, y: 21)); ctx.addLine(to: CGPoint(x: 20, y: 11)); ctx.addLine(to: CGPoint(x: 18, y: 11))
+        ctx.strokePath()
     }
 
-    private func presentDeleteConfirmation() {
-        let alert = UIAlertController(title: nil, message: nil, preferredStyle: .actionSheet)
-        alert.addAction(UIAlertAction(title: "", style: .destructive))
-        alert.addAction(UIAlertAction(title: "", style: .cancel))
-        present(alert, animated: true)
+    /// Draws a 24×24 template image, so it takes the button's tint colour.
+    private static func draw(_ body: (CGContext) -> Void) -> UIImage {
+        let renderer = UIGraphicsImageRenderer(size: CGSize(width: 24, height: 24))
+        let image = renderer.image { context in
+            let ctx = context.cgContext
+            UIColor.black.setStroke()
+            UIColor.black.setFill()
+            ctx.setLineWidth(2)
+            ctx.setLineCap(.round)
+            ctx.setLineJoin(.round)
+            body(ctx)
+        }
+        return image.withRenderingMode(.alwaysTemplate)
+    }
+}
+
+// MARK: - Supporting views
+
+/// A plain UIView that runs `onTap` when tapped, or when activated by VoiceOver.
+private final class TappableView: UIView {
+    var onTap: (() -> Void)?
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(tapped)))
+    }
+
+    required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
+
+    @objc private func tapped() { onTap?() }
+
+    override func accessibilityActivate() -> Bool {
+        onTap?()
+        return true
+    }
+}
+
+/// A label with inner padding, used for the toast.
+private final class PaddedLabel: UILabel {
+    private let insets = UIEdgeInsets(top: 10, left: 16, bottom: 10, right: 16)
+
+    override func drawText(in rect: CGRect) {
+        super.drawText(in: rect.inset(by: insets))
+    }
+
+    override var intrinsicContentSize: CGSize {
+        let size = super.intrinsicContentSize
+        return CGSize(width: size.width + insets.left + insets.right,
+                      height: size.height + insets.top + insets.bottom)
     }
 }
