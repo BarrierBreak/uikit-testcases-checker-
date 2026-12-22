@@ -21,3 +21,4 @@ build/
 # Run that script after cloning to get it.
 UIKitAccessibilityChecker/A11yInspectTestCases.xcframework/
 UIKitAccessibilityChecker.xcodeproj/xcshareddata/xcschemes/UIKitAccessibilityChecker.xcscheme
+UIKitAccessibilityChecker.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
