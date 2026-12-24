@@ -1,8 +1,8 @@
 import UIKit
 
-/// Shared layout for the three Image screens. Each item is a picture and what the app told
-/// VoiceOver about it: a description, nothing, or that the picture is decoration.
-class ImageDemoViewController: UIViewController {
+/// Shared layout for the three Image Description screens. Each item is a picture and what the
+/// app told VoiceOver about it: a description, nothing, or that the picture is decoration.
+enum DecorativeImageUIKitLayout {
 
     enum Alternative {
         /// Exposed to VoiceOver with this description.
@@ -19,12 +19,11 @@ class ImageDemoViewController: UIViewController {
         var width: CGFloat = 56
     }
 
-    var screenTitle: String { "" }
-    var items: [Item] { [] }
-
-    override func viewDidLoad() {
-        super.viewDidLoad()
-        title = screenTitle
+    /// Sets the screen title and lays `items` out down `viewController`'s view.
+    @MainActor
+    static func build(_ items: [Item], title: String, in viewController: UIViewController) {
+        let view: UIView = viewController.view
+        viewController.title = title
         view.backgroundColor = .systemBackground
         var y: CGFloat = 24
         for (index, item) in items.enumerated() {

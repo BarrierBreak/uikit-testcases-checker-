@@ -380,16 +380,16 @@ final class A11yDemoScanTests: XCTestCase {
 
     // MARK: - Image screens
 
-    func testAccessibleImagesPassViewController() throws {
-        try runScan(screen: "AccessibleImagesPassViewController")
+    func testAccessibleImageDescriptionPassViewController() throws {
+        try runScan(screen: "AccessibleImageDescriptionPassViewController")
     }
 
-    func testAccessibleImagesFailViewController() throws {
-        try runScan(screen: "AccessibleImagesFailViewController")
+    func testAccessibleImageDescriptionFailViewController() throws {
+        try runScan(screen: "AccessibleImageDescriptionFailViewController")
     }
 
-    func testAccessibleImagesPartialViewController() throws {
-        try runScan(screen: "AccessibleImagesPartialViewController")
+    func testAccessibleImageDescriptionPartialViewController() throws {
+        try runScan(screen: "AccessibleImageDescriptionPartialViewController")
     }
 
     // MARK: - Motion screens
