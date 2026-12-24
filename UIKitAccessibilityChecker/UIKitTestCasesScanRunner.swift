@@ -143,6 +143,12 @@ enum UIKitTestCasesScan {
         A11yScreen("Button Disabled Partial", AccessibleButtonDisabledPartialViewController()),
         A11yScreen("Button Disabled Fail", AccessibleButtonDisabledFailViewController()),
 
+        // Interactive control name — a switch, slider, segmented control, stepper, text field
+        // or custom control has an accessible name.
+        A11yScreen("Interactive Control Pass", AccessibleInteractiveControlPassViewController()),
+        A11yScreen("Interactive Control Partial", AccessibleInteractiveControlPartialViewController()),
+        A11yScreen("Interactive Control Fail", AccessibleInteractiveControlFailViewController()),
+
         // Form label — a field has a visible label (BB40093).
         A11yScreen("Form Label Pass", AccessibleFormLabelPassViewController()),
         A11yScreen("Form Label Partial", AccessibleFormLabelPartialViewController()),

@@ -91,6 +91,9 @@ class ViewController: UIViewController {
     private let buttonDisabledPassButton = UIButton(type: .system)
     private let buttonDisabledPartialButton = UIButton(type: .system)
     private let buttonDisabledFailButton = UIButton(type: .system)
+    private let interactiveControlPassButton = UIButton(type: .system)
+    private let interactiveControlPartialButton = UIButton(type: .system)
+    private let interactiveControlFailButton = UIButton(type: .system)
     private let newFormLabelPassButton = UIButton(type: .system)
     private let newFormLabelPartialButton = UIButton(type: .system)
     private let newFormLabelFailButton = UIButton(type: .system)
@@ -259,6 +262,9 @@ class ViewController: UIViewController {
         buttonDisabledPassButton.accessibilityLabel = "Accessibility-ButtonDisabled-Pass"
         buttonDisabledPartialButton.accessibilityLabel = "Accessibility-ButtonDisabled-Partial"
         buttonDisabledFailButton.accessibilityLabel = "Accessibility-ButtonDisabled-Fail"
+        interactiveControlPassButton.accessibilityLabel = "Accessibility-InteractiveControl-Pass"
+        interactiveControlPartialButton.accessibilityLabel = "Accessibility-InteractiveControl-Partial"
+        interactiveControlFailButton.accessibilityLabel = "Accessibility-InteractiveControl-Fail"
         newFormLabelPassButton.accessibilityLabel = "Accessibility-FormLabel-Pass"
         newFormLabelPartialButton.accessibilityLabel = "Accessibility-FormLabel-Partial"
         newFormLabelFailButton.accessibilityLabel = "Accessibility-FormLabel-Fail"
@@ -457,6 +463,9 @@ class ViewController: UIViewController {
         configureButton(buttonDisabledPassButton, title: "Accessibility-ButtonDisabled-Pass", action: #selector(openButtonDisabledPassScreen))
         configureButton(buttonDisabledPartialButton, title: "Accessibility-ButtonDisabled-Partial", action: #selector(openButtonDisabledPartialScreen))
         configureButton(buttonDisabledFailButton, title: "Accessibility-ButtonDisabled-Fail", action: #selector(openButtonDisabledFailScreen))
+        configureButton(interactiveControlPassButton, title: "Accessibility-InteractiveControl-Pass", action: #selector(openInteractiveControlPassScreen))
+        configureButton(interactiveControlPartialButton, title: "Accessibility-InteractiveControl-Partial", action: #selector(openInteractiveControlPartialScreen))
+        configureButton(interactiveControlFailButton, title: "Accessibility-InteractiveControl-Fail", action: #selector(openInteractiveControlFailScreen))
         configureButton(newFormLabelPassButton, title: "Accessibility-FormLabel-Pass", action: #selector(openFormLabelPassScreen))
         configureButton(newFormLabelPartialButton, title: "Accessibility-FormLabel-Partial", action: #selector(openFormLabelPartialScreen))
         configureButton(newFormLabelFailButton, title: "Accessibility-FormLabel-Fail", action: #selector(openFormLabelFailScreen))
@@ -572,6 +581,7 @@ class ViewController: UIViewController {
             newStateTraitPassButton, newStateTraitPartialButton, newStateTraitFailButton,
             newButtonPassButton, newButtonPartialButton, newButtonFailButton,
             buttonDisabledPassButton, buttonDisabledPartialButton, buttonDisabledFailButton,
+            interactiveControlPassButton, interactiveControlPartialButton, interactiveControlFailButton,
             newFormLabelPassButton, newFormLabelPartialButton, newFormLabelFailButton,
             newCustomActionPassButton, newCustomActionPartialButton, newCustomActionFailButton,
             newErrorMessagePassButton, newErrorMessagePartialButton, newErrorMessageFailButton,
@@ -1258,6 +1268,18 @@ class ViewController: UIViewController {
 
     @objc private func openCompositedContrastFailScreen() {
         navigationController?.pushViewController(AccessibleTextContrastCompositedFailViewController(), animated: true)
+    }
+
+    @objc private func openInteractiveControlPassScreen() {
+        navigationController?.pushViewController(AccessibleInteractiveControlPassViewController(), animated: true)
+    }
+
+    @objc private func openInteractiveControlPartialScreen() {
+        navigationController?.pushViewController(AccessibleInteractiveControlPartialViewController(), animated: true)
+    }
+
+    @objc private func openInteractiveControlFailScreen() {
+        navigationController?.pushViewController(AccessibleInteractiveControlFailViewController(), animated: true)
     }
 }
 

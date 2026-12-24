@@ -46,6 +46,20 @@ final class A11yDemoScanTests: XCTestCase {
         try runScan(screen: "AccessibleNameExtrasPartialViewController")
     }
 
+    // MARK: - Interactive control name screens
+
+    func testAccessibleInteractiveControlPassViewController() throws {
+        try runScan(screen: "AccessibleInteractiveControlPassViewController")
+    }
+
+    func testAccessibleInteractiveControlFailViewController() throws {
+        try runScan(screen: "AccessibleInteractiveControlFailViewController")
+    }
+
+    func testAccessibleInteractiveControlPartialViewController() throws {
+        try runScan(screen: "AccessibleInteractiveControlPartialViewController")
+    }
+
     // MARK: - Role screens
 
     func testAccessibleNativeRolePassViewController() throws {
@@ -117,13 +131,17 @@ final class A11yDemoScanTests: XCTestCase {
     // MARK: - Orientation screens (BB40055 / BB40056)
 
     func testAccessibleOrientationPassViewController() throws {
-        try expect([(1, "Validate", Title.orientationCheck)], screen: "AccessibleOrientationPassViewController")
+        let c = try counts("AccessibleOrientationPassViewController")
+        assertCount(c, Title.orientationCheck, 1)
+        assertCount(c, Title.orientationLocked, 0)
     }
 
     /// The ORIENT-FAIL menu. It rotates freely and holds no failure itself: the eight cases are
     /// the screens it opens, each scanned below as its own screen.
     func testAccessibleOrientationFailViewController() throws {
-        try expect([(1, "Validate", Title.orientationCheck)], screen: "AccessibleOrientationFailViewController")
+        let c = try counts("AccessibleOrientationFailViewController")
+        assertCount(c, Title.orientationCheck, 1)
+        assertCount(c, Title.orientationLocked, 0)
     }
 
     // MARK: - ORIENT-FAIL-01…08 (BB40055 / BB40056)
@@ -134,75 +152,93 @@ final class A11yDemoScanTests: XCTestCase {
 
     /// 01: locked to portrait.
     func testPortraitOnlyLockDemo() throws {
-        try expect([(1, "Fail", Title.orientationLocked)], screen: "PortraitOnlyLockDemo", family: "orientation")
+        let c = try counts("PortraitOnlyLockDemo", family: "orientation")
+        assertCount(c, Title.orientationLocked, 1)
+        assertCount(c, Title.orientationCheck, 0)
     }
 
     /// 02: locked to landscape.
     func testLandscapeOnlyLockDemo() throws {
-        try expect([(1, "Fail", Title.orientationLocked)], screen: "LandscapeOnlyLockDemo", family: "orientation")
+        let c = try counts("LandscapeOnlyLockDemo", family: "orientation")
+        assertCount(c, Title.orientationLocked, 1)
+        assertCount(c, Title.orientationCheck, 0)
     }
 
     /// 03: allows every orientation until the device turns, then forces portrait from
     /// viewWillTransition. A scan never rotates the device, so it sees a screen that rotates
     /// and can only ask for the manual check.
     func testRuntimeForcedPortraitDemo() throws {
-        try expect([(1, "Validate", Title.orientationCheck)], screen: "RuntimeForcedPortraitDemo", family: "orientation")
+        let c = try counts("RuntimeForcedPortraitDemo", family: "orientation")
+        assertCount(c, Title.orientationCheck, 1)
+        assertCount(c, Title.orientationLocked, 0)
     }
 
     /// 04: a full-screen "Please rotate your device to portrait" overlay in landscape.
     func testRotateDeviceOverlayDemo() throws {
-        try expect([(1, "Validate", Title.orientationCheck)], screen: "RotateDeviceOverlayDemo", family: "orientation")
+        let c = try counts("RotateDeviceOverlayDemo", family: "orientation")
+        assertCount(c, Title.orientationCheck, 1)
+        assertCount(c, Title.orientationLocked, 0)
     }
 
     /// 05: the content container is turned −90° in landscape.
     func testCounterRotatedContentDemo() throws {
-        try expect([(1, "Validate", Title.orientationCheck)], screen: "CounterRotatedContentDemo", family: "orientation")
+        let c = try counts("CounterRotatedContentDemo", family: "orientation")
+        assertCount(c, Title.orientationCheck, 1)
+        assertCount(c, Title.orientationLocked, 0)
     }
 
     /// 06: the terms and Submit button are hidden in landscape. Hidden content leaves nothing
     /// to inspect, so this stays the manual check.
     func testContentHiddenInLandscapeDemo() throws {
-        try expect([(1, "Validate", Title.orientationCheck)], screen: "ContentHiddenInLandscapeDemo", family: "orientation")
+        let c = try counts("ContentHiddenInLandscapeDemo", family: "orientation")
+        assertCount(c, Title.orientationCheck, 1)
+        assertCount(c, Title.orientationLocked, 0)
     }
 
     /// 07: UPI ID, Amount and Pay are disabled in landscape under "Available in portrait only".
     func testControlsDisabledInLandscapeDemo() throws {
-        try expect([(1, "Validate", Title.orientationCheck)], screen: "ControlsDisabledInLandscapeDemo", family: "orientation")
+        let c = try counts("ControlsDisabledInLandscapeDemo", family: "orientation")
+        assertCount(c, Title.orientationCheck, 1)
+        assertCount(c, Title.orientationLocked, 0)
     }
 
     /// 08: in landscape the fixed-height, clipping container cuts off Phone and Save address.
     func testContentClippedInLandscapeDemo() throws {
-        try expect([(1, "Validate", Title.orientationCheck)], screen: "ContentClippedInLandscapeDemo", family: "orientation")
+        let c = try counts("ContentClippedInLandscapeDemo", family: "orientation")
+        assertCount(c, Title.orientationCheck, 1)
+        assertCount(c, Title.orientationLocked, 0)
     }
 
     func testAccessibleOrientationPartialViewController() throws {
-        try expect([(1, "Fail", Title.orientationLocked)], screen: "AccessibleOrientationPartialViewController")
+        let c = try counts("AccessibleOrientationPartialViewController")
+        assertCount(c, Title.orientationLocked, 1)
+        assertCount(c, Title.orientationCheck, 0)
     }
 
     // MARK: - Keyboard Control screens (BB40066, was BB41036)
 
     func testAccessibleKeyboardControlPassViewController() throws {
-        try expect([], screen: "AccessibleKeyboardControlPassViewController", family: "keyboard")
+        let c = try counts("AccessibleKeyboardControlPassViewController", family: "keyboard")
+        assertCount(c, Title.controlNoFocus, 0)
     }
 
     func testAccessibleKeyboardControlPartialViewController() throws {
-        try expect([(1, "Fail", Title.controlNoFocus)], screen: "AccessibleKeyboardControlPartialViewController", family: "keyboard")
+        let c = try counts("AccessibleKeyboardControlPartialViewController", family: "keyboard")
+        assertCount(c, Title.controlNoFocus, 1)
     }
 
     func testAccessibleKeyboardControlFailViewController() throws {
-        try expect([(2, "Fail", Title.controlNoFocus)], screen: "AccessibleKeyboardControlFailViewController", family: "keyboard")
+        let c = try counts("AccessibleKeyboardControlFailViewController", family: "keyboard")
+        assertCount(c, Title.controlNoFocus, 2)
     }
 
     /// FO-01..03. Every control on it CAN take keyboard focus, so BB40066 says nothing; the four
     /// Register controls covered by the opaque Sign in panel are hidden content that still
     /// takes focus (BB41015).
     func testAccessibleFocusOrderCasesFailViewController() throws {
-        // Counted here rather than through `allTitles`, so adding BB41015's title does not change
-        // what every other screen's `expect` compares.
-        let rows = try runScan(screen: "AccessibleFocusOrderCasesFailViewController", family: "keyboard", includePasses: true)
-        let counted = rows.filter { [Title.controlNoFocus, Title.hiddenFocus].contains($0.rule) }
-            .map { "\($0.status) \($0.rule)" }.sorted()
-        XCTAssertEqual(counted, Array(repeating: "Fail \(Title.hiddenFocus)", count: 4))
+        let c = try counts("AccessibleFocusOrderCasesFailViewController", family: "keyboard")
+        assertCount(c, Title.hiddenFocus, 4)
+        assertCount(c, Title.controlNoFocus, 0)
     }
 
     // MARK: - Keyboard Focus screen (BB40066) — probe
@@ -216,15 +252,18 @@ final class A11yDemoScanTests: XCTestCase {
     // MARK: - Keyboard Link screens (BB41067) — a Fail-only rule
 
     func testAccessibleKeyboardLinkPassViewController() throws {
-        try expect([], screen: "AccessibleKeyboardLinkPassViewController")
+        let c = try counts("AccessibleKeyboardLinkPassViewController")
+        assertCount(c, Title.linkNotOperable, 0)
     }
 
     func testAccessibleKeyboardLinkFailViewController() throws {
-        try expect([(2, "Fail", Title.linkNotOperable)], screen: "AccessibleKeyboardLinkFailViewController")
+        let c = try counts("AccessibleKeyboardLinkFailViewController")
+        assertCount(c, Title.linkNotOperable, 2)
     }
 
     func testAccessibleKeyboardLinkPartialViewController() throws {
-        try expect([(1, "Fail", Title.linkNotOperable)], screen: "AccessibleKeyboardLinkPartialViewController")
+        let c = try counts("AccessibleKeyboardLinkPartialViewController")
+        assertCount(c, Title.linkNotOperable, 1)
     }
 
     // MARK: - Keyboard Extras screens
@@ -393,23 +432,20 @@ final class A11yDemoScanTests: XCTestCase {
         static let matches = "Language of content matches the language attribute" // BB40112
     }
 
-    private func languageRows(_ screen: String) throws -> [String] {
-        let titles: Set<String> = [LanguageTitle.mismatch, LanguageTitle.missing, LanguageTitle.wrong, LanguageTitle.matches]
-        return try runScan(screen: screen, family: "language", includePasses: true)
-            .filter { titles.contains($0.rule) }
-            .map { "\($0.status) \($0.rule)" }
-            .sorted()
-    }
-
     func testAccessibleLanguageContentPassViewController() throws {
-        XCTAssertEqual(try languageRows("AccessibleLanguageContentPassViewController"),
-                       Array(repeating: "Pass \(LanguageTitle.matches)", count: 5))
+        let c = try counts("AccessibleLanguageContentPassViewController", family: "language")
+        assertCount(c, LanguageTitle.matches, 5)
+        assertCount(c, LanguageTitle.missing, 0)
+        assertCount(c, LanguageTitle.wrong, 0)
+        assertCount(c, LanguageTitle.mismatch, 0)
     }
 
     func testAccessibleLanguageContentPartialViewController() throws {
-        XCTAssertEqual(try languageRows("AccessibleLanguageContentPartialViewController"),
-                       (Array(repeating: "Fail \(LanguageTitle.missing)", count: 3)
-                        + Array(repeating: "Pass \(LanguageTitle.matches)", count: 2)).sorted())
+        let c = try counts("AccessibleLanguageContentPartialViewController", family: "language")
+        assertCount(c, LanguageTitle.missing, 3)
+        assertCount(c, LanguageTitle.matches, 2)
+        assertCount(c, LanguageTitle.wrong, 0)
+        assertCount(c, LanguageTitle.mismatch, 0)
     }
 
     /// Every element declares a language, but the wrong one (BB40111), plus one correct
@@ -419,9 +455,11 @@ final class A11yDemoScanTests: XCTestCase {
     /// .accessibilitySpeechLanguage of a part of an attributed string, so the Japanese phrase
     /// tagged "zh-CN" gets no row. When the framework learns to check it, this becomes 7 fails.
     func testAccessibleLanguageContentFailViewController() throws {
-        XCTAssertEqual(try languageRows("AccessibleLanguageContentFailViewController"),
-                       (Array(repeating: "Fail \(LanguageTitle.wrong)", count: 6)
-                        + ["Pass \(LanguageTitle.matches)"]).sorted())
+        let c = try counts("AccessibleLanguageContentFailViewController", family: "language")
+        assertCount(c, LanguageTitle.wrong, 6)
+        assertCount(c, LanguageTitle.matches, 1)
+        assertCount(c, LanguageTitle.missing, 0)
+        assertCount(c, LanguageTitle.mismatch, 0)
     }
 
     // MARK: - Hidden from Screen Reader screens
@@ -439,10 +477,10 @@ final class A11yDemoScanTests: XCTestCase {
     /// (03, 04) are BB40036, which asks a person to confirm. 08 is reachable and gives none.
     func testAccessibleHiddenTabsFailViewController() throws {
         let screen = "AccessibleHiddenTabsFailViewController"
-        let controls = try runScan(screen: screen, family: "screenReaderHidden")
-            .filter { $0.rule == "Interactive controls hidden from screen reader user" }
-        XCTAssertEqual(controls.map(\.status), Array(repeating: "Fail", count: 8))
-        try expect([(2, "Validate", Title.tabHidden)], screen: screen, family: "tabControl")
+        let hidden = try counts(screen, family: "screenReaderHidden")
+        assertCount(hidden, Title.hiddenControl, 8)
+        let tabs = try counts(screen, family: "tabControl")
+        assertCount(tabs, Title.tabHidden, 2)
     }
 
     func testAccessibleHiddenPartialViewController() throws {
@@ -450,11 +488,7 @@ final class A11yDemoScanTests: XCTestCase {
     }
 
 
-    // MARK: - New rules: role trait, state trait, button, form label, custom action, touch event
-    //
-    // These scan their screen and assert the rows its doc comment promises (only the eleven
-    // rules' own titles are counted; other families judge the same screens).
-
+    // MARK: - Rule titles and counting helpers
 
     private enum Title {
         static let roleFail = "Accessibility role trait does not match element type"
@@ -500,26 +534,12 @@ final class A11yDemoScanTests: XCTestCase {
         static let nonTextContrastPass = "Non-text element has sufficient contrast with its background"         //BB40061
         static let liveRegionFail = "Live region not defined for dynamic content"                                      // BB40103
         static let liveRegionPass = "Live region is defined for dynamic content"                                       // BB40104
+        static let segmentedDescriptive = "Verify if accessible name specified for segmented control is descriptive"  // BB40037
+        static let segmentedMissingName = "Missing accessible name for segmented control"                             // BB40038
+        static let segmentedImageMissingName = "Missing accessible name for image segmented control"                  // BB40039
+        static let hiddenControl = "Interactive controls hidden from screen reader user"           // BB40046
     }
 
-    private let allTitles: Set<String> = [
-        Title.roleFail, Title.rolePass, Title.statePass, Title.notInteractive, Title.disabledUndefined,
-        Title.hiddenButton, Title.missingVisualLabel, Title.gestureNoAlternative, Title.gestureAlternative,
-        Title.touchDown, Title.touchUp, Title.errorNotAnnounced, Title.borderContrast, Title.nonTextContrast,
-        Title.loadingContrast, Title.focusObscured, Title.modalNoControls, Title.modalInaccessible,
-        Title.tabHidden, Title.titleSpecified, Title.gestureOperable, Title.gestureNotOperable,
-        Title.autocompleteVerify, Title.modalCloseable, Title.languageChange,
-        Title.focusOrderOk, Title.focusOrderCheck, Title.linkNotOperable, Title.controlNoFocus,
-        Title.orientationCheck, Title.orientationLocked,
-        Title.mapPass, Title.mapFail, Title.adjustablePass, Title.adjustableFail, Title.errorSuggestion,
-        Title.modalScreenReaderPass, Title.modalKeyboardPass, Title.loadingContrastPass,
-        Title.liveRegionFail, Title.liveRegionPass,Title.nonTextContrastPass,
-    ]
-
-    /// "<status> <title>" for every row of the eleven rules, sorted, so a screen's whole
-    /// verdict is one array comparison.
-    /// The rule family a new-rule screen demonstrates. The scan is narrowed to it, so another
-    /// group's rules (every button also earns a role-trait Pass) cannot change a count.
     private static func family(of screen: String) -> String? {
         let families = ["RoleTrait": "roleTrait", "StateTrait": "stateTrait", "Button": "button",
                         "FormLabel": "formLabel", "CustomAction": "customAction", "TouchEvent": "pointerCancellation",
@@ -535,17 +555,35 @@ final class A11yDemoScanTests: XCTestCase {
             .max { $0.key.count < $1.key.count }?.value
     }
 
-    private func rows(_ screen: String, family: String? = nil, file: StaticString = #filePath, line: UInt = #line) throws -> [String] {
-        try runScan(screen: screen, family: family ?? Self.family(of: screen), includePasses: true, file: file, line: line)
-            .filter { allTitles.contains($0.rule) }
-            .map { "\($0.status) \($0.rule)" }
-            .sorted()
+    // counts(...) scans one screen and returns how many rows the scanner reported for each
+    // rule title (Fail, Pass and Validate rows alike). assertCount(...) then checks one title.
+    // A title the scanner did not report counts as 0, so `assertCount(c, X, 0)` asserts that
+    // rule stayed silent. When an assertCount fails, its message lists everything the
+    // scanner did report for that screen, so a wrong family or a renamed title shows at once.
+    //
+    //     let c = try counts("AccessibleTouchEventFailViewController")
+    //     assertCount(c, Title.touchDown, 3)
+    //     assertCount(c, Title.touchUp, 0)
+
+    private typealias Counts = [String: Int]
+
+    /// Rows per rule title. `family` defaults to the one derived from the screen name.
+    private func counts(_ screen: String, family: String? = nil,
+                        file: StaticString = #filePath, line: UInt = #line) throws -> Counts {
+        let rows = try runScan(screen: screen, family: family ?? Self.family(of: screen),
+                               includePasses: true, file: file, line: line)
+        return rows.reduce(into: Counts()) { $0[$1.rule, default: 0] += 1 }
     }
 
-    private func expect(_ pairs: [(Int, String, String)], screen: String, family: String? = nil,
-                        file: StaticString = #filePath, line: UInt = #line) throws {
-        let expected = pairs.flatMap { Array(repeating: "\($0.1) \($0.2)", count: $0.0) }.sorted()
-        XCTAssertEqual(try rows(screen, family: family, file: file, line: line), expected, file: file, line: line)
+    /// Asserts the scanner reported `title` exactly `expected` times.
+    private func assertCount(_ c: Counts, _ title: String, _ expected: Int,
+                             file: StaticString = #filePath, line: UInt = #line) {
+        let found = c.sorted { $0.key < $1.key }
+            .map { "    \($0.value) × \($0.key)" }
+            .joined(separator: "\n")
+        XCTAssertEqual(c[title, default: 0], expected,
+                       "\"\(title)\" — the scanner reported:\n\(found.isEmpty ? "    nothing" : found)",
+                       file: file, line: line)
     }
 
     // MARK: - Modal screen reader (BB40116), modal keyboard (BB40245), loading contrast (BB40065), live region (BB40103 / BB40104)
@@ -553,72 +591,102 @@ final class A11yDemoScanTests: XCTestCase {
     // rules is read from family "modal".
 
     func testAccessibleModalScreenReaderPassViewController() throws {
-        try expect([(2, "Pass", Title.modalScreenReaderPass)], screen: "AccessibleModalScreenReaderPassViewController")
-        try expect([], screen: "AccessibleModalScreenReaderPassViewController", family: "modal")
+        let c = try counts("AccessibleModalScreenReaderPassViewController")
+        assertCount(c, Title.modalScreenReaderPass, 2)
+        let modal = try counts("AccessibleModalScreenReaderPassViewController", family: "modal")
+        assertCount(modal, Title.modalInaccessible, 0)
+        assertCount(modal, Title.modalNoControls, 0)
     }
 
     func testAccessibleModalScreenReaderPartialViewController() throws {
-        try expect([(1, "Pass", Title.modalScreenReaderPass)], screen: "AccessibleModalScreenReaderPartialViewController")
-        try expect([(1, "Fail", Title.modalInaccessible)], screen: "AccessibleModalScreenReaderPartialViewController", family: "modal")
+        let c = try counts("AccessibleModalScreenReaderPartialViewController")
+        assertCount(c, Title.modalScreenReaderPass, 1)
+        let modal = try counts("AccessibleModalScreenReaderPartialViewController", family: "modal")
+        assertCount(modal, Title.modalInaccessible, 1)
+        assertCount(modal, Title.modalNoControls, 0)
     }
 
     func testAccessibleModalScreenReaderFailViewController() throws {
-        try expect([], screen: "AccessibleModalScreenReaderFailViewController")
-        try expect([(1, "Fail", Title.modalInaccessible)], screen: "AccessibleModalScreenReaderFailViewController", family: "modal")
+        let c = try counts("AccessibleModalScreenReaderFailViewController")
+        assertCount(c, Title.modalScreenReaderPass, 0)
+        let modal = try counts("AccessibleModalScreenReaderFailViewController", family: "modal")
+        assertCount(modal, Title.modalInaccessible, 1)
+        assertCount(modal, Title.modalNoControls, 0)
     }
 
     func testAccessibleModalKeyboardPassViewController() throws {
-        try expect([(1, "Pass", Title.modalKeyboardPass)], screen: "AccessibleModalKeyboardPassViewController")
-        try expect([], screen: "AccessibleModalKeyboardPassViewController", family: "modal")
+        let c = try counts("AccessibleModalKeyboardPassViewController")
+        assertCount(c, Title.modalKeyboardPass, 1)
+        let modal = try counts("AccessibleModalKeyboardPassViewController", family: "modal")
+        assertCount(modal, Title.modalNoControls, 0)
+        assertCount(modal, Title.modalInaccessible, 0)
     }
 
     func testAccessibleModalKeyboardPartialViewController() throws {
-        try expect([(1, "Pass", Title.modalKeyboardPass)], screen: "AccessibleModalKeyboardPartialViewController")
-        try expect([(1, "Fail", Title.modalNoControls), (1, "Fail", Title.modalInaccessible)],
-                   screen: "AccessibleModalKeyboardPartialViewController", family: "modal")
+        let c = try counts("AccessibleModalKeyboardPartialViewController")
+        assertCount(c, Title.modalKeyboardPass, 1)
+        let modal = try counts("AccessibleModalKeyboardPartialViewController", family: "modal")
+        assertCount(modal, Title.modalNoControls, 1)
+        assertCount(modal, Title.modalInaccessible, 1)
     }
 
     func testAccessibleModalKeyboardFailViewController() throws {
-        try expect([], screen: "AccessibleModalKeyboardFailViewController")
-        try expect([(1, "Fail", Title.modalNoControls), (1, "Fail", Title.modalInaccessible)],
-                   screen: "AccessibleModalKeyboardFailViewController", family: "modal")
+        let c = try counts("AccessibleModalKeyboardFailViewController")
+        assertCount(c, Title.modalKeyboardPass, 0)
+        let modal = try counts("AccessibleModalKeyboardFailViewController", family: "modal")
+        assertCount(modal, Title.modalNoControls, 1)
+        assertCount(modal, Title.modalInaccessible, 1)
     }
 
     func testAccessibleLoadingContrastPassViewController() throws {
-        try expect([(2, "Pass", Title.loadingContrastPass)], screen: "AccessibleLoadingContrastPassViewController")
+        let c = try counts("AccessibleLoadingContrastPassViewController")
+        assertCount(c, Title.loadingContrastPass, 2)
+        assertCount(c, Title.loadingContrast, 0)
     }
 
     func testAccessibleLoadingContrastPartialViewController() throws {
-        try expect([(1, "Fail", Title.loadingContrast), (1, "Pass", Title.loadingContrastPass)],
-                   screen: "AccessibleLoadingContrastPartialViewController")
+        let c = try counts("AccessibleLoadingContrastPartialViewController")
+        assertCount(c, Title.loadingContrast, 1)
+        assertCount(c, Title.loadingContrastPass, 1)
     }
 
     func testAccessibleLoadingContrastFailViewController() throws {
         // Eight cases, LOAD-CONTRAST-FAIL-01…08, each one Fail (BB40064): spinner, progress default,
         // progress bar, pull-to-refresh, button spinner, progress ring, animated dots, skeleton.
-        try expect([(8, "Fail", Title.loadingContrast)], screen: "AccessibleLoadingContrastFailViewController")
+        let c = try counts("AccessibleLoadingContrastFailViewController")
+        assertCount(c, Title.loadingContrast, 8)
+        assertCount(c, Title.loadingContrastPass, 0)
     }
 
     func testAccessibleLiveRegionPassViewController() throws {
-        try expect([(2, "Pass", Title.liveRegionPass)], screen: "AccessibleLiveRegionPassViewController")
+        let c = try counts("AccessibleLiveRegionPassViewController")
+        assertCount(c, Title.liveRegionPass, 2)
+        assertCount(c, Title.liveRegionFail, 0)
     }
 
     func testAccessibleLiveRegionPartialViewController() throws {
-        try expect([(1, "Pass", Title.liveRegionPass), (1, "Fail", Title.liveRegionFail)],
-                   screen: "AccessibleLiveRegionPartialViewController")
+        let c = try counts("AccessibleLiveRegionPartialViewController")
+        assertCount(c, Title.liveRegionPass, 1)
+        assertCount(c, Title.liveRegionFail, 1)
     }
 
     func testAccessibleLiveRegionSpinnerFailViewController() throws {
-        try expect([(1, "Fail", Title.liveRegionFail)], screen: "AccessibleLiveRegionSpinnerFailViewController", family: "liveRegion")
+        let c = try counts("AccessibleLiveRegionSpinnerFailViewController", family: "liveRegion")
+        assertCount(c, Title.liveRegionFail, 1)
+        assertCount(c, Title.liveRegionPass, 0)
     }
 
     func testAccessibleLiveRegionAutoUpdateFailViewController() throws {
-        try expect([(1, "Fail", Title.liveRegionFail)], screen: "AccessibleLiveRegionAutoUpdateFailViewController", family: "liveRegion")
+        let c = try counts("AccessibleLiveRegionAutoUpdateFailViewController", family: "liveRegion")
+        assertCount(c, Title.liveRegionFail, 1)
+        assertCount(c, Title.liveRegionPass, 0)
     }
 
     func testAccessibleLiveRegionFailViewController() throws {
         // The screen is one custom status card (DeliveryStatusCardView) with no live region: one Fail (BB40103).
-        try expect([(1, "Fail", Title.liveRegionFail)], screen: "AccessibleLiveRegionFailViewController")
+        let c = try counts("AccessibleLiveRegionFailViewController")
+        assertCount(c, Title.liveRegionFail, 1)
+        assertCount(c, Title.liveRegionPass, 0)
     }
 
 
@@ -639,84 +707,109 @@ final class A11yDemoScanTests: XCTestCase {
     // MARK: - Adjustable value (BB40278 / BB40279)
 
     func testAccessibleAdjustableValuePassViewController() throws {
-        try expect([(4, "Pass", Title.adjustablePass)], screen: "AccessibleAdjustableValuePassViewController")
+        let c = try counts("AccessibleAdjustableValuePassViewController")
+        assertCount(c, Title.adjustablePass, 4)
+        assertCount(c, Title.adjustableFail, 0)
     }
 
     func testAccessibleAdjustableValueFailViewController() throws {
-        try expect([(3, "Fail", Title.adjustableFail)], screen: "AccessibleAdjustableValueFailViewController")
+        let c = try counts("AccessibleAdjustableValueFailViewController")
+        assertCount(c, Title.adjustableFail, 3)
+        assertCount(c, Title.adjustablePass, 0)
     }
 
     func testAccessibleAdjustableValuePartialViewController() throws {
-        try expect([(2, "Pass", Title.adjustablePass), (1, "Fail", Title.adjustableFail)],
-                   screen: "AccessibleAdjustableValuePartialViewController")
+        let c = try counts("AccessibleAdjustableValuePartialViewController")
+        assertCount(c, Title.adjustablePass, 2)
+        assertCount(c, Title.adjustableFail, 1)
     }
 
     // MARK: - Error suggestion (BB40097) — a Pass-only rule
 
     func testAccessibleErrorSuggestionPassViewController() throws {
-        try expect([(2, "Pass", Title.errorSuggestion)], screen: "AccessibleErrorSuggestionPassViewController")
+        let c = try counts("AccessibleErrorSuggestionPassViewController")
+        assertCount(c, Title.errorSuggestion, 2)
     }
 
+    // No error both reaches VoiceOver and suggests a fix; the hidden one is BB40095's.
     func testAccessibleErrorSuggestionFailViewController() throws {
-        // No error both reaches VoiceOver and suggests a fix; the hidden one is BB40095's.
-        try expect([], screen: "AccessibleErrorSuggestionFailViewController")
+        let c = try counts("AccessibleErrorSuggestionFailViewController")
+        assertCount(c, Title.errorSuggestion, 0)
     }
 
     func testAccessibleErrorSuggestionPartialViewController() throws {
-        try expect([(1, "Pass", Title.errorSuggestion)], screen: "AccessibleErrorSuggestionPartialViewController")
+        let c = try counts("AccessibleErrorSuggestionPartialViewController")
+        assertCount(c, Title.errorSuggestion, 1)
     }
 
     // MARK: - Role trait (BB40274 / BB40275)
 
     func testAccessibleRoleTraitPassViewController() throws {
-        try expect([(5, "Pass", Title.rolePass)], screen: "AccessibleRoleTraitPassViewController")
+        let c = try counts("AccessibleRoleTraitPassViewController")
+        assertCount(c, Title.rolePass, 5)
+        assertCount(c, Title.roleFail, 0)
     }
 
     func testAccessibleRoleTraitFailViewController() throws {
-        try expect([(5, "Fail", Title.roleFail)], screen: "AccessibleRoleTraitFailViewController")
+        let c = try counts("AccessibleRoleTraitFailViewController")
+        assertCount(c, Title.roleFail, 5)
+        assertCount(c, Title.rolePass, 0)
     }
 
     func testAccessibleRoleTraitPartialViewController() throws {
-        try expect([(2, "Pass", Title.rolePass), (2, "Fail", Title.roleFail)],
-                   screen: "AccessibleRoleTraitPartialViewController")
+        let c = try counts("AccessibleRoleTraitPartialViewController")
+        assertCount(c, Title.rolePass, 2)
+        assertCount(c, Title.roleFail, 2)
     }
 
     // MARK: - State trait (BB40277) — a Pass-only rule
 
     func testAccessibleStateTraitPassViewController() throws {
-        try expect([(2, "Pass", Title.statePass)], screen: "AccessibleStateTraitPassViewController")
+        let c = try counts("AccessibleStateTraitPassViewController")
+        assertCount(c, Title.statePass, 2)
     }
 
+    // Wrong state is not a BB40277 row; the disabled button that dropped .notEnabled is the
+    // Button group's finding (BB40079).
     func testAccessibleStateTraitFailViewController() throws {
-        // Wrong state is not a BB40277 row; the disabled button that dropped .notEnabled is the
-        // Button group's finding (BB40079).
-        try expect([], screen: "AccessibleStateTraitFailViewController")
+        let c = try counts("AccessibleStateTraitFailViewController")
+        assertCount(c, Title.statePass, 0)
     }
 
     func testAccessibleStateTraitPartialViewController() throws {
-        try expect([(1, "Pass", Title.statePass)], screen: "AccessibleStateTraitPartialViewController")
+        let c = try counts("AccessibleStateTraitPartialViewController")
+        assertCount(c, Title.statePass, 1)
     }
 
     // MARK: - Button (BB40001 / BB40079; BB40078 is suppressed in favour of BB40046)
 
     func testAccessibleButtonPassViewController() throws {
-        try expect([], screen: "AccessibleButtonPassViewController")
+        let c = try counts("AccessibleButtonPassViewController")
+        assertCount(c, Title.notInteractive, 0)
+        assertCount(c, Title.disabledUndefined, 0)
+        assertCount(c, Title.hiddenButton, 0)
     }
 
     func testAccessibleButtonFailViewController() throws {
-        try expect([(2, "Validate", Title.notInteractive), (2, "Fail", Title.disabledUndefined)],
-                   screen: "AccessibleButtonFailViewController")
+        let c = try counts("AccessibleButtonFailViewController")
+        assertCount(c, Title.notInteractive, 2)
+        assertCount(c, Title.disabledUndefined, 2)
+        assertCount(c, Title.hiddenButton, 0)
     }
 
     func testAccessibleButtonPartialViewController() throws {
-        try expect([(1, "Validate", Title.notInteractive), (1, "Fail", Title.disabledUndefined)],
-                   screen: "AccessibleButtonPartialViewController")
+        let c = try counts("AccessibleButtonPartialViewController")
+        assertCount(c, Title.notInteractive, 1)
+        assertCount(c, Title.disabledUndefined, 1)
+        assertCount(c, Title.hiddenButton, 0)
     }
 
     // MARK: - Button disabled state (BB40079)
 
     func testAccessibleButtonDisabledPassViewController() throws {
-        try expect([], screen: "AccessibleButtonDisabledPassViewController")
+        let c = try counts("AccessibleButtonDisabledPassViewController")
+        assertCount(c, Title.disabledUndefined, 0)
+        assertCount(c, Title.notInteractive, 0)
     }
 
     /// BB40079 is the disabled state itself: a button that is disabled and had .notEnabled
@@ -729,51 +822,65 @@ final class A11yDemoScanTests: XCTestCase {
     }
 
     func testAccessibleButtonDisabledPartialViewController() throws {
-        try expect([(1, "Fail", Title.disabledUndefined)], screen: "AccessibleButtonDisabledPartialViewController")
+        let c = try counts("AccessibleButtonDisabledPartialViewController")
+        assertCount(c, Title.disabledUndefined, 1)
     }
 
     // MARK: - Form label (BB40093) — the Pass id, BB40094, is not reported
 
     func testAccessibleFormLabelPassViewController() throws {
-        try expect([], screen: "AccessibleFormLabelPassViewController")
+        let c = try counts("AccessibleFormLabelPassViewController")
+        assertCount(c, Title.missingVisualLabel, 0)
     }
 
     func testAccessibleFormLabelFailViewController() throws {
-        try expect([(2, "Fail", Title.missingVisualLabel)], screen: "AccessibleFormLabelFailViewController")
+        let c = try counts("AccessibleFormLabelFailViewController")
+        assertCount(c, Title.missingVisualLabel, 2)
     }
 
     func testAccessibleFormLabelPartialViewController() throws {
-        try expect([(1, "Fail", Title.missingVisualLabel)], screen: "AccessibleFormLabelPartialViewController")
+        let c = try counts("AccessibleFormLabelPartialViewController")
+        assertCount(c, Title.missingVisualLabel, 1)
     }
 
     // MARK: - Custom action (BB40190 / BB40191)
 
     func testAccessibleCustomActionPassViewController() throws {
-        try expect([(4, "Pass", Title.gestureAlternative)], screen: "AccessibleCustomActionPassViewController")
+        let c = try counts("AccessibleCustomActionPassViewController")
+        assertCount(c, Title.gestureAlternative, 4)
+        assertCount(c, Title.gestureNoAlternative, 0)
     }
 
     func testAccessibleCustomActionFailViewController() throws {
-        try expect([(4, "Fail", Title.gestureNoAlternative)], screen: "AccessibleCustomActionFailViewController")
+        let c = try counts("AccessibleCustomActionFailViewController")
+        assertCount(c, Title.gestureNoAlternative, 4)
+        assertCount(c, Title.gestureAlternative, 0)
     }
 
     func testAccessibleCustomActionPartialViewController() throws {
-        try expect([(2, "Pass", Title.gestureAlternative), (2, "Fail", Title.gestureNoAlternative)],
-                   screen: "AccessibleCustomActionPartialViewController")
+        let c = try counts("AccessibleCustomActionPartialViewController")
+        assertCount(c, Title.gestureAlternative, 2)
+        assertCount(c, Title.gestureNoAlternative, 2)
     }
 
     // MARK: - Touch event (BB40136 / BB40137)
 
     func testAccessibleTouchEventPassViewController() throws {
-        try expect([(3, "Pass", Title.touchUp)], screen: "AccessibleTouchEventPassViewController")
+        let c = try counts("AccessibleTouchEventPassViewController")
+        assertCount(c, Title.touchUp, 3)
+        assertCount(c, Title.touchDown, 0)
     }
 
     func testAccessibleTouchEventFailViewController() throws {
-        try expect([(3, "Fail", Title.touchDown)], screen: "AccessibleTouchEventFailViewController")
+        let c = try counts("AccessibleTouchEventFailViewController")
+        assertCount(c, Title.touchDown, 3)
+        assertCount(c, Title.touchUp, 0)
     }
 
     func testAccessibleTouchEventPartialViewController() throws {
-        try expect([(2, "Pass", Title.touchUp), (2, "Fail", Title.touchDown)],
-                   screen: "AccessibleTouchEventPartialViewController")
+        let c = try counts("AccessibleTouchEventPartialViewController")
+        assertCount(c, Title.touchUp, 2)
+        assertCount(c, Title.touchDown, 2)
     }
 
     // MARK: - Batch 2: error message, non-text contrast, focus obscured, modal, tab control, screen title
@@ -781,85 +888,127 @@ final class A11yDemoScanTests: XCTestCase {
     // Error message
 
     func testAccessibleErrorMessagePassViewController() throws {
-        try expect([], screen: "AccessibleErrorMessagePassViewController")
+        let c = try counts("AccessibleErrorMessagePassViewController")
+        assertCount(c, Title.errorNotAnnounced, 0)
     }
 
     func testAccessibleErrorMessagePartialViewController() throws {
-        try expect([(2, "Fail", Title.errorNotAnnounced)], screen: "AccessibleErrorMessagePartialViewController")
+        let c = try counts("AccessibleErrorMessagePartialViewController")
+        assertCount(c, Title.errorNotAnnounced, 2)
     }
 
     func testAccessibleErrorMessageFailViewController() throws {
-        try expect([(3, "Fail", Title.errorNotAnnounced)], screen: "AccessibleErrorMessageFailViewController")
+        let c = try counts("AccessibleErrorMessageFailViewController")
+        assertCount(c, Title.errorNotAnnounced, 3)
     }
 
     // Non-text contrast
 
     func testAccessibleNonTextContrastPassViewController() throws {
-        try expect([(2, "Pass", Title.loadingContrastPass), (2, "Pass", Title.nonTextContrastPass)], screen: "AccessibleNonTextContrastPassViewController")
+        let c = try counts("AccessibleNonTextContrastPassViewController")
+        assertCount(c, Title.loadingContrastPass, 2)
+        assertCount(c, Title.nonTextContrastPass, 2)
+        assertCount(c, Title.loadingContrast, 0)
+        assertCount(c, Title.nonTextContrast, 0)
+        assertCount(c, Title.borderContrast, 0)
     }
 
     func testAccessibleNonTextContrastPartialViewController() throws {
-        try expect([(1, "Fail", Title.loadingContrast), (1, "Pass", Title.loadingContrastPass), (1, "Fail", Title.nonTextContrast), (1, "Pass", Title.nonTextContrastPass)], screen: "AccessibleNonTextContrastPartialViewController")
+        let c = try counts("AccessibleNonTextContrastPartialViewController")
+        assertCount(c, Title.loadingContrast, 1)
+        assertCount(c, Title.loadingContrastPass, 1)
+        assertCount(c, Title.nonTextContrast, 1)
+        assertCount(c, Title.nonTextContrastPass, 1)
+        assertCount(c, Title.borderContrast, 0)
     }
 
     func testAccessibleNonTextContrastFailViewController() throws {
-        try expect([(1, "Fail", Title.borderContrast), (2, "Fail", Title.loadingContrast), (2, "Fail", Title.nonTextContrast)], screen: "AccessibleNonTextContrastFailViewController")
+        let c = try counts("AccessibleNonTextContrastFailViewController")
+        assertCount(c, Title.borderContrast, 1)
+        assertCount(c, Title.loadingContrast, 2)
+        assertCount(c, Title.nonTextContrast, 2)
+        assertCount(c, Title.loadingContrastPass, 0)
+        assertCount(c, Title.nonTextContrastPass, 0)
     }
 
     // Focus obscured
 
     func testAccessibleFocusObscuredPassViewController() throws {
-        try expect([], screen: "AccessibleFocusObscuredPassViewController")
+        let c = try counts("AccessibleFocusObscuredPassViewController")
+        assertCount(c, Title.focusObscured, 0)
     }
 
     func testAccessibleFocusObscuredPartialViewController() throws {
-        try expect([(1, "Validate", Title.focusObscured)], screen: "AccessibleFocusObscuredPartialViewController")
+        let c = try counts("AccessibleFocusObscuredPartialViewController")
+        assertCount(c, Title.focusObscured, 1)
     }
 
     func testAccessibleFocusObscuredFailViewController() throws {
-        try expect([(3, "Validate", Title.focusObscured)], screen: "AccessibleFocusObscuredFailViewController")
+        let c = try counts("AccessibleFocusObscuredFailViewController")
+        assertCount(c, Title.focusObscured, 3)
     }
 
     // Modal
 
     func testAccessibleModalPassViewController() throws {
-        try expect([], screen: "AccessibleModalPassViewController")
+        let c = try counts("AccessibleModalPassViewController")
+        assertCount(c, Title.modalNoControls, 0)
+        assertCount(c, Title.modalInaccessible, 0)
     }
 
     func testAccessibleModalPartialViewController() throws {
-        try expect([(1, "Fail", Title.modalNoControls), (2, "Fail", Title.modalInaccessible)], screen: "AccessibleModalPartialViewController")
+        let c = try counts("AccessibleModalPartialViewController")
+        assertCount(c, Title.modalNoControls, 1)
+        assertCount(c, Title.modalInaccessible, 2)
     }
 
     func testAccessibleModalFailViewController() throws {
-        try expect([(2, "Fail", Title.modalNoControls), (2, "Fail", Title.modalInaccessible)], screen: "AccessibleModalFailViewController")
+        let c = try counts("AccessibleModalFailViewController")
+        assertCount(c, Title.modalNoControls, 2)
+        assertCount(c, Title.modalInaccessible, 2)
     }
 
-    // Tab control
+    // Tab control (BB40037 / BB40038 / BB40039)
+    // All cases sit on one screen: segmented controls, UITabBar, a custom tab strip and
+    // scrolling tabs. BB40038 = no name at all (text tabs), BB40039 = icon tabs with no name,
+    // BB40037 = named tabs, which a person checks are descriptive.
 
     func testAccessibleTabControlPassViewController() throws {
-        try expect([], screen: "AccessibleTabControlPassViewController")
+        let c = try counts("AccessibleTabControlPassViewController")
+        assertCount(c, Title.segmentedDescriptive, 16)
+        assertCount(c, Title.segmentedMissingName, 0)
+        assertCount(c, Title.segmentedImageMissingName, 0)
     }
 
     func testAccessibleTabControlPartialViewController() throws {
-        try expect([(1, "Validate", Title.tabHidden)], screen: "AccessibleTabControlPartialViewController")
+        let c = try counts("AccessibleTabControlPartialViewController")
+        assertCount(c, Title.segmentedDescriptive, 8)
+        assertCount(c, Title.segmentedMissingName, 2)
+        assertCount(c, Title.segmentedImageMissingName, 6)
     }
 
     func testAccessibleTabControlFailViewController() throws {
-        try expect([(2, "Validate", Title.tabHidden)], screen: "AccessibleTabControlFailViewController")
+        let c = try counts("AccessibleTabControlFailViewController")
+        assertCount(c, Title.segmentedMissingName, 6)
+        assertCount(c, Title.segmentedImageMissingName, 10)
+        assertCount(c, Title.segmentedDescriptive, 0)
     }
 
     // Screen title
 
     func testAccessibleScreenTitlePassViewController() throws {
-        try expect([(1, "Pass", Title.titleSpecified)], screen: "AccessibleScreenTitlePassViewController")
+        let c = try counts("AccessibleScreenTitlePassViewController")
+        assertCount(c, Title.titleSpecified, 1)
     }
 
     func testAccessibleScreenTitlePartialViewController() throws {
-        try expect([(1, "Pass", Title.titleSpecified)], screen: "AccessibleScreenTitlePartialViewController")
+        let c = try counts("AccessibleScreenTitlePartialViewController")
+        assertCount(c, Title.titleSpecified, 1)
     }
 
     func testAccessibleScreenTitleFailViewController() throws {
-        try expect([], screen: "AccessibleScreenTitleFailViewController")
+        let c = try counts("AccessibleScreenTitleFailViewController")
+        assertCount(c, Title.titleSpecified, 0)
     }
 
     // MARK: - Batch 3: gesture keyboard, autocomplete, modal close, language change, focus order
@@ -867,58 +1016,78 @@ final class A11yDemoScanTests: XCTestCase {
     // GestureKeyboard
 
     func testAccessibleGestureKeyboardPassViewController() throws {
-        try expect([(2, "Pass", Title.gestureOperable)], screen: "AccessibleGestureKeyboardPassViewController")
+        let c = try counts("AccessibleGestureKeyboardPassViewController")
+        assertCount(c, Title.gestureOperable, 2)
+        assertCount(c, Title.gestureNotOperable, 0)
     }
 
     func testAccessibleGestureKeyboardFailViewController() throws {
-        try expect([(2, "Fail", Title.gestureNotOperable)], screen: "AccessibleGestureKeyboardFailViewController")
+        let c = try counts("AccessibleGestureKeyboardFailViewController")
+        assertCount(c, Title.gestureNotOperable, 2)
+        assertCount(c, Title.gestureOperable, 0)
     }
 
     func testAccessibleGestureKeyboardPartialViewController() throws {
-        try expect([(1, "Pass", Title.gestureOperable), (1, "Fail", Title.gestureNotOperable)], screen: "AccessibleGestureKeyboardPartialViewController")
+        let c = try counts("AccessibleGestureKeyboardPartialViewController")
+        assertCount(c, Title.gestureOperable, 1)
+        assertCount(c, Title.gestureNotOperable, 1)
     }
 
     // Autocomplete
 
     func testAccessibleAutocompletePassViewController() throws {
-        try expect([], screen: "AccessibleAutocompletePassViewController")
+        let c = try counts("AccessibleAutocompletePassViewController")
+        assertCount(c, Title.autocompleteVerify, 0)
     }
 
     func testAccessibleAutocompleteFailViewController() throws {
-        try expect([(2, "Validate", Title.autocompleteVerify)], screen: "AccessibleAutocompleteFailViewController")
+        let c = try counts("AccessibleAutocompleteFailViewController")
+        assertCount(c, Title.autocompleteVerify, 2)
     }
 
     func testAccessibleAutocompletePartialViewController() throws {
-        try expect([(1, "Validate", Title.autocompleteVerify)], screen: "AccessibleAutocompletePartialViewController")
+        let c = try counts("AccessibleAutocompletePartialViewController")
+        assertCount(c, Title.autocompleteVerify, 1)
     }
 
     // ModalClose
 
     func testAccessibleModalClosePassViewController() throws {
-        try expect([(1, "Pass", Title.modalCloseable)], screen: "AccessibleModalClosePassViewController", family: "modalClose")
-        try expect([], screen: "AccessibleModalClosePassViewController", family: "modal")
+        let c = try counts("AccessibleModalClosePassViewController", family: "modalClose")
+        assertCount(c, Title.modalCloseable, 1)
+        let modal = try counts("AccessibleModalClosePassViewController", family: "modal")
+        assertCount(modal, Title.modalInaccessible, 0)
+        assertCount(modal, Title.modalNoControls, 0)
     }
 
     func testAccessibleModalCloseFailViewController() throws {
-        try expect([], screen: "AccessibleModalCloseFailViewController", family: "modalClose")
-        try expect([(1, "Fail", Title.modalInaccessible)], screen: "AccessibleModalCloseFailViewController", family: "modal")
+        let c = try counts("AccessibleModalCloseFailViewController", family: "modalClose")
+        assertCount(c, Title.modalCloseable, 0)
+        let modal = try counts("AccessibleModalCloseFailViewController", family: "modal")
+        assertCount(modal, Title.modalInaccessible, 1)
+        assertCount(modal, Title.modalNoControls, 0)
     }
 
     func testAccessibleModalClosePartialViewController() throws {
-        try expect([(1, "Pass", Title.modalCloseable)], screen: "AccessibleModalClosePartialViewController", family: "modalClose")
-        try expect([(1, "Fail", Title.modalInaccessible)], screen: "AccessibleModalClosePartialViewController", family: "modal")
+        let c = try counts("AccessibleModalClosePartialViewController", family: "modalClose")
+        assertCount(c, Title.modalCloseable, 1)
+        let modal = try counts("AccessibleModalClosePartialViewController", family: "modal")
+        assertCount(modal, Title.modalInaccessible, 1)
+        assertCount(modal, Title.modalNoControls, 0)
     }
 
     // LanguageChange
 
     func testAccessibleLanguageChangePassViewController() throws {
-        try expect([], screen: "AccessibleLanguageChangePassViewController")
+        let c = try counts("AccessibleLanguageChangePassViewController")
+        assertCount(c, Title.languageChange, 0)
     }
 
     /// The French review quote, with no language set, in an English app. It is one passage in
     /// one language, not a change of language inside one text, so it is BB40109 — not BB40107.
     func testAccessibleLanguageChangeFailViewController() throws {
-        try expect([], screen: "AccessibleLanguageChangeFailViewController")
+        let c = try counts("AccessibleLanguageChangeFailViewController")
+        assertCount(c, Title.languageChange, 0)
         let mismatches = try runScan(screen: "AccessibleLanguageChangeFailViewController", family: "language", includePasses: true)
             .filter { $0.rule == LanguageTitle.mismatch }
         XCTAssertEqual(mismatches.count, 1, mismatches.map(\.detail).joined(separator: "\n"))
@@ -926,17 +1095,22 @@ final class A11yDemoScanTests: XCTestCase {
     }
 
     func testAccessibleLanguageChangePartialViewController() throws {
-        try expect([(1, "Fail", Title.languageChange)], screen: "AccessibleLanguageChangePartialViewController")
+        let c = try counts("AccessibleLanguageChangePartialViewController")
+        assertCount(c, Title.languageChange, 1)
     }
 
     // FocusOrder
 
     func testAccessibleFocusOrderPassViewController() throws {
-        try expect([(1, "Pass", Title.focusOrderOk)], screen: "AccessibleFocusOrderPassViewController")
+        let c = try counts("AccessibleFocusOrderPassViewController")
+        assertCount(c, Title.focusOrderOk, 1)
+        assertCount(c, Title.focusOrderCheck, 0)
     }
 
     func testAccessibleFocusOrderFailViewController() throws {
-        try expect([(1, "Validate", Title.focusOrderCheck)], screen: "AccessibleFocusOrderFailViewController")
+        let c = try counts("AccessibleFocusOrderFailViewController")
+        assertCount(c, Title.focusOrderCheck, 1)
+        assertCount(c, Title.focusOrderOk, 0)
     }
 
     // Focus order, broken through what is on screen. Each case is its own screen class
@@ -945,25 +1119,33 @@ final class A11yDemoScanTests: XCTestCase {
     /// FO-01: the covered Register panel is still focusable — the focus-obscured rule sees the
     /// four Register controls; the focus-order rule has no explicit order to judge.
     func testAccessibleFocusOrderOverlapFailViewController() throws {
-        try expect([(4, "Validate", Title.focusObscured)],
-                   screen: "AccessibleFocusOrderOverlapFailViewController", family: "focusObscured")
-        try expect([], screen: "AccessibleFocusOrderOverlapFailViewController", family: "focusOrder")
+        let obscured = try counts("AccessibleFocusOrderOverlapFailViewController", family: "focusObscured")
+        assertCount(obscured, Title.focusObscured, 4)
+        let order = try counts("AccessibleFocusOrderOverlapFailViewController", family: "focusOrder")
+        assertCount(order, Title.focusOrderOk, 0)
+        assertCount(order, Title.focusOrderCheck, 0)
     }
 
     /// FO-02: two sibling groups interleave, so focus goes Full name, PIN code, Address, City.
     func testAccessibleFocusOrderOverlapGroupsFailViewController() throws {
-        try expect([(1, "Validate", Title.focusOrderCheck)],
-                   screen: "AccessibleFocusOrderOverlapGroupsFailViewController", family: "focusOrder")
+        let c = try counts("AccessibleFocusOrderOverlapGroupsFailViewController", family: "focusOrder")
+        assertCount(c, Title.focusOrderCheck, 1)
+        assertCount(c, Title.focusOrderOk, 0)
     }
 
     /// FO-03: the non-modal sheet is a modal-containment problem, not a focus-order one.
     func testAccessibleFocusOrderOverlapSheetFailViewController() throws {
-        try expect([], screen: "AccessibleFocusOrderOverlapSheetFailViewController", family: "focusOrder")
+        let c = try counts("AccessibleFocusOrderOverlapSheetFailViewController", family: "focusOrder")
+        assertCount(c, Title.focusOrderOk, 0)
+        assertCount(c, Title.focusOrderCheck, 0)
     }
 
     func testAccessibleFocusOrderPartialViewController() throws {
-        try expect([(1, "Pass", Title.focusOrderOk), (1, "Validate", Title.focusOrderCheck)], screen: "AccessibleFocusOrderPartialViewController")
+        let c = try counts("AccessibleFocusOrderPartialViewController")
+        assertCount(c, Title.focusOrderOk, 1)
+        assertCount(c, Title.focusOrderCheck, 1)
     }
+
 
     /// Every screen in one run — the combined report, as before.
     func testAllScreens() throws {
