@@ -2,8 +2,8 @@ import UIKit
 
 /// TEXT CONTRAST — Fail tier, solid backgrounds.
 ///
-/// Every ratio here is below 3:1, which is the floor for large text, so
-/// nothing on this screen passes at any size or weight and no exemption
+/// Every ratio in rows 1 to 41 is below 3:1, which is the floor for large
+/// text, so none of them passes at any size or weight and no exemption
 /// applies. There is no threshold subtlety to get right — if a checker
 /// misses these it is broken, not merely imprecise.
 ///
@@ -74,10 +74,77 @@ import UIKit
 ///   40. Collection cell 17pt    #B4B4B4 on #FFFFFF — 2.07:1  expect BB40018
 ///   41. Empty state 15pt        #B4B4B4 on #FFFFFF — 2.07:1  expect BB40018
 ///
+/// CHECKS BY A PERSON: BB40008 and BB40009, rows 42 to 81.
+///
+/// BB40008 (standard text) and BB40009 (large text) ask a person to check the contrast. The
+/// XCTest library and the overlay must ask when a color can change, because then one
+/// measurement isn't enough.
+///
+/// Each of these rows fails on the screen in light mode. Each passes with Increase Contrast or
+/// in dark mode, so the result depends on the person's settings.
+///
+/// The products may also report the failure that they measure (BB40018 or BB40020).
+///
+/// In these rows, "expect" says what BB40008 and BB40009 must do.
+/// "No result" means that neither of them may report the row.
+///
+/// The rule lists of the XCTest library and the overlay number these two checks BB40508 and
+/// BB40509.
+///
+/// Rows 55 and up repeat the case for each component that shows text.
+///
+/// The list shows the colors on the screen in light mode, measured on iOS 27. Where iOS
+/// changes a color itself, as in a tab bar, they differ from the ones in the code.
+///
+/// Rows for BB40008 and BB40009 (40):
+///   42. Text 17pt                       #8E8E93 on #FFFFFF, 3.26:1      expect BB40008
+///   43. Text 24pt                       #FF8D28 on #FFFFFF, 2.31:1      expect BB40009
+///   44. Text 14pt bold                  #FF8D28 on #FFFFFF, 2.31:1      expect BB40009
+///   45. Text 13pt bold                  #8E8E93 on #FFFFFF, 3.26:1      expect BB40008
+///   46. Text 18pt                       #FF8D28 on #FFFFFF, 2.31:1      expect BB40009
+///   47. Second line 15pt                #8A8A8E on #FFFFFF, 3.44:1      expect BB40008
+///   48. Error text 17pt                 #FF383C on #FFFFFF, 3.57:1      expect BB40008
+///   49. Light and dark pair 17pt        #8E8E93 on #FFFFFF, 3.26:1      expect BB40008
+///   50. Status color 17pt               #FF383C on #FFFFFF, 3.57:1      expect BB40008
+///   51. System background 17pt          #8A8A8E on #F2F2F7, 3.08:1      expect BB40008
+///   52. White on a system color 17pt    #FFFFFF on #FF8D28, 2.31:1      expect BB40008
+///   53. Title style 28pt                #FF8D28 on #FFFFFF, 2.31:1      expect BB40009
+///   54. Body style 17pt                 #8E8E93 on #FFFFFF, 3.26:1      expect BB40008
+///   55. Text box 17pt                   #8E8E93 on #FFFFFF, 3.26:1      expect BB40008
+///   56. Text box 24pt                   #FF8D28 on #FFFFFF, 2.31:1      expect BB40009
+///   57. Text field 24pt                 #FF8D28 on #FFFFFF, 2.31:1      expect BB40009
+///   58. Placeholder 17pt                #8E8E93 on #FFFFFF, 3.26:1      expect BB40008
+///   59. Password hint 17pt              #8E8E93 on #FFFFFF, 3.26:1      expect BB40008
+///   60. Search text 17pt                #8E8E93 on #FFFFFF, 3.26:1      expect BB40008
+///   61. Link in text 17pt               #8E8E93 on #FFFFFF, 3.26:1      expect BB40008
+///   62. Link 20pt bold                  #FF8D28 on #FFFFFF, 2.31:1      expect BB40009
+///   63. Colored word 17pt               #8E8E93 on #FFFFFF, 3.26:1      expect BB40008
+///   64. Colored word 24pt               #FF8D28 on #FFFFFF, 2.31:1      expect BB40009
+///   65. Filled button 17pt              #FFFFFF on #FF8D28, 2.31:1      expect BB40008
+///   66. Filled button 20pt bold         #FFFFFF on #FF8D28, 2.31:1      expect BB40009
+///   67. Menu button 17pt                #8E8E93 on #FFFFFF, 3.26:1      expect BB40008
+///   68. Segments 13pt                   #8E8E93 on #FFFFFF, 3.26:1      expect BB40008
+///   69. Picker wheel 23pt               #F48C31 on #F4F4F5, 2.21:1      expect BB40009
+///   70. Tab bar item                    #86868B on #EBEBEB, 3.04:1      expect BB40008
+///   71. Bar title 17pt                  #8E8E93 on #FFFFFF, 3.26:1      expect BB40008
+///   72. Toolbar button 17pt             #8E8E93 on #FFFFFF, 3.26:1      expect BB40008
+///   73. List row 17pt                   #8E8E93 on #FFFFFF, 3.26:1      expect BB40008
+///   74. List header 20pt bold           #FF8D28 on #FFFFFF, 2.31:1      expect BB40009
+///   75. Large bar title 34pt bold       #FF8D28 on #FFFFFF, 2.31:1      expect BB40009
+///   76. Button subtitle 15pt            #8E8E93 on #FFFFFF, 3.26:1      expect BB40008
+///   77. Tab badge 13pt                  #FFFFFF on #FF8D28, 2.31:1      expect BB40008
+///   78. Search hint 17pt                #8E8E93 on #FFFFFF, 3.26:1      expect BB40008
+///   79. Search scopes 13pt              #838388 on #EBEBEB, 3.16:1      expect BB40008
+///   80. Collection cell 17pt            #8E8E93 on #FFFFFF, 3.26:1      expect BB40008
+///   81. Empty state 15pt                #8E8E93 on #FFFFFF, 3.26:1      expect BB40008
+///
 /// Deliberately broken; reference only.
 final class AccessibleTextContrastFailViewController: UIViewController {
 
     private let contentStack = UIStackView()
+    private let manualCheckSource = ManualCheckSource()
+    /// The app learns this while it runs.
+    private var daysLate = 2
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -256,6 +323,15 @@ final class AccessibleTextContrastFailViewController: UIViewController {
             row.overrideUserInterfaceStyle = .light
             contentStack.addArrangedSubview(row)
         }
+
+        // Rows 42 to 81 follow dark mode, so the page behind them does too.
+        let manualChecks = UIStackView(arrangedSubviews: manualCheckTextRows() + manualCheckComponentRows())
+        manualChecks.axis = .vertical
+        manualChecks.spacing = 24
+        manualChecks.alignment = .leading
+        manualChecks.backgroundColor = .systemBackground
+        contentStack.addArrangedSubview(manualChecks)
+        manualChecks.widthAnchor.constraint(equalTo: contentStack.widthAnchor).isActive = true
 
         let scrollView = UIScrollView()
         scrollView.translatesAutoresizingMaskIntoConstraints = false
@@ -705,6 +781,540 @@ final class AccessibleTextContrastFailViewController: UIViewController {
         return stack
     }
 
+    // MARK: - BB40008 and BB40009: checks by a person
+
+    private func manualCheckTextRows() -> [UIView] {
+        // 42. Expect BB40008. A system color. The code doesn't show its value.
+        let shipped = UILabel().srcLine()
+        shipped.text = "Your order has shipped"
+        shipped.font = .systemFont(ofSize: 17, weight: .regular)
+        shipped.textColor = .systemGray
+        shipped.backgroundColor = UIColor(hex: "#FFFFFF")
+
+        // 43. Expect BB40009. The same in large text.
+        let offers = UILabel().srcLine()
+        offers.text = "Weekend offers"
+        offers.font = .systemFont(ofSize: 24, weight: .regular)
+        offers.textColor = .systemOrange
+        offers.backgroundColor = UIColor(hex: "#FFFFFF")
+
+        // 44. Expect BB40009. 14pt bold is the smallest size that counts as large text.
+        let arrivals = UILabel().srcLine()
+        arrivals.text = "New arrivals"
+        arrivals.font = .systemFont(ofSize: 14, weight: .bold)
+        arrivals.textColor = .systemOrange
+        arrivals.backgroundColor = UIColor(hex: "#FFFFFF")
+
+        // 45. Expect BB40008. One point smaller, so this is standard text.
+        let ending = UILabel().srcLine()
+        ending.text = "Ends on Sunday"
+        ending.font = .systemFont(ofSize: 13, weight: .bold)
+        ending.textColor = .systemGray
+        ending.backgroundColor = UIColor(hex: "#FFFFFF")
+
+        // 46. Expect BB40009. 18pt regular is large text.
+        let returns = UILabel().srcLine()
+        returns.text = "Free returns"
+        returns.font = .systemFont(ofSize: 18, weight: .regular)
+        returns.textColor = .systemOrange
+        returns.backgroundColor = UIColor(hex: "#FFFFFF")
+
+        // 47. Expect BB40008. The system color for less important text. Many apps use it.
+        let updated = UILabel().srcLine()
+        updated.text = "Updated an hour ago"
+        updated.font = .systemFont(ofSize: 15, weight: .regular)
+        updated.textColor = .secondaryLabel
+        updated.backgroundColor = UIColor(hex: "#FFFFFF")
+
+        // 48. Expect BB40008. The system red.
+        let declined = UILabel().srcLine()
+        declined.text = "Card was declined"
+        declined.font = .systemFont(ofSize: 17, weight: .regular)
+        declined.textColor = .systemRed
+        declined.backgroundColor = UIColor(hex: "#FFFFFF")
+
+        // 49. Expect BB40008. One system color for light mode and one for dark mode. Neither
+        // stands out enough.
+        let delivery = UILabel().srcLine()
+        delivery.text = "Delivery by noon"
+        delivery.font = .systemFont(ofSize: 17, weight: .regular)
+        delivery.textColor = UIColor { traits in
+            traits.userInterfaceStyle == .dark ? .systemGray3 : .systemGray
+        }
+        delivery.backgroundColor = .systemBackground
+
+        // 50. Expect BB40008. The app chooses the color while it runs.
+        let payment = UILabel().srcLine()
+        payment.text = "Payment is late"
+        payment.font = .systemFont(ofSize: 17, weight: .regular)
+        payment.textColor = daysLate > 0 ? .systemRed : .systemGreen
+        payment.backgroundColor = UIColor(hex: "#FFFFFF")
+
+        // 51. Expect BB40008. The text color is fixed, but the background changes in dark mode.
+        let pickup = UILabel().srcLine()
+        pickup.text = "Pick up in store"
+        pickup.font = .systemFont(ofSize: 17, weight: .regular)
+        pickup.textColor = UIColor(hex: "#8A8A8E")
+        pickup.backgroundColor = .secondarySystemBackground
+
+        // 52. Expect BB40008. White is fixed, but the background isn't.
+        let stock = UILabel().srcLine()
+        stock.text = "Only two left"
+        stock.font = .systemFont(ofSize: 17, weight: .regular)
+        stock.textColor = .white
+        stock.backgroundColor = .systemOrange
+
+        // 53. Expect BB40009. The title style is large text at every text size setting.
+        let sale = UILabel().srcLine()
+        sale.text = "Summer sale"
+        sale.font = .preferredFont(forTextStyle: .title1)
+        sale.textColor = .systemOrange
+        sale.backgroundColor = UIColor(hex: "#FFFFFF")
+
+        // 54. Expect BB40008. The body style is standard text at the default text size.
+        let hours = UILabel().srcLine()
+        hours.text = "See store hours"
+        hours.font = .preferredFont(forTextStyle: .body)
+        hours.textColor = .systemGray
+        hours.backgroundColor = UIColor(hex: "#FFFFFF")
+
+        return [
+            checkRow("42. Text 17pt. Expect BB40008", shipped),
+            checkRow("43. Text 24pt. Expect BB40009", offers),
+            checkRow("44. Text 14pt bold. Expect BB40009", arrivals),
+            checkRow("45. Text 13pt bold. Expect BB40008", ending),
+            checkRow("46. Text 18pt. Expect BB40009", returns),
+            checkRow("47. Second line 15pt. Expect BB40008", updated),
+            checkRow("48. Error text 17pt. Expect BB40008", declined),
+            checkRow("49. Light and dark pair 17pt. Expect BB40008", delivery),
+            checkRow("50. Status color 17pt. Expect BB40008", payment),
+            checkRow("51. System background 17pt. Expect BB40008", pickup),
+            checkRow("52. White on a system color 17pt. Expect BB40008", stock),
+            checkRow("53. Title style 28pt. Expect BB40009", sale),
+            checkRow("54. Body style 17pt. Expect BB40008", hours)
+        ]
+    }
+
+    // MARK: - BB40008 and BB40009: the other components that show text
+
+    /// Not here, because UIKit has no setting for the color: the text of a date picker, an
+    /// alert, and a context menu.
+    private func manualCheckComponentRows() -> [UIView] {
+        // 55. Expect BB40008. A text box with several lines.
+        let giftLabel = fieldLabel("Gift message")
+        let gift = UITextView().srcLine()
+        gift.isScrollEnabled = false
+        gift.font = .systemFont(ofSize: 17, weight: .regular)
+        gift.textColor = .systemGray
+        gift.backgroundColor = UIColor(hex: "#FFFFFF")
+        gift.text = "Happy birthday to you both"
+        gift.accessibilityLabel = "Gift message"
+        gift.layer.borderColor = UIColor.label.cgColor
+        gift.layer.borderWidth = 1
+        gift.widthAnchor.constraint(equalToConstant: 300).isActive = true
+
+        // 56. Expect BB40009. The same text box with large text.
+        let greetingLabel = fieldLabel("Card greeting")
+        let greeting = UITextView().srcLine()
+        greeting.isScrollEnabled = false
+        greeting.font = .systemFont(ofSize: 24, weight: .regular)
+        greeting.textColor = .systemOrange
+        greeting.backgroundColor = UIColor(hex: "#FFFFFF")
+        greeting.text = "See you very soon"
+        greeting.accessibilityLabel = "Card greeting"
+        greeting.layer.borderColor = UIColor.label.cgColor
+        greeting.layer.borderWidth = 1
+        greeting.widthAnchor.constraint(equalToConstant: 300).isActive = true
+
+        // 57. Expect BB40009. Large text that the user typed.
+        let phoneLabel = fieldLabel("Phone number")
+        let phone = UITextField().srcLine()
+        phone.borderStyle = .roundedRect
+        phone.font = .systemFont(ofSize: 24, weight: .regular)
+        phone.textColor = .systemOrange
+        phone.backgroundColor = UIColor(hex: "#FFFFFF")
+        phone.text = "555 0100"
+        phone.textContentType = .telephoneNumber
+        phone.accessibilityLabel = "Phone number"
+        phone.widthAnchor.constraint(equalToConstant: 260).isActive = true
+
+        // 58. Expect BB40008. A placeholder is real text and is not exempt.
+        let companyLabel = fieldLabel("Company")
+        let company = UITextField().srcLine()
+        company.borderStyle = .roundedRect
+        company.font = .systemFont(ofSize: 17, weight: .regular)
+        company.textColor = UIColor(hex: "#3D3D3D")
+        company.backgroundColor = UIColor(hex: "#FFFFFF")
+        company.attributedPlaceholder = NSAttributedString(
+            string: "Company name",
+            attributes: [.foregroundColor: UIColor.systemGray]
+        )
+        company.textContentType = .organizationName
+        company.accessibilityLabel = "Company"
+        company.widthAnchor.constraint(equalToConstant: 260).isActive = true
+
+        // 59. Expect BB40008. The hint of a password field.
+        let repeatLabel = fieldLabel("Repeat password")
+        let repeatPassword = UITextField().srcLine()
+        repeatPassword.borderStyle = .roundedRect
+        repeatPassword.isSecureTextEntry = true
+        repeatPassword.font = .systemFont(ofSize: 17, weight: .regular)
+        repeatPassword.textColor = UIColor(hex: "#3D3D3D")
+        repeatPassword.backgroundColor = UIColor(hex: "#FFFFFF")
+        repeatPassword.attributedPlaceholder = NSAttributedString(
+            string: "Same password again",
+            attributes: [.foregroundColor: UIColor.systemGray]
+        )
+        repeatPassword.textContentType = .newPassword
+        repeatPassword.accessibilityLabel = "Repeat password"
+        repeatPassword.widthAnchor.constraint(equalToConstant: 260).isActive = true
+
+        // 60. Expect BB40008. The search text. The bar's own field draws it.
+        let storeSearch = UISearchBar().srcLine()
+        storeSearch.searchBarStyle = .minimal
+        storeSearch.searchTextField.font = .systemFont(ofSize: 17, weight: .regular)
+        storeSearch.searchTextField.textColor = .systemGray
+        storeSearch.searchTextField.backgroundColor = UIColor(hex: "#FFFFFF")
+        storeSearch.text = "Flower shops"
+        storeSearch.searchTextField.accessibilityLabel = "Search stores"
+        storeSearch.widthAnchor.constraint(equalToConstant: 300).isActive = true
+
+        // 61. Expect BB40008. Only the link has this color. The rest of the sentence is dark.
+        let returnsText = NSMutableAttributedString(
+            string: "Read the returns policy first.",
+            attributes: [.font: UIFont.systemFont(ofSize: 17, weight: .regular), .foregroundColor: UIColor(hex: "#3D3D3D")]
+        )
+        returnsText.addAttribute(.link, value: "https://example.com/returns", range: NSRange(location: 9, length: 14))
+        let returnsPolicy = UITextView().srcLine()
+        returnsPolicy.isScrollEnabled = false
+        returnsPolicy.isEditable = false
+        returnsPolicy.backgroundColor = UIColor(hex: "#FFFFFF")
+        returnsPolicy.attributedText = returnsText
+        returnsPolicy.linkTextAttributes = [
+            .foregroundColor: UIColor.systemGray,
+            .underlineStyle: NSUnderlineStyle.single.rawValue
+        ]
+        returnsPolicy.widthAnchor.constraint(equalToConstant: 300).isActive = true
+
+        // 62. Expect BB40009. A link on its own, in large text.
+        let changeOrder = UIButton(type: .custom).srcLine()
+        changeOrder.setTitle("Change your order", for: .normal)
+        changeOrder.setTitleColor(.systemOrange, for: .normal)
+        changeOrder.titleLabel?.font = .systemFont(ofSize: 20, weight: .bold)
+        changeOrder.backgroundColor = UIColor(hex: "#FFFFFF")
+        changeOrder.accessibilityTraits = .link
+
+        // 63. Expect BB40008. Only the last word has this color. A checker that reads the
+        // color of the first letter judges the wrong one.
+        let offerText = NSMutableAttributedString(
+            string: "Your offer ends Thursday",
+            attributes: [.font: UIFont.systemFont(ofSize: 17, weight: .regular), .foregroundColor: UIColor(hex: "#3D3D3D")]
+        )
+        offerText.addAttribute(.foregroundColor, value: UIColor.systemGray, range: NSRange(location: 16, length: 8))
+        let offerEnds = UILabel().srcLine()
+        offerEnds.attributedText = offerText
+        offerEnds.backgroundColor = UIColor(hex: "#FFFFFF")
+
+        // 64. Expect BB40009. The same in large text.
+        let savingText = NSMutableAttributedString(
+            string: "Save 15 dollars",
+            attributes: [.font: UIFont.systemFont(ofSize: 24, weight: .regular), .foregroundColor: UIColor(hex: "#3D3D3D")]
+        )
+        savingText.addAttribute(.foregroundColor, value: UIColor.systemOrange, range: NSRange(location: 5, length: 10))
+        let saving = UILabel().srcLine()
+        saving.attributedText = savingText
+        saving.backgroundColor = UIColor(hex: "#FFFFFF")
+
+        // 65. Expect BB40008. The newer way to make a button. The colors are in its configuration.
+        var bookStyle = UIButton.Configuration.filled()
+        bookStyle.attributedTitle = AttributedString(
+            "Book now",
+            attributes: AttributeContainer([.font: UIFont.systemFont(ofSize: 17, weight: .regular)])
+        )
+        bookStyle.baseForegroundColor = .white
+        bookStyle.baseBackgroundColor = .systemOrange
+        let book = UIButton(configuration: bookStyle).srcLine()
+
+        // 66. Expect BB40009. The same button with a large title.
+        var joinStyle = UIButton.Configuration.filled()
+        joinStyle.attributedTitle = AttributedString(
+            "Join today",
+            attributes: AttributeContainer([.font: UIFont.systemFont(ofSize: 20, weight: .bold)])
+        )
+        joinStyle.baseForegroundColor = .white
+        joinStyle.baseBackgroundColor = .systemOrange
+        let join = UIButton(configuration: joinStyle).srcLine()
+
+        // 67. Expect BB40008. A button that opens a menu.
+        let sortByPrice = UIButton(type: .custom).srcLine()
+        sortByPrice.setTitle("Sort by price", for: .normal)
+        sortByPrice.setTitleColor(.systemGray, for: .normal)
+        sortByPrice.titleLabel?.font = .systemFont(ofSize: 17, weight: .regular)
+        sortByPrice.backgroundColor = UIColor(hex: "#FFFFFF")
+        sortByPrice.menu = UIMenu(children: [
+            UIAction(title: "Lowest first") { _ in },
+            UIAction(title: "Highest first") { _ in }
+        ])
+        sortByPrice.showsMenuAsPrimaryAction = true
+
+        // 68. Expect BB40008. The titles of a segmented control, on a plain track.
+        let billing = UISegmentedControl(items: ["Month", "Year"]).srcLine()
+        let billingText: [NSAttributedString.Key: Any] = [
+            .foregroundColor: UIColor.systemGray,
+            .font: UIFont.systemFont(ofSize: 13, weight: .regular)
+        ]
+        billing.setTitleTextAttributes(billingText, for: .normal)
+        billing.setTitleTextAttributes(billingText, for: .selected)
+        billing.setBackgroundImage(UIImage(), for: .normal, barMetrics: .default)
+        billing.backgroundColor = UIColor(hex: "#FFFFFF")
+        billing.selectedSegmentIndex = 0
+        billing.heightAnchor.constraint(equalToConstant: 36).isActive = true
+        billing.widthAnchor.constraint(equalToConstant: 200).isActive = true
+
+        // 69. Expect BB40009. The rows of a picker wheel. iOS draws them at about 23pt, with a
+        // gray band behind the chosen one.
+        let languageLabel = fieldLabel("Language")
+        let language = UIPickerView().srcLine()
+        language.dataSource = manualCheckSource
+        language.delegate = manualCheckSource
+        language.accessibilityLabel = "Language"
+        language.backgroundColor = UIColor(hex: "#FFFFFF")
+        language.heightAnchor.constraint(equalToConstant: 120).isActive = true
+        language.widthAnchor.constraint(equalToConstant: 300).isActive = true
+
+        // 70. Expect BB40008. The titles of a tab bar.
+        let feedTabStyle = UITabBarAppearance()
+        feedTabStyle.configureWithOpaqueBackground()
+        feedTabStyle.backgroundColor = UIColor(hex: "#FFFFFF")
+        for item in [feedTabStyle.stackedLayoutAppearance, feedTabStyle.inlineLayoutAppearance, feedTabStyle.compactInlineLayoutAppearance] {
+            item.normal.titleTextAttributes = [.foregroundColor: UIColor.systemGray]
+            item.selected.titleTextAttributes = [.foregroundColor: UIColor.systemGray]
+        }
+        let feedTabs = UITabBar().srcLine()
+        feedTabs.items = [
+            UITabBarItem(title: "Feed", image: UIImage(systemName: "newspaper"), tag: 0),
+            UITabBarItem(title: "Alerts", image: UIImage(systemName: "bell"), tag: 1)
+        ]
+        feedTabs.selectedItem = feedTabs.items?.first
+        feedTabs.standardAppearance = feedTabStyle
+        feedTabs.scrollEdgeAppearance = feedTabStyle
+        feedTabs.widthAnchor.constraint(equalToConstant: 300).isActive = true
+
+        // 71. Expect BB40008. The title of a navigation bar.
+        let messagesBarStyle = UINavigationBarAppearance()
+        messagesBarStyle.configureWithOpaqueBackground()
+        messagesBarStyle.backgroundColor = UIColor(hex: "#FFFFFF")
+        messagesBarStyle.titleTextAttributes = [
+            .foregroundColor: UIColor.systemGray,
+            .font: UIFont.systemFont(ofSize: 17, weight: .regular)
+        ]
+        let messagesBar = UINavigationBar().srcLine()
+        messagesBar.standardAppearance = messagesBarStyle
+        messagesBar.scrollEdgeAppearance = messagesBarStyle
+        messagesBar.items = [UINavigationItem(title: "Messages")]
+        messagesBar.widthAnchor.constraint(equalToConstant: 300).isActive = true
+
+        // 72. Expect BB40008. A text button in a toolbar.
+        let edit = UIBarButtonItem(title: "Edit", style: .plain, target: nil, action: nil)
+        for state in [UIControl.State.normal, .highlighted] {
+            edit.setTitleTextAttributes([
+                .foregroundColor: UIColor.systemGray,
+                .font: UIFont.systemFont(ofSize: 17, weight: .regular)
+            ], for: state)
+        }
+        let editToolbarStyle = UIToolbarAppearance()
+        editToolbarStyle.configureWithOpaqueBackground()
+        editToolbarStyle.backgroundColor = UIColor(hex: "#FFFFFF")
+        let editToolbar = UIToolbar(frame: CGRect(x: 0, y: 0, width: 300, height: 44)).srcLine()
+        editToolbar.standardAppearance = editToolbarStyle
+        editToolbar.scrollEdgeAppearance = editToolbarStyle
+        editToolbar.items = [edit]
+        editToolbar.widthAnchor.constraint(equalToConstant: 300).isActive = true
+
+        // 73 and 74. A row of a table and the header above it. Their colors are in the
+        // table's methods below.
+        let trips = UITableView(frame: .zero, style: .plain).srcLine()
+        trips.dataSource = manualCheckSource
+        trips.delegate = manualCheckSource
+        trips.isScrollEnabled = false
+        trips.backgroundColor = UIColor(hex: "#FFFFFF")
+        trips.heightAnchor.constraint(equalToConstant: 110).isActive = true
+        trips.widthAnchor.constraint(equalToConstant: 300).isActive = true
+
+        // 75. Expect BB40009. The large title of a navigation bar.
+        let albumsBarStyle = UINavigationBarAppearance()
+        albumsBarStyle.configureWithOpaqueBackground()
+        albumsBarStyle.backgroundColor = UIColor(hex: "#FFFFFF")
+        albumsBarStyle.largeTitleTextAttributes = [
+            .foregroundColor: UIColor.systemOrange,
+            .font: UIFont.systemFont(ofSize: 34, weight: .bold)
+        ]
+        let albumsBar = UINavigationBar().srcLine()
+        albumsBar.prefersLargeTitles = true
+        albumsBar.standardAppearance = albumsBarStyle
+        albumsBar.scrollEdgeAppearance = albumsBarStyle
+        let albumsItem = UINavigationItem(title: "My albums")
+        albumsItem.largeTitleDisplayMode = .always
+        albumsBar.items = [albumsItem]
+        albumsBar.heightAnchor.constraint(equalToConstant: 110).isActive = true
+        albumsBar.widthAnchor.constraint(equalToConstant: 300).isActive = true
+
+        // 76. Expect BB40008. The second line of a button. Its title is dark.
+        var standardStyle = UIButton.Configuration.plain()
+        standardStyle.attributedTitle = AttributedString(
+            "Standard shipping",
+            attributes: AttributeContainer([
+                .font: UIFont.systemFont(ofSize: 17, weight: .regular),
+                .foregroundColor: UIColor(hex: "#3D3D3D")
+            ])
+        )
+        standardStyle.attributedSubtitle = AttributedString(
+            "Arrives on Friday",
+            attributes: AttributeContainer([
+                .font: UIFont.systemFont(ofSize: 15, weight: .regular),
+                .foregroundColor: UIColor.systemGray
+            ])
+        )
+        standardStyle.background.backgroundColor = UIColor(hex: "#FFFFFF")
+        let standard = UIButton(configuration: standardStyle).srcLine()
+
+        // 77. Expect BB40008. The badge on a tab.
+        let dealsTabStyle = UITabBarAppearance()
+        dealsTabStyle.configureWithOpaqueBackground()
+        dealsTabStyle.backgroundColor = UIColor(hex: "#FFFFFF")
+        for item in [dealsTabStyle.stackedLayoutAppearance, dealsTabStyle.inlineLayoutAppearance, dealsTabStyle.compactInlineLayoutAppearance] {
+            item.normal.badgeBackgroundColor = .systemOrange
+            item.selected.badgeBackgroundColor = .systemOrange
+            for state in [item.normal, item.selected] {
+                state.badgeTextAttributes = [
+                    .foregroundColor: UIColor.white,
+                    .font: UIFont.systemFont(ofSize: 13, weight: .regular)
+                ]
+            }
+            item.normal.titleTextAttributes = [.foregroundColor: UIColor(hex: "#3D3D3D")]
+            item.selected.titleTextAttributes = [.foregroundColor: UIColor(hex: "#3D3D3D")]
+        }
+        let dealsTabs = UITabBar().srcLine()
+        dealsTabs.items = [
+            UITabBarItem(title: "Deals", image: UIImage(systemName: "percent"), tag: 0),
+            UITabBarItem(title: "Settings", image: UIImage(systemName: "gearshape"), tag: 1)
+        ]
+        dealsTabs.items?.first?.badgeValue = "Sale"
+        dealsTabs.selectedItem = dealsTabs.items?.last
+        dealsTabs.standardAppearance = dealsTabStyle
+        dealsTabs.scrollEdgeAppearance = dealsTabStyle
+        dealsTabs.widthAnchor.constraint(equalToConstant: 300).isActive = true
+
+        // 78. Expect BB40008. The hint of an empty search bar.
+        let recipeSearch = UISearchBar().srcLine()
+        recipeSearch.searchBarStyle = .minimal
+        recipeSearch.searchTextField.font = .systemFont(ofSize: 17, weight: .regular)
+        recipeSearch.searchTextField.backgroundColor = UIColor(hex: "#FFFFFF")
+        recipeSearch.searchTextField.attributedPlaceholder = NSAttributedString(
+            string: "Search recipes",
+            attributes: [.foregroundColor: UIColor.systemGray]
+        )
+        recipeSearch.searchTextField.accessibilityLabel = "Search recipes"
+        recipeSearch.widthAnchor.constraint(equalToConstant: 300).isActive = true
+
+        // 79. Expect BB40008. The scope buttons below a search bar.
+        let drinkSearch = UISearchBar().srcLine()
+        drinkSearch.searchBarStyle = .minimal
+        drinkSearch.searchTextField.textColor = UIColor(hex: "#3D3D3D")
+        drinkSearch.searchTextField.backgroundColor = UIColor(hex: "#FFFFFF")
+        drinkSearch.text = "Coffee"
+        drinkSearch.searchTextField.accessibilityLabel = "Search by type"
+        drinkSearch.scopeButtonTitles = ["Drinks", "Snacks"]
+        drinkSearch.showsScopeBar = true
+        for state in [UIControl.State.normal, .selected] {
+            drinkSearch.setScopeBarButtonTitleTextAttributes([
+                .foregroundColor: UIColor.systemGray,
+                .font: UIFont.systemFont(ofSize: 13, weight: .regular)
+            ], for: state)
+        }
+        drinkSearch.widthAnchor.constraint(equalToConstant: 300).isActive = true
+
+        // The collection for row 80. The color of its cell is in the collection's methods below.
+        var cardListStyle = UICollectionLayoutListConfiguration(appearance: .plain)
+        cardListStyle.backgroundColor = UIColor(hex: "#FFFFFF")
+        let travelCards = UICollectionView(
+            frame: .zero,
+            collectionViewLayout: UICollectionViewCompositionalLayout.list(using: cardListStyle)
+        ).srcLine()
+        travelCards.register(UICollectionViewListCell.self, forCellWithReuseIdentifier: "cell")
+        travelCards.dataSource = manualCheckSource
+        travelCards.isScrollEnabled = false
+        travelCards.backgroundColor = UIColor(hex: "#FFFFFF")
+        travelCards.heightAnchor.constraint(equalToConstant: 60).isActive = true
+        travelCards.widthAnchor.constraint(equalToConstant: 300).isActive = true
+
+        // 81. Expect BB40008. The message of an empty screen. Its title is dark.
+        var noPhotosStyle = UIContentUnavailableConfiguration.empty()
+        noPhotosStyle.text = "No photos yet"
+        noPhotosStyle.textProperties.font = .systemFont(ofSize: 20, weight: .bold)
+        noPhotosStyle.textProperties.color = UIColor(hex: "#3D3D3D")
+        noPhotosStyle.secondaryText = "Your photos appear here"
+        noPhotosStyle.secondaryTextProperties.font = .systemFont(ofSize: 15, weight: .regular)
+        noPhotosStyle.secondaryTextProperties.color = .systemGray
+        noPhotosStyle.background.backgroundColor = UIColor(hex: "#FFFFFF")
+        let noPhotos = UIContentUnavailableView(configuration: noPhotosStyle).srcLine()
+        noPhotos.heightAnchor.constraint(equalToConstant: 110).isActive = true
+        noPhotos.widthAnchor.constraint(equalToConstant: 300).isActive = true
+
+        return [
+            checkRow("55. Text box 17pt. Expect BB40008", labeled(giftLabel, gift)),
+            checkRow("56. Text box 24pt. Expect BB40009", labeled(greetingLabel, greeting)),
+            checkRow("57. Text field 24pt. Expect BB40009", labeled(phoneLabel, phone)),
+            checkRow("58. Placeholder 17pt. Expect BB40008", labeled(companyLabel, company)),
+            checkRow("59. Password hint 17pt. Expect BB40008", labeled(repeatLabel, repeatPassword)),
+            checkRow("60. Search text 17pt. Expect BB40008", storeSearch),
+            checkRow("61. Link in text 17pt. Expect BB40008", returnsPolicy),
+            checkRow("62. Link 20pt bold. Expect BB40009", changeOrder),
+            checkRow("63. Colored word 17pt. Expect BB40008", offerEnds),
+            checkRow("64. Colored word 24pt. Expect BB40009", saving),
+            checkRow("65. Filled button 17pt. Expect BB40008", book),
+            checkRow("66. Filled button 20pt bold. Expect BB40009", join),
+            checkRow("67. Menu button 17pt. Expect BB40008", sortByPrice),
+            checkRow("68. Segments 13pt. Expect BB40008", billing),
+            checkRow("69. Picker wheel 23pt. Expect BB40009", labeled(languageLabel, language)),
+            checkRow("70. Tab bar item. Expect BB40008", feedTabs),
+            checkRow("71. Bar title 17pt. Expect BB40008", messagesBar),
+            checkRow("72. Toolbar button 17pt. Expect BB40008", editToolbar),
+            checkRow("73. List row 17pt. Expect BB40008. 74. List header 20pt bold. Expect BB40009", trips),
+            checkRow("75. Large bar title 34pt bold. Expect BB40009", albumsBar),
+            checkRow("76. Button subtitle 15pt. Expect BB40008", standard),
+            checkRow("77. Tab badge 13pt. Expect BB40008", dealsTabs),
+            checkRow("78. Search hint 17pt. Expect BB40008", recipeSearch),
+            checkRow("79. Search scopes 13pt. Expect BB40008", drinkSearch),
+            checkRow("80. Collection cell 17pt. Expect BB40008", travelCards),
+            checkRow("81. Empty state 15pt. Expect BB40008", noPhotos)
+        ]
+    }
+
+    /// The small label above a field. It follows dark mode, as the page behind it does.
+    private func fieldLabel(_ text: String) -> UILabel {
+        let l = UILabel()
+        l.text = text
+        l.font = .systemFont(ofSize: 13, weight: .regular)
+        l.textColor = .label
+        l.numberOfLines = 0
+        return l
+    }
+
+    /// A caption above its sample. It follows dark mode, as the page behind it does.
+    private func checkRow(_ caption: String, _ sample: UIView) -> UIView {
+        let c = UILabel()
+        c.text = caption
+        c.font = .systemFont(ofSize: 11, weight: .medium)
+        c.textColor = .label
+        c.numberOfLines = 0
+        let stack = UIStackView(arrangedSubviews: [c, sample])
+        stack.axis = .vertical
+        stack.spacing = 6
+        stack.alignment = .leading
+        return stack
+    }
+
     // MARK: - Helpers
 
     private func label(_ text: String, font: UIFont, color: String) -> UILabel {
@@ -810,6 +1420,75 @@ extension AccessibleTextContrastFailViewController: UICollectionViewDataSource {
         content.text = "Gift cards"
         content.textProperties.font = .systemFont(ofSize: 17, weight: .regular)
         content.textProperties.color = UIColor(hex: "#B4B4B4")
+        cell.contentConfiguration = content
+        cell.backgroundColor = UIColor(hex: "#FFFFFF")
+        return cell
+    }
+}
+
+/// Gives the picker wheel, the table, and the collection of BB40008 and BB40009 their content.
+/// The view controller does the same for rows 29, 33, 34, and 40.
+private final class ManualCheckSource: NSObject {}
+
+// MARK: - The picker wheel of BB40008 and BB40009 (row 69)
+
+extension ManualCheckSource: UIPickerViewDataSource, UIPickerViewDelegate {
+    func numberOfComponents(in pickerView: UIPickerView) -> Int { 1 }
+
+    func pickerView(_ pickerView: UIPickerView, numberOfRowsInComponent component: Int) -> Int { 1 }
+
+    func pickerView(_ pickerView: UIPickerView, attributedTitleForRow row: Int, forComponent component: Int) -> NSAttributedString? {
+        NSAttributedString(string: "Spanish", attributes: [.foregroundColor: UIColor.systemOrange])
+    }
+}
+
+// MARK: - The table of BB40008 and BB40009 (rows 73 and 74)
+
+extension ManualCheckSource: UITableViewDataSource, UITableViewDelegate {
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int { 1 }
+
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        // 73. Expect BB40008. A row of a table.
+        let cell = UITableViewCell(style: .default, reuseIdentifier: nil).srcLine()
+        var content = cell.defaultContentConfiguration()
+        content.text = "Paris in spring"
+        content.textProperties.font = .systemFont(ofSize: 17, weight: .regular)
+        content.textProperties.color = .systemGray
+        cell.contentConfiguration = content
+        cell.backgroundColor = UIColor(hex: "#FFFFFF")
+        return cell
+    }
+
+    func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
+        // 74. Expect BB40009. The header above the rows.
+        let header = UITableViewHeaderFooterView(reuseIdentifier: nil).srcLine()
+        var content = header.defaultContentConfiguration()
+        content.text = "Recent trips"
+        content.textProperties.font = .systemFont(ofSize: 20, weight: .bold)
+        content.textProperties.color = .systemOrange
+        header.contentConfiguration = content
+        var background = UIBackgroundConfiguration.clear()
+        background.backgroundColor = UIColor(hex: "#FFFFFF")
+        header.backgroundConfiguration = background
+        header.accessibilityTraits.insert(.header)
+        return header
+    }
+
+    func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat { 50 }
+}
+
+// MARK: - The collection of BB40008 and BB40009 (row 80)
+
+extension ManualCheckSource: UICollectionViewDataSource {
+    func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int { 1 }
+
+    func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
+        // 80. Expect BB40008. A cell of a collection view.
+        let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "cell", for: indexPath).srcLine()
+        var content = UIListContentConfiguration.cell()
+        content.text = "Travel cards"
+        content.textProperties.font = .systemFont(ofSize: 17, weight: .regular)
+        content.textProperties.color = .systemGray
         cell.contentConfiguration = content
         cell.backgroundColor = UIColor(hex: "#FFFFFF")
         return cell
