@@ -104,9 +104,9 @@ enum UIKitTestCasesScan {
         A11yScreen("Motion Partial", AccessibleMotionPartialViewController()),
 
         // Images — the text alternative of each picture exposed to VoiceOver.
-        A11yScreen("Images Pass", AccessibleImagesPassViewController()),
-        A11yScreen("Images Fail", AccessibleImagesFailViewController()),
-        A11yScreen("Images Partial", AccessibleImagesPartialViewController()),
+        A11yScreen("Image Description Pass", AccessibleImageDescriptionPassViewController()),
+        A11yScreen("Image Description Fail", AccessibleImageDescriptionFailViewController()),
+        A11yScreen("Image Description Partial", AccessibleImageDescriptionPartialViewController()),
 
         // Reading order — whether the order VoiceOver is told to follow matches the layout.
         A11yScreen("Reading Order Pass", AccessibleReadingOrderPassViewController()),
@@ -142,6 +142,12 @@ enum UIKitTestCasesScan {
         A11yScreen("Button Disabled Pass", AccessibleButtonDisabledPassViewController()),
         A11yScreen("Button Disabled Partial", AccessibleButtonDisabledPartialViewController()),
         A11yScreen("Button Disabled Fail", AccessibleButtonDisabledFailViewController()),
+
+        // Interactive control name — a switch, slider, segmented control, stepper, text field
+        // or custom control has an accessible name.
+        A11yScreen("Interactive Control Pass", AccessibleInteractiveControlPassViewController()),
+        A11yScreen("Interactive Control Partial", AccessibleInteractiveControlPartialViewController()),
+        A11yScreen("Interactive Control Fail", AccessibleInteractiveControlFailViewController()),
 
         // Form label — a field has a visible label (BB40093).
         A11yScreen("Form Label Pass", AccessibleFormLabelPassViewController()),

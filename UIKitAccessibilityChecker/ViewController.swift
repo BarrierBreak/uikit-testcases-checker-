@@ -91,6 +91,9 @@ class ViewController: UIViewController {
     private let buttonDisabledPassButton = UIButton(type: .system)
     private let buttonDisabledPartialButton = UIButton(type: .system)
     private let buttonDisabledFailButton = UIButton(type: .system)
+    private let interactiveControlPassButton = UIButton(type: .system)
+    private let interactiveControlPartialButton = UIButton(type: .system)
+    private let interactiveControlFailButton = UIButton(type: .system)
     private let newFormLabelPassButton = UIButton(type: .system)
     private let newFormLabelPartialButton = UIButton(type: .system)
     private let newFormLabelFailButton = UIButton(type: .system)
@@ -244,9 +247,9 @@ class ViewController: UIViewController {
         motionPassButton.accessibilityLabel = "Accessibility-Motion-Pass"
         motionPartialButton.accessibilityLabel = "Accessibility-Motion-Partial"
         motionFailButton.accessibilityLabel = "Accessibility-Motion-Fail"
-        imagesPassButton.accessibilityLabel = "Accessibility-Images-Pass"
-        imagesPartialButton.accessibilityLabel = "Accessibility-Images-Partial"
-        imagesFailButton.accessibilityLabel = "Accessibility-Images-Fail"
+        imagesPassButton.accessibilityLabel = "Accessibility-ImageDescription-Pass"
+        imagesPartialButton.accessibilityLabel = "Accessibility-ImageDescription-Partial"
+        imagesFailButton.accessibilityLabel = "Accessibility-ImageDescription-Fail"
         newRoleTraitPassButton.accessibilityLabel = "Accessibility-RoleTrait-Pass"
         newRoleTraitPartialButton.accessibilityLabel = "Accessibility-RoleTrait-Partial"
         newRoleTraitFailButton.accessibilityLabel = "Accessibility-RoleTrait-Fail"
@@ -259,6 +262,9 @@ class ViewController: UIViewController {
         buttonDisabledPassButton.accessibilityLabel = "Accessibility-ButtonDisabled-Pass"
         buttonDisabledPartialButton.accessibilityLabel = "Accessibility-ButtonDisabled-Partial"
         buttonDisabledFailButton.accessibilityLabel = "Accessibility-ButtonDisabled-Fail"
+        interactiveControlPassButton.accessibilityLabel = "Accessibility-InteractiveControl-Pass"
+        interactiveControlPartialButton.accessibilityLabel = "Accessibility-InteractiveControl-Partial"
+        interactiveControlFailButton.accessibilityLabel = "Accessibility-InteractiveControl-Fail"
         newFormLabelPassButton.accessibilityLabel = "Accessibility-FormLabel-Pass"
         newFormLabelPartialButton.accessibilityLabel = "Accessibility-FormLabel-Partial"
         newFormLabelFailButton.accessibilityLabel = "Accessibility-FormLabel-Fail"
@@ -442,9 +448,9 @@ class ViewController: UIViewController {
         configureButton(motionPassButton, title: "Accessibility-Motion-Pass", action: #selector(openMotionPassScreen))
         configureButton(motionPartialButton, title: "Accessibility-Motion-Partial", action: #selector(openMotionPartialScreen))
         configureButton(motionFailButton, title: "Accessibility-Motion-Fail", action: #selector(openMotionFailScreen))
-        configureButton(imagesPassButton, title: "Accessibility-Images-Pass", action: #selector(openImagesPassScreen))
-        configureButton(imagesPartialButton, title: "Accessibility-Images-Partial", action: #selector(openImagesPartialScreen))
-        configureButton(imagesFailButton, title: "Accessibility-Images-Fail", action: #selector(openImagesFailScreen))
+        configureButton(imagesPassButton, title: "Accessibility-ImageDescription-Pass", action: #selector(openImagesPassScreen))
+        configureButton(imagesPartialButton, title: "Accessibility-ImageDescription-Partial", action: #selector(openImagesPartialScreen))
+        configureButton(imagesFailButton, title: "Accessibility-ImageDescription-Fail", action: #selector(openImagesFailScreen))
         configureButton(newRoleTraitPassButton, title: "Accessibility-RoleTrait-Pass", action: #selector(openRoleTraitPassScreen))
         configureButton(newRoleTraitPartialButton, title: "Accessibility-RoleTrait-Partial", action: #selector(openRoleTraitPartialScreen))
         configureButton(newRoleTraitFailButton, title: "Accessibility-RoleTrait-Fail", action: #selector(openRoleTraitFailScreen))
@@ -457,6 +463,9 @@ class ViewController: UIViewController {
         configureButton(buttonDisabledPassButton, title: "Accessibility-ButtonDisabled-Pass", action: #selector(openButtonDisabledPassScreen))
         configureButton(buttonDisabledPartialButton, title: "Accessibility-ButtonDisabled-Partial", action: #selector(openButtonDisabledPartialScreen))
         configureButton(buttonDisabledFailButton, title: "Accessibility-ButtonDisabled-Fail", action: #selector(openButtonDisabledFailScreen))
+        configureButton(interactiveControlPassButton, title: "Accessibility-InteractiveControl-Pass", action: #selector(openInteractiveControlPassScreen))
+        configureButton(interactiveControlPartialButton, title: "Accessibility-InteractiveControl-Partial", action: #selector(openInteractiveControlPartialScreen))
+        configureButton(interactiveControlFailButton, title: "Accessibility-InteractiveControl-Fail", action: #selector(openInteractiveControlFailScreen))
         configureButton(newFormLabelPassButton, title: "Accessibility-FormLabel-Pass", action: #selector(openFormLabelPassScreen))
         configureButton(newFormLabelPartialButton, title: "Accessibility-FormLabel-Partial", action: #selector(openFormLabelPartialScreen))
         configureButton(newFormLabelFailButton, title: "Accessibility-FormLabel-Fail", action: #selector(openFormLabelFailScreen))
@@ -572,6 +581,7 @@ class ViewController: UIViewController {
             newStateTraitPassButton, newStateTraitPartialButton, newStateTraitFailButton,
             newButtonPassButton, newButtonPartialButton, newButtonFailButton,
             buttonDisabledPassButton, buttonDisabledPartialButton, buttonDisabledFailButton,
+            interactiveControlPassButton, interactiveControlPartialButton, interactiveControlFailButton,
             newFormLabelPassButton, newFormLabelPartialButton, newFormLabelFailButton,
             newCustomActionPassButton, newCustomActionPartialButton, newCustomActionFailButton,
             newErrorMessagePassButton, newErrorMessagePartialButton, newErrorMessageFailButton,
@@ -1133,15 +1143,15 @@ class ViewController: UIViewController {
     }
 
     @objc private func openImagesPassScreen() {
-        navigationController?.pushViewController(AccessibleImagesPassViewController(), animated: true)
+        navigationController?.pushViewController(AccessibleImageDescriptionPassViewController(), animated: true)
     }
 
     @objc private func openImagesPartialScreen() {
-        navigationController?.pushViewController(AccessibleImagesPartialViewController(), animated: true)
+        navigationController?.pushViewController(AccessibleImageDescriptionPartialViewController(), animated: true)
     }
 
     @objc private func openImagesFailScreen() {
-        navigationController?.pushViewController(AccessibleImagesFailViewController(), animated: true)
+        navigationController?.pushViewController(AccessibleImageDescriptionFailViewController(), animated: true)
     }
 
     @objc private func openMotionPassScreen() {
@@ -1258,6 +1268,18 @@ class ViewController: UIViewController {
 
     @objc private func openCompositedContrastFailScreen() {
         navigationController?.pushViewController(AccessibleTextContrastCompositedFailViewController(), animated: true)
+    }
+
+    @objc private func openInteractiveControlPassScreen() {
+        navigationController?.pushViewController(AccessibleInteractiveControlPassViewController(), animated: true)
+    }
+
+    @objc private func openInteractiveControlPartialScreen() {
+        navigationController?.pushViewController(AccessibleInteractiveControlPartialViewController(), animated: true)
+    }
+
+    @objc private func openInteractiveControlFailScreen() {
+        navigationController?.pushViewController(AccessibleInteractiveControlFailViewController(), animated: true)
     }
 }
 
