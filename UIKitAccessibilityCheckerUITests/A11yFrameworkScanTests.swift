@@ -434,15 +434,15 @@ final class A11yDemoScanTests: XCTestCase {
         try runScan(screen: "AccessibleHiddenFailViewController")
     }
 
-    /// Segments and custom tabs VoiceOver cannot reach are BB40046 Fails, one per control:
-    /// cases 01, 02 and 07 give one each, 05 gives two tabs and 06 three. The two tab bars
-    /// (03, 04) are BB40036, which asks a person to confirm. 08 is reachable and gives none.
+    /// Every tab VoiceOver cannot reach is one BB40036 row, which asks a person to confirm:
+    /// cases 01 to 07 hide 3, 2, 3, 2, 2, 3 and 2 tabs. 08 is reachable and gives none. A hidden
+    /// tab is not also a BB40046 Fail. 08 has names, which are one BB40037 row to check.
     func testAccessibleHiddenTabsFailViewController() throws {
         let screen = "AccessibleHiddenTabsFailViewController"
         let controls = try runScan(screen: screen, family: "screenReaderHidden")
             .filter { $0.rule == "Interactive controls hidden from screen reader user" }
-        XCTAssertEqual(controls.map(\.status), Array(repeating: "Fail", count: 8))
-        try expect([(2, "Validate", Title.tabHidden)], screen: screen, family: "tabControl")
+        XCTAssertEqual(controls.map(\.status), [])
+        try expect([(17, "Validate", Title.tabHidden), (1, "Validate", Title.segmentNames)], screen: screen, family: "tabControl")
     }
 
     func testAccessibleHiddenPartialViewController() throws {
@@ -475,7 +475,10 @@ final class A11yDemoScanTests: XCTestCase {
         static let focusObscured = "Check if focus indicator is obscured by another element"
         static let modalNoControls = "Modal has no keyboard-focusable interactive controls"
         static let modalInaccessible = "Modal dialog inaccessible for screen reader users"
-        static let tabHidden = "Check if tab control needs to be hidden for screen reader user"
+        static let tabHidden = "Verify if Tab is hidden from assistive technologies correctly"  // BB40036
+        static let segmentNames = "Verify if accessible name specified for segmented control is descriptive"  // BB40037
+        static let segmentTextNoName = "Missing accessible name for segmented control"                // BB40038
+        static let segmentImageNoName = "Missing accessible name for image based segmented control"   // BB40039
         static let titleSpecified = "Title is specified for screen"
         static let gestureOperable = "Gesture-only control is operable with keyboard"
         static let gestureNotOperable = "Gesture-only control not operable with keyboard"
@@ -507,7 +510,7 @@ final class A11yDemoScanTests: XCTestCase {
         Title.hiddenButton, Title.missingVisualLabel, Title.gestureNoAlternative, Title.gestureAlternative,
         Title.touchDown, Title.touchUp, Title.errorNotAnnounced, Title.borderContrast, Title.nonTextContrast,
         Title.loadingContrast, Title.focusObscured, Title.modalNoControls, Title.modalInaccessible,
-        Title.tabHidden, Title.titleSpecified, Title.gestureOperable, Title.gestureNotOperable,
+        Title.tabHidden, Title.segmentNames, Title.segmentTextNoName, Title.segmentImageNoName, Title.titleSpecified, Title.gestureOperable, Title.gestureNotOperable,
         Title.autocompleteVerify, Title.modalCloseable, Title.languageChange,
         Title.focusOrderOk, Title.focusOrderCheck, Title.linkNotOperable, Title.controlNoFocus,
         Title.orientationCheck, Title.orientationLocked,
@@ -836,16 +839,26 @@ final class A11yDemoScanTests: XCTestCase {
 
     // Tab control
 
+    // One Validate row for each control whose segments all have a name, and one Fail row for each
+    // segment with no name.
+
+    /// Case 06, "Map": iOS drops a UIAction's title when it has an image too, so it has no name.
     func testAccessibleTabControlPassViewController() throws {
-        try expect([], screen: "AccessibleTabControlPassViewController")
+        try expect([(11, "Validate", Title.segmentNames), (1, "Fail", Title.segmentImageNoName)],
+                   screen: "AccessibleTabControlPassViewController")
     }
 
+    /// Text: case 02. Images: cases 04, 06, 07 (see the Pass test), 08, 10, 12 and 14.
     func testAccessibleTabControlPartialViewController() throws {
-        try expect([(1, "Validate", Title.tabHidden)], screen: "AccessibleTabControlPartialViewController")
+        try expect([(6, "Validate", Title.segmentNames), (2, "Fail", Title.segmentTextNoName), (13, "Fail", Title.segmentImageNoName)],
+                   screen: "AccessibleTabControlPartialViewController")
     }
 
+    /// Text: cases 02 and 03. Images: cases 01, 04, 07, 08, 09, 12, 13 and 14. The names to check are
+    /// poor ones, such as "Segment 1".
     func testAccessibleTabControlFailViewController() throws {
-        try expect([(2, "Validate", Title.tabHidden)], screen: "AccessibleTabControlFailViewController")
+        try expect([(4, "Validate", Title.segmentNames), (4, "Fail", Title.segmentTextNoName), (16, "Fail", Title.segmentImageNoName)],
+                   screen: "AccessibleTabControlFailViewController")
     }
 
     // Screen title
