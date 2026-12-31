@@ -53,7 +53,7 @@ import UIKit
 /// The rule lists of the XCTest library and the overlay number these two checks BB40510 and
 /// BB40511.
 ///
-/// Rows 33 and up repeat both cases for each component that shows text.
+/// Rows 33 to 79 repeat both cases for each component that shows text.
 ///
 /// Rows for BB40010 and BB40011 (69):
 ///   11. Solid panel over a photo 17pt               expect no result
@@ -125,6 +125,87 @@ import UIKit
 ///   77. Solid empty state 15pt over a photo         expect no result
 ///   78. Empty state 15pt at full opacity            expect no result
 ///   79. Tab badge 13pt at full opacity              expect no result
+///
+/// CHECKS BY A PERSON, LARGE TEXT: BB40014 and BB40016, rows 29 to 32 and 80 to 148.
+///
+/// Large text is at least 18pt, or at least 14pt and bold. It needs 3:1 instead of 4.5:1.
+///
+/// No row below needs BB40014 (large text over an image) or BB40016 (large text with opacity). The
+/// text is in front of a solid color, or the opacity is 1, or WCAG 1.4.3 doesn't apply.
+///
+/// Rows 80 to 99 show other ways to write large text. Rows 100 to 148 repeat both cases for each
+/// component that shows text.
+///
+/// Rows for BB40014 and BB40016 (69, and rows 29 to 32 above):
+///   80. Photo under a solid layer 18pt               expect no result
+///   81. Text below a photo 18pt                      expect no result
+///   82. Solid box on a photo card 18pt               expect no result
+///   83. Gradient line below the text 18pt            expect no result
+///   84. Photo beside the text 18pt                   expect no result
+///   85. Solid badge on a photo 14pt heavy            expect no result
+///   86. Hidden photo 14pt bold                       expect no result
+///   87. Solid panel, title style 28pt                expect no result
+///   88. Solid panel, custom font 18pt                expect no result
+///   89. Unavailable button over a photo 18pt         expect no result
+///   90. Background at full opacity 18pt              expect no result
+///   91. Invisible text 18pt                          expect no result
+///   92. Solid box on a see-through layer 18pt        expect no result
+///   93. See-through line below the text 18pt         expect no result
+///   94. Color with full opacity 18pt                 expect no result
+///   95. See-through icon beside the text 14pt heavy  expect no result
+///   96. See-through shadow 14pt bold                 expect no result
+///   97. Title style at full opacity 28pt             expect no result
+///   98. Custom font at full opacity 18pt             expect no result
+///   99. Unavailable button at 40% 18pt               expect no result
+///   100. Solid text box 18pt over a photo             expect no result
+///   101. Text box 18pt at full opacity                expect no result
+///   102. Solid text field 18pt over a photo           expect no result
+///   103. Text field 18pt at full opacity              expect no result
+///   104. Solid placeholder 18pt over a photo          expect no result
+///   105. Placeholder 18pt at full opacity             expect no result
+///   106. Solid password hint 18pt over a photo        expect no result
+///   107. Password hint 18pt at full opacity           expect no result
+///   108. Solid search text 18pt over a photo          expect no result
+///   109. Search text 18pt at full opacity             expect no result
+///   110. Solid search hint 18pt over a photo          expect no result
+///   111. Search hint 18pt at full opacity             expect no result
+///   112. Solid search scopes 14pt bold over a photo   expect no result
+///   113. Search scopes 14pt bold at full opacity      expect no result
+///   114. Solid link in text 18pt over a photo         expect no result
+///   115. Link in text 18pt at full opacity            expect no result
+///   116. Solid link 18pt over a photo                 expect no result
+///   117. Link 18pt at full opacity                    expect no result
+///   118. Solid colored word 18pt over a photo         expect no result
+///   119. Colored word 18pt at full opacity            expect no result
+///   120. Solid button 18pt over a photo               expect no result
+///   121. Button 18pt at full opacity                  expect no result
+///   122. Solid filled button 18pt over a photo        expect no result
+///   123. Filled button 18pt at full opacity           expect no result
+///   124. Solid menu button 18pt over a photo          expect no result
+///   125. Menu button 18pt at full opacity             expect no result
+///   126. Solid button subtitle 18pt over a photo      expect no result
+///   127. Button subtitle 18pt at full opacity         expect no result
+///   128. Solid segments 14pt bold over a photo        expect no result
+///   129. Segments 14pt bold at full opacity           expect no result
+///   130. Solid picker wheel 18pt over a photo         expect no result
+///   131. Picker wheel 18pt at full opacity            expect no result
+///   132. Solid tab bar item 14pt bold over a photo    expect no result
+///   133. Tab bar item 14pt bold at full opacity       expect no result
+///   134. Solid bar title 18pt over a photo            expect no result
+///   135. Bar title 18pt at full opacity               expect no result
+///   136. Solid large bar title 34pt over a photo      expect no result
+///   137. Large bar title 34pt at full opacity         expect no result
+///   138. Solid toolbar button 18pt over a photo       expect no result
+///   139. Toolbar button 18pt at full opacity          expect no result
+///   140. Solid table row 18pt over a photo            expect no result
+///   141. Solid table header 18pt over a photo         expect no result
+///   142. Table row 18pt at full opacity               expect no result
+///   143. Table header 18pt at full opacity            expect no result
+///   144. Solid collection cell 18pt over a photo      expect no result
+///   145. Collection cell 18pt at full opacity         expect no result
+///   146. Solid empty state 18pt over a photo          expect no result
+///   147. Empty state 18pt at full opacity             expect no result
+///   148. Tab badge 14pt bold at full opacity          expect no result
 final class AccessibleTextContrastCompositedPassViewController: UIViewController {
 
     private let contentStack = UIStackView()
@@ -139,6 +220,8 @@ final class AccessibleTextContrastCompositedPassViewController: UIViewController
     }
     private let photoSource = PhotoSource()
     private let opacitySource = OpacitySource()
+    private let largePhotoSource = LargePhotoSource()
+    private let largeOpacitySource = LargeOpacitySource()
     private let adaptiveLabel = UILabel().srcLine()
     private let contrastLabel = UILabel().srcLine()
 
@@ -305,9 +388,10 @@ final class AccessibleTextContrastCompositedPassViewController: UIViewController
             row("10. Dynamic Type — 5.74:1 at all sizes", dynamicLabel)
         ].forEach { contentStack.addArrangedSubview($0) }
 
-        // Rows 11 to 79 follow dark mode, so the page behind them does too.
+        // Rows 11 to 148 follow dark mode, so the page behind them does too.
         let overRows = UIStackView(
             arrangedSubviews: photoTextRows() + opacityTextRows() + largeOverTextRows() + overComponentRows()
+                + largePhotoRows() + largeOpacityRows() + largeComponentRows()
         )
         overRows.axis = .vertical
         overRows.spacing = 24
@@ -1304,6 +1388,986 @@ final class AccessibleTextContrastCompositedPassViewController: UIViewController
         ]
     }
 
+    // MARK: - BB40014 and BB40016: large text, checks by a person
+
+    private func largePhotoRows() -> [UIView] {
+        // 80. Expect no result. A black layer covers the whole photo.
+        let village = UILabel().srcLine()
+        village.text = "A quiet village"
+        village.font = .systemFont(ofSize: 18, weight: .regular)
+        village.textColor = .white
+        let villageTint = UIView()
+        villageTint.backgroundColor = UIColor.black.withAlphaComponent(1)
+        let villageCard = inFront(inFront(village, of: villageTint), of: UIImageView(image: photo), inset: 0)
+
+        // 81. Expect no result. The photo ends above the text.
+        let bridge = UILabel().srcLine()
+        bridge.text = "The stone bridge"
+        bridge.font = .systemFont(ofSize: 18, weight: .regular)
+        bridge.textColor = UIColor(hex: "#1C1C1E")
+        bridge.backgroundColor = UIColor(hex: "#FFFFFF")
+        let bridgeCard = UIStackView(arrangedSubviews: [UIImageView(image: photo), bridge])
+        bridgeCard.axis = .vertical
+
+        // 82. Expect no result. The photo is behind the card, but the box around the text is solid.
+        let park = UILabel().srcLine()
+        park.text = "Evening in the park"
+        park.font = .systemFont(ofSize: 18, weight: .regular)
+        park.textColor = UIColor(hex: "#1C1C1E")
+        let parkBox = UIView()
+        parkBox.backgroundColor = UIColor(hex: "#FFFFFF")
+        embed(park, in: parkBox)
+        let parkCard = inFront(parkBox, of: UIImageView(image: photo))
+
+        // 83. Expect no result. The gradient is only a thin line below the text.
+        let city = UILabel().srcLine()
+        city.text = "Lights of the city"
+        city.font = .systemFont(ofSize: 18, weight: .regular)
+        city.textColor = UIColor(hex: "#1C1C1E")
+        city.backgroundColor = UIColor(hex: "#FFFFFF")
+        let cityColors = CAGradientLayer()
+        cityColors.colors = [UIColor(hex: "#5B2C83").cgColor, UIColor(hex: "#F5A9C8").cgColor]
+        cityColors.frame = CGRect(x: 0, y: 0, width: 300, height: 4)
+        let cityLine = UIView()
+        cityLine.layer.addSublayer(cityColors)
+        cityLine.heightAnchor.constraint(equalToConstant: 4).isActive = true
+        let cityCard = UIStackView(arrangedSubviews: [city, cityLine])
+        cityCard.axis = .vertical
+        cityCard.widthAnchor.constraint(equalToConstant: 300).isActive = true
+
+        // 84. Expect no result. The photo is next to the text, not behind it.
+        let leaves = UILabel().srcLine()
+        leaves.text = "Leaves on the path"
+        leaves.font = .systemFont(ofSize: 18, weight: .regular)
+        leaves.textColor = UIColor(hex: "#1C1C1E")
+        leaves.backgroundColor = UIColor(hex: "#FFFFFF")
+        let leavesPhoto = UIImageView(image: photo)
+        leavesPhoto.widthAnchor.constraint(equalToConstant: 60).isActive = true
+        leavesPhoto.heightAnchor.constraint(equalToConstant: 30).isActive = true
+        let leavesCard = UIStackView(arrangedSubviews: [leavesPhoto, leaves])
+        leavesCard.spacing = 12
+        leavesCard.alignment = .center
+
+        // 85. Expect no result. A solid badge on the photo. Heavy is bolder than bold.
+        let favorites = UILabel().srcLine()
+        favorites.text = "Staff favorites"
+        favorites.font = .systemFont(ofSize: 14, weight: .heavy)
+        favorites.textColor = UIColor(hex: "#1C1C1E")
+        favorites.backgroundColor = UIColor(hex: "#FFFFFF")
+        let favoritesCard = inFront(favorites, of: UIImageView(image: photo))
+
+        // 86. Expect no result. The photo is hidden, so the text is on the solid card.
+        let month = UILabel().srcLine()
+        month.text = "Only this month"
+        month.font = .boldSystemFont(ofSize: 14)
+        month.textColor = UIColor(hex: "#1C1C1E")
+        let monthPhoto = UIImageView(image: photo)
+        monthPhoto.isHidden = true
+        let monthCard = inFront(month, of: monthPhoto)
+        monthCard.backgroundColor = UIColor(hex: "#FFFFFF")
+
+        // 87. Expect no result. A title on its own solid background.
+        let castle = UILabel().srcLine()
+        castle.text = "Old castle"
+        castle.font = .preferredFont(forTextStyle: .title1)
+        castle.textColor = UIColor(hex: "#1C1C1E")
+        castle.backgroundColor = UIColor(hex: "#FFFFFF")
+        let castleCard = inFront(castle, of: UIImageView(image: photo))
+
+        // 88. Expect no result. A font from its name and size.
+        let clock = UILabel().srcLine()
+        clock.text = "The clock tower"
+        clock.font = UIFont(name: "Georgia", size: 18)
+        clock.textColor = UIColor(hex: "#1C1C1E")
+        clock.backgroundColor = UIColor(hex: "#FFFFFF")
+        let clockCard = inFront(clock, of: UIImageView(image: photo))
+
+        // 89. Expect no result. WCAG 1.4.3 doesn't apply to a button that nobody can use.
+        let poster = UIButton(type: .custom).srcLine()
+        poster.setTitle("Buy a poster", for: .normal)
+        poster.setTitleColor(.white, for: .normal)
+        poster.titleLabel?.font = .systemFont(ofSize: 18, weight: .regular)
+        poster.setBackgroundImage(photo, for: .normal)
+        poster.isEnabled = false
+
+        return [
+            overRow("80. Photo under a solid layer 18pt. Expect no result", villageCard),
+            overRow("81. Text below a photo 18pt. Expect no result", bridgeCard),
+            overRow("82. Solid box on a photo card 18pt. Expect no result", parkCard),
+            overRow("83. Gradient line below the text 18pt. Expect no result", cityCard),
+            overRow("84. Photo beside the text 18pt. Expect no result", leavesCard),
+            overRow("85. Solid badge on a photo 14pt heavy. Expect no result", favoritesCard),
+            overRow("86. Hidden photo 14pt bold. Expect no result", monthCard),
+            overRow("87. Solid panel, title style 28pt. Expect no result", castleCard),
+            overRow("88. Solid panel, custom font 18pt. Expect no result", clockCard),
+            overRow("89. Unavailable button over a photo 18pt. Expect no result", poster)
+        ]
+    }
+
+    private func largeOpacityRows() -> [UIView] {
+        // 90. Expect no result. The opacity of the background is 1.
+        let rooms = UILabel().srcLine()
+        rooms.text = "Three rooms are free"
+        rooms.font = .systemFont(ofSize: 18, weight: .regular)
+        rooms.textColor = .white
+        rooms.backgroundColor = UIColor(hex: "#1C1C1E").withAlphaComponent(1)
+
+        // 91. Expect no result. The text isn't shown at all, so there is nothing to read.
+        let updated = UILabel().srcLine()
+        updated.text = "Updated an hour ago"
+        updated.font = .systemFont(ofSize: 18, weight: .regular)
+        updated.textColor = UIColor(hex: "#3D3D3D")
+        updated.alpha = 0
+
+        // 92. Expect no result. The layer is see-through, but the box around the text is solid.
+        let team = UILabel().srcLine()
+        team.text = "Shared with the team"
+        team.font = .systemFont(ofSize: 18, weight: .regular)
+        team.textColor = UIColor(hex: "#1C1C1E")
+        let teamBox = UIView()
+        teamBox.backgroundColor = UIColor(hex: "#FFFFFF")
+        embed(team, in: teamBox)
+        let teamLayer = UIView()
+        teamLayer.backgroundColor = UIColor(hex: "#1C1C1E").withAlphaComponent(0.3)
+        embed(teamBox, in: teamLayer)
+
+        // 93. Expect no result. Only the line is see-through. It isn't behind the text.
+        let snow = UILabel().srcLine()
+        snow.text = "Snow is expected"
+        snow.font = .systemFont(ofSize: 18, weight: .regular)
+        snow.textColor = UIColor(hex: "#1C1C1E")
+        snow.backgroundColor = UIColor(hex: "#FFFFFF")
+        let snowLine = UIView()
+        snowLine.backgroundColor = UIColor(hex: "#1C1C1E").withAlphaComponent(0.3)
+        snowLine.heightAnchor.constraint(equalToConstant: 2).isActive = true
+        let snowCard = UIStackView(arrangedSubviews: [snow, snowLine])
+        snowCard.axis = .vertical
+
+        // 94. Expect no result. The color has an opacity value, but it is 1.
+        let students = UILabel().srcLine()
+        students.text = "Free for students"
+        students.font = .systemFont(ofSize: 18, weight: .regular)
+        students.textColor = UIColor(white: 0.24, alpha: 1)
+        students.backgroundColor = UIColor(hex: "#FFFFFF")
+
+        // 95. Expect no result. Only the icon is see-through.
+        let membersOnly = UILabel().srcLine()
+        membersOnly.text = "Members only"
+        membersOnly.font = .systemFont(ofSize: 14, weight: .heavy)
+        membersOnly.textColor = UIColor(hex: "#1C1C1E")
+        membersOnly.backgroundColor = UIColor(hex: "#FFFFFF")
+        let membersIcon = UIImageView(image: UIImage(systemName: "star"))
+        membersIcon.tintColor = UIColor(hex: "#1C1C1E")
+        membersIcon.alpha = 0.4
+        let membersCard = UIStackView(arrangedSubviews: [membersIcon, membersOnly])
+        membersCard.spacing = 8
+
+        // 96. Expect no result. Only the shadow around the box is see-through.
+        let chance = UILabel().srcLine()
+        chance.text = "Last chance"
+        chance.font = .boldSystemFont(ofSize: 14)
+        chance.textColor = UIColor(hex: "#1C1C1E")
+        let chanceBox = UIView()
+        chanceBox.backgroundColor = UIColor(hex: "#FFFFFF")
+        chanceBox.layer.shadowOpacity = 0.3
+        chanceBox.layer.shadowRadius = 3
+        embed(chance, in: chanceBox)
+
+        // 97. Expect no result. The opacity is 1, so nothing shows through.
+        let greeting = UILabel().srcLine()
+        greeting.text = "Good morning"
+        greeting.font = .preferredFont(forTextStyle: .title1)
+        greeting.textColor = UIColor(hex: "#3D3D3D").withAlphaComponent(1)
+        greeting.backgroundColor = UIColor(hex: "#FFFFFF")
+
+        // 98. Expect no result. A font from its name and size.
+        let letter = UILabel().srcLine()
+        letter.text = "A letter for you"
+        letter.font = UIFont(name: "Georgia", size: 18)
+        letter.textColor = UIColor(hex: "#3D3D3D").withAlphaComponent(1)
+        letter.backgroundColor = UIColor(hex: "#FFFFFF")
+
+        // 99. Expect no result. WCAG 1.4.3 doesn't apply to a button that nobody can use.
+        let payment = UIButton(type: .custom).srcLine()
+        payment.setTitle("Continue to checkout", for: .normal)
+        payment.setTitleColor(.white, for: .normal)
+        payment.titleLabel?.font = .systemFont(ofSize: 18, weight: .regular)
+        payment.backgroundColor = UIColor(hex: "#1C1C1E")
+        payment.alpha = 0.4
+        payment.isEnabled = false
+
+        return [
+            overRow("90. Background at full opacity 18pt. Expect no result", rooms),
+            overRow("91. Invisible text 18pt. Expect no result", updated),
+            overRow("92. Solid box on a see-through layer 18pt. Expect no result", teamLayer),
+            overRow("93. See-through line below the text 18pt. Expect no result", snowCard),
+            overRow("94. Color with full opacity 18pt. Expect no result", students),
+            overRow("95. See-through icon beside the text 14pt heavy. Expect no result", membersCard),
+            overRow("96. See-through shadow 14pt bold. Expect no result", chanceBox),
+            overRow("97. Title style at full opacity 28pt. Expect no result", greeting),
+            overRow("98. Custom font at full opacity 18pt. Expect no result", letter),
+            overRow("99. Unavailable button at 40% 18pt. Expect no result", payment)
+        ]
+    }
+
+    // MARK: - BB40014 and BB40016: the other components that show large text
+
+    private func largeComponentRows() -> [UIView] {
+        // 100. Expect no result. A text box with several lines.
+        let diaryLabel = fieldLabel("Garden diary")
+        let diary = UITextView().srcLine()
+        diary.isScrollEnabled = false
+        diary.font = .systemFont(ofSize: 18, weight: .regular)
+        diary.textColor = UIColor(hex: "#1C1C1E")
+        diary.backgroundColor = UIColor(hex: "#FFFFFF")
+        diary.text = "Water the roses first"
+        diary.accessibilityLabel = "Garden diary"
+        diary.layer.borderColor = UIColor.label.cgColor
+        diary.layer.borderWidth = 1
+        diary.widthAnchor.constraint(equalToConstant: 260).isActive = true
+        let diaryCard = inFront(diary, of: UIImageView(image: photo))
+
+        // 101. Expect no result. A text box with several lines.
+        let shoppingLabel = fieldLabel("Shopping list")
+        let shopping = UITextView().srcLine()
+        shopping.isScrollEnabled = false
+        shopping.font = .systemFont(ofSize: 18, weight: .regular)
+        shopping.textColor = .white
+        shopping.backgroundColor = UIColor(hex: "#1C1C1E").withAlphaComponent(1)
+        shopping.text = "Bread and green apples"
+        shopping.accessibilityLabel = "Shopping list"
+        shopping.layer.borderColor = UIColor.label.cgColor
+        shopping.layer.borderWidth = 1
+        shopping.widthAnchor.constraint(equalToConstant: 260).isActive = true
+
+        // 102. Expect no result. The text that a person typed.
+        let displayNameLabel = fieldLabel("Display name")
+        let displayName = UITextField().srcLine()
+        displayName.font = .systemFont(ofSize: 18, weight: .regular)
+        displayName.textColor = UIColor(hex: "#1C1C1E")
+        displayName.backgroundColor = UIColor(hex: "#FFFFFF")
+        displayName.text = "Quiet reader"
+        displayName.textContentType = .nickname
+        displayName.accessibilityLabel = "Display name"
+        displayName.layer.borderColor = UIColor.label.cgColor
+        displayName.layer.borderWidth = 1
+        displayName.widthAnchor.constraint(equalToConstant: 260).isActive = true
+        displayName.heightAnchor.constraint(greaterThanOrEqualToConstant: 44).isActive = true
+        let displayNameCard = inFront(displayName, of: UIImageView(image: photo))
+
+        // 103. Expect no result. The text that a person typed.
+        let familyNameLabel = fieldLabel("Family name")
+        let familyName = UITextField().srcLine()
+        familyName.font = .systemFont(ofSize: 18, weight: .regular)
+        familyName.textColor = UIColor(hex: "#3D3D3D").withAlphaComponent(1)
+        familyName.backgroundColor = UIColor(hex: "#FFFFFF")
+        familyName.text = "Garcia"
+        familyName.textContentType = .familyName
+        familyName.accessibilityLabel = "Family name"
+        familyName.layer.borderColor = UIColor.label.cgColor
+        familyName.layer.borderWidth = 1
+        familyName.widthAnchor.constraint(equalToConstant: 260).isActive = true
+        familyName.heightAnchor.constraint(greaterThanOrEqualToConstant: 44).isActive = true
+
+        // 104. Expect no result. A placeholder is real text and is not exempt.
+        let townLabel = fieldLabel("Town")
+        let town = UITextField().srcLine()
+        town.font = .systemFont(ofSize: 18, weight: .regular)
+        town.textColor = UIColor(hex: "#3D3D3D")
+        town.backgroundColor = UIColor(hex: "#FFFFFF")
+        town.attributedPlaceholder = NSAttributedString(
+            string: "Town or village",
+            attributes: [.foregroundColor: UIColor(hex: "#1C1C1E")]
+        )
+        town.textContentType = .addressCity
+        town.accessibilityLabel = "Town"
+        town.layer.borderColor = UIColor.label.cgColor
+        town.layer.borderWidth = 1
+        town.widthAnchor.constraint(equalToConstant: 260).isActive = true
+        town.heightAnchor.constraint(greaterThanOrEqualToConstant: 44).isActive = true
+        let townCard = inFront(town, of: UIImageView(image: photo))
+
+        // 105. Expect no result. A placeholder is real text and is not exempt.
+        let companyLabel = fieldLabel("Company")
+        let company = UITextField().srcLine()
+        company.font = .systemFont(ofSize: 18, weight: .regular)
+        company.textColor = UIColor(hex: "#3D3D3D")
+        company.backgroundColor = UIColor(hex: "#FFFFFF")
+        company.attributedPlaceholder = NSAttributedString(
+            string: "Your company name",
+            attributes: [.foregroundColor: UIColor(hex: "#3D3D3D").withAlphaComponent(1)]
+        )
+        company.textContentType = .organizationName
+        company.accessibilityLabel = "Company"
+        company.layer.borderColor = UIColor.label.cgColor
+        company.layer.borderWidth = 1
+        company.widthAnchor.constraint(equalToConstant: 260).isActive = true
+        company.heightAnchor.constraint(greaterThanOrEqualToConstant: 44).isActive = true
+
+        // 106. Expect no result. The hint of a password field.
+        let passwordLabel = fieldLabel("Password")
+        let password = UITextField().srcLine()
+        password.isSecureTextEntry = true
+        password.font = .systemFont(ofSize: 18, weight: .regular)
+        password.textColor = UIColor(hex: "#3D3D3D")
+        password.backgroundColor = UIColor(hex: "#FFFFFF")
+        password.attributedPlaceholder = NSAttributedString(
+            string: "Enter your password",
+            attributes: [.foregroundColor: UIColor(hex: "#1C1C1E")]
+        )
+        password.textContentType = .password
+        password.accessibilityLabel = "Password"
+        password.layer.borderColor = UIColor.label.cgColor
+        password.layer.borderWidth = 1
+        password.widthAnchor.constraint(equalToConstant: 260).isActive = true
+        password.heightAnchor.constraint(greaterThanOrEqualToConstant: 44).isActive = true
+        let passwordCard = inFront(password, of: UIImageView(image: photo))
+
+        // 107. Expect no result. The hint of a password field.
+        let oldPasswordLabel = fieldLabel("Old password")
+        let oldPassword = UITextField().srcLine()
+        oldPassword.isSecureTextEntry = true
+        oldPassword.font = .systemFont(ofSize: 18, weight: .regular)
+        oldPassword.textColor = UIColor(hex: "#3D3D3D")
+        oldPassword.backgroundColor = UIColor(hex: "#FFFFFF")
+        oldPassword.attributedPlaceholder = NSAttributedString(
+            string: "Your old password",
+            attributes: [.foregroundColor: UIColor(hex: "#3D3D3D").withAlphaComponent(1)]
+        )
+        oldPassword.textContentType = .password
+        oldPassword.accessibilityLabel = "Old password"
+        oldPassword.layer.borderColor = UIColor.label.cgColor
+        oldPassword.layer.borderWidth = 1
+        oldPassword.widthAnchor.constraint(equalToConstant: 260).isActive = true
+        oldPassword.heightAnchor.constraint(greaterThanOrEqualToConstant: 44).isActive = true
+
+        // 108. Expect no result. The search text.
+        let bookSearch = UISearchBar().srcLine()
+        bookSearch.searchBarStyle = .minimal
+        bookSearch.searchTextField.font = .systemFont(ofSize: 18, weight: .regular)
+        bookSearch.searchTextField.textColor = .label
+        bookSearch.searchTextField.backgroundColor = .systemBackground
+        bookSearch.text = "Winter tales"
+        bookSearch.searchTextField.accessibilityLabel = "Search books"
+        bookSearch.widthAnchor.constraint(equalToConstant: 300).isActive = true
+        let bookSearchCard = inFront(bookSearch, of: UIImageView(image: photo))
+
+        // 109. Expect no result. The search text.
+        let songSearch = UISearchBar().srcLine()
+        songSearch.searchBarStyle = .minimal
+        songSearch.searchTextField.font = .systemFont(ofSize: 18, weight: .regular)
+        songSearch.searchTextField.textColor = .label
+        songSearch.searchTextField.backgroundColor = UIColor.systemBackground.withAlphaComponent(1)
+        songSearch.text = "Blue river"
+        songSearch.searchTextField.accessibilityLabel = "Search songs"
+        songSearch.widthAnchor.constraint(equalToConstant: 300).isActive = true
+
+        // 110. Expect no result. The hint of an empty search bar.
+        let museumSearch = UISearchBar().srcLine()
+        museumSearch.searchBarStyle = .minimal
+        museumSearch.searchTextField.font = .systemFont(ofSize: 18, weight: .regular)
+        museumSearch.searchTextField.backgroundColor = .systemBackground
+        museumSearch.searchTextField.attributedPlaceholder = NSAttributedString(
+            string: "Search museums",
+            attributes: [.foregroundColor: UIColor.label]
+        )
+        museumSearch.searchTextField.accessibilityLabel = "Search museums"
+        museumSearch.widthAnchor.constraint(equalToConstant: 300).isActive = true
+        let museumSearchCard = inFront(museumSearch, of: UIImageView(image: photo))
+
+        // 111. Expect no result. The hint of an empty search bar.
+        let trainSearch = UISearchBar().srcLine()
+        trainSearch.searchBarStyle = .minimal
+        trainSearch.searchTextField.font = .systemFont(ofSize: 18, weight: .regular)
+        trainSearch.searchTextField.backgroundColor = .systemBackground
+        trainSearch.searchTextField.attributedPlaceholder = NSAttributedString(
+            string: "Search trains",
+            attributes: [.foregroundColor: UIColor.label.withAlphaComponent(1)]
+        )
+        trainSearch.searchTextField.accessibilityLabel = "Search trains"
+        trainSearch.widthAnchor.constraint(equalToConstant: 300).isActive = true
+
+        // 112. Expect no result. The scope buttons below a search bar.
+        let paintingSearch = UISearchBar().srcLine()
+        paintingSearch.searchBarStyle = .minimal
+        paintingSearch.searchTextField.textColor = .label
+        paintingSearch.text = "Sunflowers"
+        paintingSearch.searchTextField.accessibilityLabel = "Search paintings"
+        paintingSearch.scopeButtonTitles = ["Artists", "Years"]
+        paintingSearch.showsScopeBar = true
+        paintingSearch.backgroundColor = .systemBackground
+        paintingSearch.setScopeBarButtonBackgroundImage(UIImage(), for: .normal)
+        for state in [UIControl.State.normal, .selected] {
+            paintingSearch.setScopeBarButtonTitleTextAttributes([
+                .foregroundColor: UIColor.label,
+                .font: UIFont.systemFont(ofSize: 14, weight: .bold)
+            ], for: state)
+        }
+        paintingSearch.widthAnchor.constraint(equalToConstant: 300).isActive = true
+        let paintingSearchCard = inFront(paintingSearch, of: UIImageView(image: photo))
+
+        // 113. Expect no result. The scope buttons below a search bar.
+        let concertSearch = UISearchBar().srcLine()
+        concertSearch.searchBarStyle = .minimal
+        concertSearch.searchTextField.textColor = .label
+        concertSearch.text = "Piano"
+        concertSearch.searchTextField.accessibilityLabel = "Search concerts"
+        concertSearch.scopeButtonTitles = ["Tonight", "Weekend"]
+        concertSearch.showsScopeBar = true
+        concertSearch.backgroundColor = .systemBackground
+        concertSearch.setScopeBarButtonBackgroundImage(UIImage(), for: .normal)
+        for state in [UIControl.State.normal, .selected] {
+            concertSearch.setScopeBarButtonTitleTextAttributes([
+                .foregroundColor: UIColor.label.withAlphaComponent(1),
+                .font: UIFont.systemFont(ofSize: 14, weight: .bold)
+            ], for: state)
+        }
+        concertSearch.widthAnchor.constraint(equalToConstant: 300).isActive = true
+
+        // 114. Expect no result. A sentence with a link.
+        let floorPlanText = NSMutableAttributedString(
+            string: "Read the floor plan before you visit.",
+            attributes: [.font: UIFont.systemFont(ofSize: 18, weight: .regular), .foregroundColor: UIColor(hex: "#1C1C1E")]
+        )
+        floorPlanText.addAttribute(.link, value: "https://example.com/floor-plan", range: NSRange(location: 9, length: 10))
+        let floorPlan = UITextView().srcLine()
+        floorPlan.isScrollEnabled = false
+        floorPlan.isEditable = false
+        floorPlan.backgroundColor = UIColor(hex: "#FFFFFF")
+        floorPlan.attributedText = floorPlanText
+        floorPlan.linkTextAttributes = [
+            .foregroundColor: UIColor(hex: "#1C1C1E"),
+            .underlineStyle: NSUnderlineStyle.single.rawValue
+        ]
+        floorPlan.widthAnchor.constraint(equalToConstant: 300).isActive = true
+        let floorPlanCard = inFront(floorPlan, of: UIImageView(image: photo))
+
+        // 115. Expect no result. A sentence with a link.
+        let busTimesText = NSMutableAttributedString(
+            string: "Check the bus times before you leave.",
+            attributes: [.font: UIFont.systemFont(ofSize: 18, weight: .regular), .foregroundColor: UIColor(hex: "#3D3D3D")]
+        )
+        busTimesText.addAttribute(.link, value: "https://example.com/bus-times", range: NSRange(location: 10, length: 9))
+        let busTimes = UITextView().srcLine()
+        busTimes.isScrollEnabled = false
+        busTimes.isEditable = false
+        busTimes.backgroundColor = UIColor(hex: "#FFFFFF")
+        busTimes.attributedText = busTimesText
+        busTimes.linkTextAttributes = [
+            .foregroundColor: UIColor(hex: "#3D3D3D").withAlphaComponent(1),
+            .underlineStyle: NSUnderlineStyle.single.rawValue
+        ]
+        busTimes.widthAnchor.constraint(equalToConstant: 300).isActive = true
+
+        // 116. Expect no result. A link on its own.
+        let gallery = UIButton(type: .custom).srcLine()
+        gallery.setTitle("View the gallery", for: .normal)
+        gallery.setTitleColor(UIColor(hex: "#1C1C1E"), for: .normal)
+        gallery.titleLabel?.font = .systemFont(ofSize: 18, weight: .regular)
+        gallery.backgroundColor = UIColor(hex: "#FFFFFF")
+        gallery.accessibilityTraits = .link
+        let galleryCard = inFront(gallery, of: UIImageView(image: photo))
+
+        // 117. Expect no result. A link on its own.
+        let mistake = UIButton(type: .custom).srcLine()
+        mistake.setTitle("Report a mistake", for: .normal)
+        mistake.setTitleColor(UIColor(hex: "#3D3D3D").withAlphaComponent(1), for: .normal)
+        mistake.titleLabel?.font = .systemFont(ofSize: 18, weight: .regular)
+        mistake.backgroundColor = UIColor(hex: "#FFFFFF")
+        mistake.accessibilityTraits = .link
+
+        // 118. Expect no result. The last word has its own color.
+        let nextShowText = NSMutableAttributedString(
+            string: "The next show starts early",
+            attributes: [.font: UIFont.systemFont(ofSize: 18, weight: .regular), .foregroundColor: UIColor(hex: "#1C1C1E")]
+        )
+        nextShowText.addAttribute(.foregroundColor, value: UIColor(hex: "#3D3D3D"), range: NSRange(location: 21, length: 5))
+        let nextShow = UILabel().srcLine()
+        nextShow.attributedText = nextShowText
+        nextShow.backgroundColor = UIColor(hex: "#FFFFFF")
+        let nextShowCard = inFront(nextShow, of: UIImageView(image: photo))
+
+        // 119. Expect no result. The last word has its own color.
+        let orderStatusText = NSMutableAttributedString(
+            string: "Your order is complete",
+            attributes: [.font: UIFont.systemFont(ofSize: 18, weight: .regular), .foregroundColor: UIColor(hex: "#3D3D3D")]
+        )
+        orderStatusText.addAttribute(.foregroundColor, value: UIColor(hex: "#3D3D3D").withAlphaComponent(1), range: NSRange(location: 14, length: 8))
+        let orderStatus = UILabel().srcLine()
+        orderStatus.attributedText = orderStatusText
+        orderStatus.backgroundColor = UIColor(hex: "#FFFFFF")
+
+        // 120. Expect no result. A button.
+        let quiz = UIButton(type: .custom).srcLine()
+        quiz.setTitle("Start the quiz", for: .normal)
+        quiz.setTitleColor(UIColor(hex: "#1C1C1E"), for: .normal)
+        quiz.titleLabel?.font = .systemFont(ofSize: 18, weight: .regular)
+        quiz.backgroundColor = UIColor(hex: "#FFFFFF")
+        quiz.widthAnchor.constraint(equalToConstant: 180).isActive = true
+        quiz.heightAnchor.constraint(equalToConstant: 44).isActive = true
+        let quizCard = inFront(quiz, of: UIImageView(image: photo))
+
+        // 121. Expect no result. A button.
+        let askLater = UIButton(type: .custom).srcLine()
+        askLater.setTitle("Ask me later", for: .normal)
+        askLater.setTitleColor(.white, for: .normal)
+        askLater.titleLabel?.font = .systemFont(ofSize: 18, weight: .regular)
+        askLater.backgroundColor = UIColor(hex: "#1C1C1E").withAlphaComponent(1)
+        askLater.widthAnchor.constraint(equalToConstant: 180).isActive = true
+        askLater.heightAnchor.constraint(equalToConstant: 44).isActive = true
+
+        // 122. Expect no result. The newer way to make a button. The colors are in its
+        // configuration.
+        var bookingStyle = UIButton.Configuration.filled()
+        bookingStyle.attributedTitle = AttributedString(
+            "Book a table",
+            attributes: AttributeContainer([.font: UIFont.systemFont(ofSize: 18, weight: .regular)])
+        )
+        bookingStyle.baseForegroundColor = UIColor(hex: "#1C1C1E")
+        bookingStyle.baseBackgroundColor = UIColor(hex: "#FFFFFF")
+        let booking = UIButton(configuration: bookingStyle).srcLine()
+        let bookingCard = inFront(booking, of: UIImageView(image: photo))
+
+        // 123. Expect no result. The newer way to make a button. The colors are in its
+        // configuration.
+        var giftStyle = UIButton.Configuration.filled()
+        giftStyle.attributedTitle = AttributedString(
+            "Send a gift card",
+            attributes: AttributeContainer([.font: UIFont.systemFont(ofSize: 18, weight: .regular)])
+        )
+        giftStyle.baseForegroundColor = .white
+        giftStyle.baseBackgroundColor = UIColor(hex: "#1C1C1E").withAlphaComponent(1)
+        let gift = UIButton(configuration: giftStyle).srcLine()
+
+        // 124. Expect no result. A button that opens a menu.
+        let language = UIButton(type: .custom).srcLine()
+        language.setTitle("Choose a language", for: .normal)
+        language.setTitleColor(UIColor(hex: "#1C1C1E"), for: .normal)
+        language.titleLabel?.font = .systemFont(ofSize: 18, weight: .regular)
+        language.backgroundColor = UIColor(hex: "#FFFFFF")
+        language.menu = UIMenu(children: [
+            UIAction(title: "English") { _ in },
+            UIAction(title: "Spanish") { _ in }
+        ])
+        language.showsMenuAsPrimaryAction = true
+        language.widthAnchor.constraint(equalToConstant: 180).isActive = true
+        language.heightAnchor.constraint(equalToConstant: 44).isActive = true
+        let languageCard = inFront(language, of: UIImageView(image: photo))
+
+        // 125. Expect no result. A button that opens a menu.
+        let shirtSize = UIButton(type: .custom).srcLine()
+        shirtSize.setTitle("Choose a size", for: .normal)
+        shirtSize.setTitleColor(UIColor(hex: "#3D3D3D").withAlphaComponent(1), for: .normal)
+        shirtSize.titleLabel?.font = .systemFont(ofSize: 18, weight: .regular)
+        shirtSize.backgroundColor = UIColor(hex: "#FFFFFF")
+        shirtSize.menu = UIMenu(children: [
+            UIAction(title: "Small") { _ in },
+            UIAction(title: "Medium") { _ in }
+        ])
+        shirtSize.showsMenuAsPrimaryAction = true
+        shirtSize.widthAnchor.constraint(equalToConstant: 180).isActive = true
+        shirtSize.heightAnchor.constraint(equalToConstant: 44).isActive = true
+
+        // 126. Expect no result. The second line of a button.
+        var familyTicketStyle = UIButton.Configuration.plain()
+        familyTicketStyle.attributedTitle = AttributedString(
+            "Family ticket",
+            attributes: AttributeContainer([
+                .font: UIFont.systemFont(ofSize: 20, weight: .regular),
+                .foregroundColor: UIColor(hex: "#1C1C1E")
+            ])
+        )
+        familyTicketStyle.attributedSubtitle = AttributedString(
+            "For five people",
+            attributes: AttributeContainer([
+                .font: UIFont.systemFont(ofSize: 18, weight: .regular),
+                .foregroundColor: UIColor(hex: "#1C1C1E")
+            ])
+        )
+        familyTicketStyle.background.backgroundColor = UIColor(hex: "#FFFFFF")
+        let familyTicket = UIButton(configuration: familyTicketStyle).srcLine()
+        let familyTicketCard = inFront(familyTicket, of: UIImageView(image: photo))
+
+        // 127. Expect no result. The second line of a button.
+        var yearTicketStyle = UIButton.Configuration.plain()
+        yearTicketStyle.attributedTitle = AttributedString(
+            "Year ticket",
+            attributes: AttributeContainer([
+                .font: UIFont.systemFont(ofSize: 20, weight: .regular),
+                .foregroundColor: UIColor(hex: "#3D3D3D")
+            ])
+        )
+        yearTicketStyle.attributedSubtitle = AttributedString(
+            "Valid for twelve months",
+            attributes: AttributeContainer([
+                .font: UIFont.systemFont(ofSize: 18, weight: .regular),
+                .foregroundColor: UIColor(hex: "#3D3D3D").withAlphaComponent(1)
+            ])
+        )
+        yearTicketStyle.background.backgroundColor = UIColor(hex: "#FFFFFF")
+        let yearTicket = UIButton(configuration: yearTicketStyle).srcLine()
+
+        // 128. Expect no result. The titles of a segmented control, on a plain track.
+        let season = UISegmentedControl(items: ["Summer", "Winter"]).srcLine()
+        let seasonText: [NSAttributedString.Key: Any] = [
+            .foregroundColor: UIColor(hex: "#1C1C1E"),
+            .font: UIFont.systemFont(ofSize: 14, weight: .bold)
+        ]
+        season.setTitleTextAttributes(seasonText, for: .normal)
+        season.setTitleTextAttributes(seasonText, for: .selected)
+        season.setBackgroundImage(UIImage(), for: .normal, barMetrics: .default)
+        season.backgroundColor = UIColor(hex: "#FFFFFF")
+        season.selectedSegmentIndex = 0
+        season.heightAnchor.constraint(equalToConstant: 36).isActive = true
+        season.widthAnchor.constraint(equalToConstant: 200).isActive = true
+        let seasonCard = inFront(season, of: UIImageView(image: photo))
+
+        // 129. Expect no result. The titles of a segmented control, on a plain track.
+        let floor = UISegmentedControl(items: ["Upstairs", "Downstairs"]).srcLine()
+        let floorText: [NSAttributedString.Key: Any] = [
+            .foregroundColor: UIColor(hex: "#3D3D3D").withAlphaComponent(1),
+            .font: UIFont.systemFont(ofSize: 14, weight: .bold)
+        ]
+        floor.setTitleTextAttributes(floorText, for: .normal)
+        floor.setTitleTextAttributes(floorText, for: .selected)
+        floor.setBackgroundImage(UIImage(), for: .normal, barMetrics: .default)
+        floor.backgroundColor = UIColor(hex: "#FFFFFF")
+        floor.selectedSegmentIndex = 0
+        floor.heightAnchor.constraint(equalToConstant: 36).isActive = true
+        floor.widthAnchor.constraint(equalToConstant: 200).isActive = true
+
+        // 130. Expect no result. The rows of a picker wheel. Its label is in the class at the end
+        // of this file.
+        let hallLabel = fieldLabel("Hall")
+        let hall = UIPickerView().srcLine()
+        hall.dataSource = largePhotoSource
+        hall.delegate = largePhotoSource
+        hall.accessibilityLabel = "Hall"
+        hall.backgroundColor = UIColor(hex: "#FFFFFF")
+        hall.heightAnchor.constraint(equalToConstant: 120).isActive = true
+        hall.widthAnchor.constraint(equalToConstant: 300).isActive = true
+        let hallCard = inFront(hall, of: UIImageView(image: photo))
+
+        // 131. Expect no result. The rows of a picker wheel. Its label is in the class at the end
+        // of this file.
+        let entranceLabel = fieldLabel("Entrance")
+        let entrance = UIPickerView().srcLine()
+        entrance.dataSource = largeOpacitySource
+        entrance.delegate = largeOpacitySource
+        entrance.accessibilityLabel = "Entrance"
+        entrance.backgroundColor = UIColor(hex: "#FFFFFF")
+        entrance.heightAnchor.constraint(equalToConstant: 120).isActive = true
+        entrance.widthAnchor.constraint(equalToConstant: 300).isActive = true
+
+        // 132. Expect no result. The title of the selected tab. iOS 27 draws the others in its own
+        // color.
+        let artTabsStyle = UITabBarAppearance()
+        artTabsStyle.configureWithOpaqueBackground()
+        artTabsStyle.backgroundColor = .systemBackground
+        for item in [artTabsStyle.stackedLayoutAppearance, artTabsStyle.inlineLayoutAppearance, artTabsStyle.compactInlineLayoutAppearance] {
+            item.normal.titleTextAttributes = [
+                .foregroundColor: UIColor.label,
+                .font: UIFont.systemFont(ofSize: 14, weight: .bold)
+            ]
+            item.selected.titleTextAttributes = [
+                .foregroundColor: UIColor.label,
+                .font: UIFont.systemFont(ofSize: 14, weight: .bold)
+            ]
+        }
+        let artTabs = UITabBar().srcLine()
+        artTabs.items = [
+            UITabBarItem(title: "Art", image: UIImage(systemName: "paintpalette"), tag: 0),
+            UITabBarItem(title: "Music", image: UIImage(systemName: "music.note"), tag: 1)
+        ]
+        artTabs.selectedItem = artTabs.items?.first
+        artTabs.standardAppearance = artTabsStyle
+        artTabs.scrollEdgeAppearance = artTabsStyle
+        artTabs.widthAnchor.constraint(equalToConstant: 300).isActive = true
+        let artTabsBox = UIView()
+        artTabsBox.backgroundColor = .systemBackground
+        let artTabsCard = inFront(inFront(artTabs, of: artTabsBox, inset: 0), of: UIImageView(image: photo))
+
+        // 133. Expect no result. The title of the selected tab. iOS 27 draws the others in its own
+        // color.
+        let shopTabsStyle = UITabBarAppearance()
+        shopTabsStyle.configureWithOpaqueBackground()
+        shopTabsStyle.backgroundColor = .systemBackground
+        for item in [shopTabsStyle.stackedLayoutAppearance, shopTabsStyle.inlineLayoutAppearance, shopTabsStyle.compactInlineLayoutAppearance] {
+            item.normal.titleTextAttributes = [
+                .foregroundColor: UIColor.label.withAlphaComponent(1),
+                .font: UIFont.systemFont(ofSize: 14, weight: .bold)
+            ]
+            item.selected.titleTextAttributes = [
+                .foregroundColor: UIColor.label.withAlphaComponent(1),
+                .font: UIFont.systemFont(ofSize: 14, weight: .bold)
+            ]
+        }
+        let shopTabs = UITabBar().srcLine()
+        shopTabs.items = [
+            UITabBarItem(title: "Shop", image: UIImage(systemName: "bag"), tag: 0),
+            UITabBarItem(title: "Cart", image: UIImage(systemName: "cart"), tag: 1)
+        ]
+        shopTabs.selectedItem = shopTabs.items?.first
+        shopTabs.standardAppearance = shopTabsStyle
+        shopTabs.scrollEdgeAppearance = shopTabsStyle
+        shopTabs.widthAnchor.constraint(equalToConstant: 300).isActive = true
+
+        // 134. Expect no result. The title of a navigation bar.
+        let paintingsBarStyle = UINavigationBarAppearance()
+        paintingsBarStyle.configureWithOpaqueBackground()
+        paintingsBarStyle.backgroundColor = UIColor(hex: "#FFFFFF")
+        paintingsBarStyle.titleTextAttributes = [
+            .foregroundColor: UIColor(hex: "#1C1C1E"),
+            .font: UIFont.systemFont(ofSize: 18, weight: .regular)
+        ]
+        let paintingsBar = UINavigationBar().srcLine()
+        paintingsBar.standardAppearance = paintingsBarStyle
+        paintingsBar.scrollEdgeAppearance = paintingsBarStyle
+        paintingsBar.items = [UINavigationItem(title: "Paintings")]
+        paintingsBar.widthAnchor.constraint(equalToConstant: 300).isActive = true
+        let paintingsBarCard = inFront(paintingsBar, of: UIImageView(image: photo))
+
+        // 135. Expect no result. The title of a navigation bar.
+        let sculpturesBarStyle = UINavigationBarAppearance()
+        sculpturesBarStyle.configureWithOpaqueBackground()
+        sculpturesBarStyle.backgroundColor = UIColor(hex: "#FFFFFF")
+        sculpturesBarStyle.titleTextAttributes = [
+            .foregroundColor: UIColor(hex: "#3D3D3D").withAlphaComponent(1),
+            .font: UIFont.systemFont(ofSize: 18, weight: .regular)
+        ]
+        let sculpturesBar = UINavigationBar().srcLine()
+        sculpturesBar.standardAppearance = sculpturesBarStyle
+        sculpturesBar.scrollEdgeAppearance = sculpturesBarStyle
+        sculpturesBar.items = [UINavigationItem(title: "Sculptures")]
+        sculpturesBar.widthAnchor.constraint(equalToConstant: 300).isActive = true
+
+        // 136. Expect no result. The large title of a navigation bar.
+        let exhibitionsBarStyle = UINavigationBarAppearance()
+        exhibitionsBarStyle.configureWithOpaqueBackground()
+        exhibitionsBarStyle.backgroundColor = UIColor(hex: "#FFFFFF")
+        exhibitionsBarStyle.largeTitleTextAttributes = [
+            .foregroundColor: UIColor(hex: "#1C1C1E"),
+            .font: UIFont.systemFont(ofSize: 34, weight: .bold)
+        ]
+        let exhibitionsBar = UINavigationBar().srcLine()
+        exhibitionsBar.prefersLargeTitles = true
+        exhibitionsBar.standardAppearance = exhibitionsBarStyle
+        exhibitionsBar.scrollEdgeAppearance = exhibitionsBarStyle
+        exhibitionsBar.items = [UINavigationItem(title: "Exhibitions")]
+        exhibitionsBar.widthAnchor.constraint(equalToConstant: 300).isActive = true
+        exhibitionsBar.heightAnchor.constraint(equalToConstant: 96).isActive = true
+        let exhibitionsBarCard = inFront(exhibitionsBar, of: UIImageView(image: photo))
+
+        // 137. Expect no result. The large title of a navigation bar.
+        let workshopsBarStyle = UINavigationBarAppearance()
+        workshopsBarStyle.configureWithOpaqueBackground()
+        workshopsBarStyle.backgroundColor = UIColor(hex: "#FFFFFF")
+        workshopsBarStyle.largeTitleTextAttributes = [
+            .foregroundColor: UIColor(hex: "#3D3D3D").withAlphaComponent(1),
+            .font: UIFont.systemFont(ofSize: 34, weight: .bold)
+        ]
+        let workshopsBar = UINavigationBar().srcLine()
+        workshopsBar.prefersLargeTitles = true
+        workshopsBar.standardAppearance = workshopsBarStyle
+        workshopsBar.scrollEdgeAppearance = workshopsBarStyle
+        workshopsBar.items = [UINavigationItem(title: "Workshops")]
+        workshopsBar.widthAnchor.constraint(equalToConstant: 300).isActive = true
+        workshopsBar.heightAnchor.constraint(equalToConstant: 96).isActive = true
+
+        // 138. Expect no result. A text button in a toolbar.
+        let edit = UIBarButtonItem(title: "Edit", style: .plain, target: nil, action: nil)
+        for state in [UIControl.State.normal, .highlighted] {
+            edit.setTitleTextAttributes([
+                .foregroundColor: UIColor.label,
+                .font: UIFont.systemFont(ofSize: 18, weight: .regular)
+            ], for: state)
+        }
+        let editBarStyle = UIToolbarAppearance()
+        editBarStyle.configureWithOpaqueBackground()
+        editBarStyle.backgroundColor = .systemBackground
+        let editBar = UIToolbar(frame: CGRect(x: 0, y: 0, width: 300, height: 44)).srcLine()
+        editBar.standardAppearance = editBarStyle
+        editBar.scrollEdgeAppearance = editBarStyle
+        editBar.items = [edit]
+        editBar.widthAnchor.constraint(equalToConstant: 300).isActive = true
+        let editBarBox = UIView()
+        editBarBox.backgroundColor = .systemBackground
+        let editBarCard = inFront(inFront(editBar, of: editBarBox, inset: 0), of: UIImageView(image: photo))
+
+        // 139. Expect no result. A text button in a toolbar.
+        let sorting = UIBarButtonItem(title: "Sort", style: .plain, target: nil, action: nil)
+        for state in [UIControl.State.normal, .highlighted] {
+            sorting.setTitleTextAttributes([
+                .foregroundColor: UIColor.label.withAlphaComponent(1),
+                .font: UIFont.systemFont(ofSize: 18, weight: .regular)
+            ], for: state)
+        }
+        let sortingBarStyle = UIToolbarAppearance()
+        sortingBarStyle.configureWithOpaqueBackground()
+        sortingBarStyle.backgroundColor = .systemBackground
+        let sortingBar = UIToolbar(frame: CGRect(x: 0, y: 0, width: 300, height: 44)).srcLine()
+        sortingBar.standardAppearance = sortingBarStyle
+        sortingBar.scrollEdgeAppearance = sortingBarStyle
+        sortingBar.items = [sorting]
+        sortingBar.widthAnchor.constraint(equalToConstant: 300).isActive = true
+
+        // 140. Expect no result. A row of a table.
+        // 141. Expect no result. The header above it. Both are in the class at the end of this
+        // file.
+        let parisTable = UITableView(frame: .zero, style: .plain).srcLine()
+        parisTable.dataSource = largePhotoSource
+        parisTable.delegate = largePhotoSource
+        parisTable.isScrollEnabled = false
+        parisTable.sectionHeaderTopPadding = 0
+        parisTable.backgroundView = UIImageView(image: photo)
+        parisTable.heightAnchor.constraint(equalToConstant: 96).isActive = true
+        parisTable.widthAnchor.constraint(equalToConstant: 300).isActive = true
+
+        // 142. Expect no result. A row of a table.
+        // 143. Expect no result. The header above it. Both are in the class at the end of this
+        // file.
+        let kyotoTable = UITableView(frame: .zero, style: .plain).srcLine()
+        kyotoTable.dataSource = largeOpacitySource
+        kyotoTable.delegate = largeOpacitySource
+        kyotoTable.isScrollEnabled = false
+        kyotoTable.sectionHeaderTopPadding = 0
+        kyotoTable.backgroundColor = UIColor(hex: "#FFFFFF")
+        kyotoTable.heightAnchor.constraint(equalToConstant: 96).isActive = true
+        kyotoTable.widthAnchor.constraint(equalToConstant: 300).isActive = true
+
+        // 144. Expect no result. A cell of a collection view. It is in the class at the end of this
+        // file.
+        var libraryCardsStyle = UICollectionLayoutListConfiguration(appearance: .plain)
+        libraryCardsStyle.backgroundColor = .clear
+        let libraryCards = UICollectionView(
+            frame: .zero,
+            collectionViewLayout: UICollectionViewCompositionalLayout.list(using: libraryCardsStyle)
+        ).srcLine()
+        libraryCards.register(UICollectionViewListCell.self, forCellWithReuseIdentifier: "cell")
+        libraryCards.dataSource = largePhotoSource
+        libraryCards.isScrollEnabled = false
+        libraryCards.backgroundView = UIImageView(image: photo)
+        libraryCards.heightAnchor.constraint(equalToConstant: 60).isActive = true
+        libraryCards.widthAnchor.constraint(equalToConstant: 300).isActive = true
+
+        // 145. Expect no result. A cell of a collection view. It is in the class at the end of this
+        // file.
+        var cinemaVouchersStyle = UICollectionLayoutListConfiguration(appearance: .plain)
+        cinemaVouchersStyle.backgroundColor = .clear
+        let cinemaVouchers = UICollectionView(
+            frame: .zero,
+            collectionViewLayout: UICollectionViewCompositionalLayout.list(using: cinemaVouchersStyle)
+        ).srcLine()
+        cinemaVouchers.register(UICollectionViewListCell.self, forCellWithReuseIdentifier: "cell")
+        cinemaVouchers.dataSource = largeOpacitySource
+        cinemaVouchers.isScrollEnabled = false
+        cinemaVouchers.backgroundColor = UIColor(hex: "#FFFFFF")
+        cinemaVouchers.heightAnchor.constraint(equalToConstant: 60).isActive = true
+        cinemaVouchers.widthAnchor.constraint(equalToConstant: 300).isActive = true
+
+        // 146. Expect no result. The title and the message of an empty screen.
+        var noPhotosStyle = UIContentUnavailableConfiguration.empty()
+        noPhotosStyle.text = "No photos yet"
+        noPhotosStyle.textProperties.font = .systemFont(ofSize: 22, weight: .regular)
+        noPhotosStyle.textProperties.color = UIColor(hex: "#1C1C1E")
+        noPhotosStyle.secondaryText = "Your photos appear here"
+        noPhotosStyle.secondaryTextProperties.font = .systemFont(ofSize: 18, weight: .regular)
+        noPhotosStyle.secondaryTextProperties.color = UIColor(hex: "#1C1C1E")
+        noPhotosStyle.background.backgroundColor = UIColor(hex: "#FFFFFF")
+        let noPhotos = UIContentUnavailableView(configuration: noPhotosStyle).srcLine()
+        noPhotos.heightAnchor.constraint(equalToConstant: 110).isActive = true
+        noPhotos.widthAnchor.constraint(equalToConstant: 300).isActive = true
+        let noPhotosCard = inFront(noPhotos, of: UIImageView(image: photo))
+
+        // 147. Expect no result. The title and the message of an empty screen.
+        var noSongsStyle = UIContentUnavailableConfiguration.empty()
+        noSongsStyle.text = "No songs yet"
+        noSongsStyle.textProperties.font = .systemFont(ofSize: 22, weight: .regular)
+        noSongsStyle.textProperties.color = .white
+        noSongsStyle.secondaryText = "Your songs appear here"
+        noSongsStyle.secondaryTextProperties.font = .systemFont(ofSize: 18, weight: .regular)
+        noSongsStyle.secondaryTextProperties.color = .white
+        noSongsStyle.background.backgroundColor = UIColor(hex: "#1C1C1E").withAlphaComponent(1)
+        let noSongs = UIContentUnavailableView(configuration: noSongsStyle).srcLine()
+        noSongs.heightAnchor.constraint(equalToConstant: 110).isActive = true
+        noSongs.widthAnchor.constraint(equalToConstant: 300).isActive = true
+
+        // 148. Expect no result. The badge on a tab. A badge can't have an image.
+        let saleTabsStyle = UITabBarAppearance()
+        saleTabsStyle.configureWithOpaqueBackground()
+        saleTabsStyle.backgroundColor = .systemBackground
+        for item in [saleTabsStyle.stackedLayoutAppearance, saleTabsStyle.inlineLayoutAppearance, saleTabsStyle.compactInlineLayoutAppearance] {
+            for state in [item.normal, item.selected] {
+                state.badgeBackgroundColor = UIColor(hex: "#1C1C1E").withAlphaComponent(1)
+                state.badgeTextAttributes = [
+                    .foregroundColor: UIColor.white,
+                    .font: UIFont.systemFont(ofSize: 14, weight: .bold)
+                ]
+                state.titleTextAttributes = [.foregroundColor: UIColor.label]
+            }
+        }
+        let saleTabs = UITabBar().srcLine()
+        saleTabs.items = [
+            UITabBarItem(title: "Sale", image: UIImage(systemName: "tag"), tag: 0),
+            UITabBarItem(title: "Account", image: UIImage(systemName: "person"), tag: 1)
+        ]
+        saleTabs.items?.first?.badgeValue = "New"
+        saleTabs.selectedItem = saleTabs.items?.last
+        saleTabs.standardAppearance = saleTabsStyle
+        saleTabs.scrollEdgeAppearance = saleTabsStyle
+        saleTabs.widthAnchor.constraint(equalToConstant: 300).isActive = true
+
+        return [
+            overRow("100. Solid text box 18pt over a photo. Expect no result", labeled(diaryLabel, diaryCard)),
+            overRow("101. Text box 18pt at full opacity. Expect no result", labeled(shoppingLabel, shopping)),
+            overRow("102. Solid text field 18pt over a photo. Expect no result", labeled(displayNameLabel, displayNameCard)),
+            overRow("103. Text field 18pt at full opacity. Expect no result", labeled(familyNameLabel, familyName)),
+            overRow("104. Solid placeholder 18pt over a photo. Expect no result", labeled(townLabel, townCard)),
+            overRow("105. Placeholder 18pt at full opacity. Expect no result", labeled(companyLabel, company)),
+            overRow("106. Solid password hint 18pt over a photo. Expect no result", labeled(passwordLabel, passwordCard)),
+            overRow("107. Password hint 18pt at full opacity. Expect no result", labeled(oldPasswordLabel, oldPassword)),
+            overRow("108. Solid search text 18pt over a photo. Expect no result", bookSearchCard),
+            overRow("109. Search text 18pt at full opacity. Expect no result", songSearch),
+            overRow("110. Solid search hint 18pt over a photo. Expect no result", museumSearchCard),
+            overRow("111. Search hint 18pt at full opacity. Expect no result", trainSearch),
+            overRow("112. Solid search scopes 14pt bold over a photo. Expect no result", paintingSearchCard),
+            overRow("113. Search scopes 14pt bold at full opacity. Expect no result", concertSearch),
+            overRow("114. Solid link in text 18pt over a photo. Expect no result", floorPlanCard),
+            overRow("115. Link in text 18pt at full opacity. Expect no result", busTimes),
+            overRow("116. Solid link 18pt over a photo. Expect no result", galleryCard),
+            overRow("117. Link 18pt at full opacity. Expect no result", mistake),
+            overRow("118. Solid colored word 18pt over a photo. Expect no result", nextShowCard),
+            overRow("119. Colored word 18pt at full opacity. Expect no result", orderStatus),
+            overRow("120. Solid button 18pt over a photo. Expect no result", quizCard),
+            overRow("121. Button 18pt at full opacity. Expect no result", askLater),
+            overRow("122. Solid filled button 18pt over a photo. Expect no result", bookingCard),
+            overRow("123. Filled button 18pt at full opacity. Expect no result", gift),
+            overRow("124. Solid menu button 18pt over a photo. Expect no result", languageCard),
+            overRow("125. Menu button 18pt at full opacity. Expect no result", shirtSize),
+            overRow("126. Solid button subtitle 18pt over a photo. Expect no result", familyTicketCard),
+            overRow("127. Button subtitle 18pt at full opacity. Expect no result", yearTicket),
+            overRow("128. Solid segments 14pt bold over a photo. Expect no result", seasonCard),
+            overRow("129. Segments 14pt bold at full opacity. Expect no result", floor),
+            overRow("130. Solid picker wheel 18pt over a photo. Expect no result", labeled(hallLabel, hallCard)),
+            overRow("131. Picker wheel 18pt at full opacity. Expect no result", labeled(entranceLabel, entrance)),
+            overRow("132. Solid tab bar item 14pt bold over a photo. Expect no result", artTabsCard),
+            overRow("133. Tab bar item 14pt bold at full opacity. Expect no result", shopTabs),
+            overRow("134. Solid bar title 18pt over a photo. Expect no result", paintingsBarCard),
+            overRow("135. Bar title 18pt at full opacity. Expect no result", sculpturesBar),
+            overRow("136. Solid large bar title 34pt over a photo. Expect no result", exhibitionsBarCard),
+            overRow("137. Large bar title 34pt at full opacity. Expect no result", workshopsBar),
+            overRow("138. Solid toolbar button 18pt over a photo. Expect no result", editBarCard),
+            overRow("139. Toolbar button 18pt at full opacity. Expect no result", sortingBar),
+            overRow("140. Solid table row 18pt over a photo. Expect no result. 141. Solid table header 18pt over a photo. Expect no result", parisTable),
+            overRow("142. Table row 18pt at full opacity. Expect no result. 143. Table header 18pt at full opacity. Expect no result", kyotoTable),
+            overRow("144. Solid collection cell 18pt over a photo. Expect no result", libraryCards),
+            overRow("145. Collection cell 18pt at full opacity. Expect no result", cinemaVouchers),
+            overRow("146. Solid empty state 18pt over a photo. Expect no result", noPhotosCard),
+            overRow("147. Empty state 18pt at full opacity. Expect no result", noSongs),
+            overRow("148. Tab badge 14pt bold at full opacity. Expect no result", saleTabs)
+        ]
+    }
+
     /// Puts a view in front of another one, such as a text in front of a photo.
     private func inFront(_ front: UIView, of back: UIView, inset: CGFloat = 12) -> UIView {
         let card = UIView()
@@ -1615,6 +2679,150 @@ extension OpacitySource: UICollectionViewDataSource {
         var content = UIListContentConfiguration.cell()
         content.text = "Hotel voucher"
         content.textProperties.font = .systemFont(ofSize: 17, weight: .regular)
+        content.textProperties.color = .white
+        cell.contentConfiguration = content
+        var background = UIBackgroundConfiguration.clear()
+        background.backgroundColor = UIColor(hex: "#1C1C1E").withAlphaComponent(1)
+        cell.backgroundConfiguration = background
+        return cell
+    }
+}
+
+// MARK: - BB40014: the picker wheel, the table, and the collection
+
+/// Gives the picker wheel, the table, and the collection of BB40014 their content.
+/// The view controller does it for rows 130, 140, 141, and 144.
+private final class LargePhotoSource: NSObject {}
+
+extension LargePhotoSource: UIPickerViewDataSource, UIPickerViewDelegate {
+    func numberOfComponents(in pickerView: UIPickerView) -> Int { 1 }
+
+    func pickerView(_ pickerView: UIPickerView, numberOfRowsInComponent component: Int) -> Int { 1 }
+
+    func pickerView(_ pickerView: UIPickerView, viewForRow row: Int, forComponent component: Int, reusing view: UIView?) -> UIView {
+        let choice = UILabel().srcLine()
+        choice.text = "Concert hall"
+        choice.font = .systemFont(ofSize: 18, weight: .regular)
+        choice.textColor = UIColor(hex: "#1C1C1E")
+        choice.textAlignment = .center
+        return choice
+    }
+}
+
+extension LargePhotoSource: UITableViewDataSource, UITableViewDelegate {
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int { 1 }
+
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        // 140. Expect no result. A row of a table.
+        let cell = UITableViewCell(style: .default, reuseIdentifier: nil).srcLine()
+        var content = cell.defaultContentConfiguration()
+        content.text = "Paris in spring"
+        content.textProperties.font = .systemFont(ofSize: 18, weight: .regular)
+        content.textProperties.color = UIColor(hex: "#1C1C1E")
+        cell.contentConfiguration = content
+        cell.backgroundColor = UIColor(hex: "#FFFFFF")
+        return cell
+    }
+
+    func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
+        // 141. Expect no result. The header above the rows.
+        let header = UITableViewHeaderFooterView(reuseIdentifier: nil).srcLine()
+        var content = header.defaultContentConfiguration()
+        content.text = "City breaks"
+        content.textProperties.font = .systemFont(ofSize: 18, weight: .regular)
+        content.textProperties.color = UIColor(hex: "#1C1C1E")
+        header.contentConfiguration = content
+        var background = UIBackgroundConfiguration.clear()
+        background.backgroundColor = UIColor(hex: "#FFFFFF")
+        header.backgroundConfiguration = background
+        header.accessibilityTraits.insert(.header)
+        return header
+    }
+
+    func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat { 50 }
+}
+
+extension LargePhotoSource: UICollectionViewDataSource {
+    func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int { 1 }
+
+    func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
+        // 144. Expect no result. A cell of a collection view.
+        let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "cell", for: indexPath).srcLine()
+        var content = UIListContentConfiguration.cell()
+        content.text = "Library card"
+        content.textProperties.font = .systemFont(ofSize: 18, weight: .regular)
+        content.textProperties.color = UIColor(hex: "#1C1C1E")
+        cell.contentConfiguration = content
+        var background = UIBackgroundConfiguration.clear()
+        background.backgroundColor = UIColor(hex: "#FFFFFF")
+        cell.backgroundConfiguration = background
+        return cell
+    }
+}
+
+// MARK: - BB40016: the picker wheel, the table, and the collection
+
+/// Gives the picker wheel, the table, and the collection of BB40016 their content.
+/// The view controller does it for rows 131, 142, 143, and 145.
+private final class LargeOpacitySource: NSObject {}
+
+extension LargeOpacitySource: UIPickerViewDataSource, UIPickerViewDelegate {
+    func numberOfComponents(in pickerView: UIPickerView) -> Int { 1 }
+
+    func pickerView(_ pickerView: UIPickerView, numberOfRowsInComponent component: Int) -> Int { 1 }
+
+    func pickerView(_ pickerView: UIPickerView, viewForRow row: Int, forComponent component: Int, reusing view: UIView?) -> UIView {
+        let choice = UILabel().srcLine()
+        choice.text = "North gate"
+        choice.font = .systemFont(ofSize: 18, weight: .regular)
+        choice.textColor = UIColor(hex: "#3D3D3D").withAlphaComponent(1)
+        choice.textAlignment = .center
+        return choice
+    }
+}
+
+extension LargeOpacitySource: UITableViewDataSource, UITableViewDelegate {
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int { 1 }
+
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        // 142. Expect no result. A row of a table.
+        let cell = UITableViewCell(style: .default, reuseIdentifier: nil).srcLine()
+        var content = cell.defaultContentConfiguration()
+        content.text = "Kyoto in summer"
+        content.textProperties.font = .systemFont(ofSize: 18, weight: .regular)
+        content.textProperties.color = .white
+        cell.contentConfiguration = content
+        cell.backgroundColor = UIColor(hex: "#1C1C1E").withAlphaComponent(1)
+        return cell
+    }
+
+    func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
+        // 143. Expect no result. The header above the rows.
+        let header = UITableViewHeaderFooterView(reuseIdentifier: nil).srcLine()
+        var content = header.defaultContentConfiguration()
+        content.text = "Train trips"
+        content.textProperties.font = .systemFont(ofSize: 18, weight: .regular)
+        content.textProperties.color = UIColor(hex: "#3D3D3D").withAlphaComponent(1)
+        header.contentConfiguration = content
+        var background = UIBackgroundConfiguration.clear()
+        background.backgroundColor = UIColor(hex: "#FFFFFF")
+        header.backgroundConfiguration = background
+        header.accessibilityTraits.insert(.header)
+        return header
+    }
+
+    func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat { 50 }
+}
+
+extension LargeOpacitySource: UICollectionViewDataSource {
+    func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int { 1 }
+
+    func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
+        // 145. Expect no result. A cell of a collection view.
+        let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "cell", for: indexPath).srcLine()
+        var content = UIListContentConfiguration.cell()
+        content.text = "Cinema voucher"
+        content.textProperties.font = .systemFont(ofSize: 18, weight: .regular)
         content.textProperties.color = .white
         cell.contentConfiguration = content
         var background = UIBackgroundConfiguration.clear()

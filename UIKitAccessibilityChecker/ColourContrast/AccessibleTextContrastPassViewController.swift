@@ -138,10 +138,65 @@ import UIKit
 ///   79. Search scopes 13pt              #020202 on #EBEBEB, 17.40:1     expect no result
 ///   80. Collection cell 17pt            #000000 on #FFFFFF, 21.00:1     expect no result
 ///   81. Empty state 15pt                #000000 on #FFFFFF, 21.00:1     expect no result
+///
+/// TEXT THAT PASSES: BB40022 and BB40024, rows 11 to 110.
+///
+/// BB40022 (large text) and BB40024 (standard text) say that the contrast is sufficient. They
+/// are passed checks, not problems. Large text is at least 18pt, or at least 14pt and bold, and
+/// needs 3:1. Standard text needs 4.5:1.
+///
+/// The XCTest library and the overlay number these two checks BB40522 and BB40524.
+///
+/// Rows 11 to 81 test these two IDs as well. In the lists above, "no result" is about the other
+/// IDs. Expect BB40022 for rows 13, 14, 16, 17, 22, 24, 26, 29, 34, 35, 43, 44, 46, 56, 57, 62,
+/// 64, 66, 69, 74, and 75. Expect no result for rows 52 to 54: an icon, a line, and a button
+/// that nobody can use. Expect BB40024 for all others.
+///
+/// Every visible text below passes. A product must tell the two sizes apart to choose the right
+/// ID.
+///
+/// Rows 82 to 92 set the size in different ways. Rows 93 to 110 show each component in the size
+/// that it doesn't have in rows 15 to 41. The picker wheel and the large bar title aren't
+/// there, because their text is always large.
+///
+/// Each row tests one text. The others, such as the caption, the label of a field, the dark
+/// message of an empty screen, or the tab that isn't chosen, pass and aren't part of the test.
+///
+/// Rows for BB40022 and BB40024 (29 new):
+///   82. Text 17pt                 #767676 on #FFFFFF, 4.54:1    expect BB40024
+///   83. Text 18pt                 #949494 on #FFFFFF, 3.03:1    expect BB40022
+///   84. Text 13pt bold            #767676 on #FFFFFF, 4.54:1    expect BB40024
+///   85. Text 14pt bold            #949494 on #FFFFFF, 3.03:1    expect BB40022
+///   86. Text 14pt heavy           #949494 on #FFFFFF, 3.03:1    expect BB40022
+///   87. Body style 17pt           #767676 on #FFFFFF, 4.54:1    expect BB40024
+///   88. Title style 28pt          #949494 on #FFFFFF, 3.03:1    expect BB40022
+///   89. Custom font 18pt          #949494 on #FFFFFF, 3.03:1    expect BB40022
+///   90. Light on dark 17pt        #8E8E93 on #1C1C1E, 5.22:1    expect BB40024
+///   91. Light on dark 24pt        #6C6C70 on #1C1C1E, 3.25:1    expect BB40022
+///   92. Invisible text 17pt                                     expect no result
+///   93. Placeholder 24pt          #595959 on #FFFFFF, 7.00:1    expect BB40022
+///   94. Password hint 24pt        #595959 on #FFFFFF, 7.00:1    expect BB40022
+///   95. Search text 20pt          #595959 on #FFFFFF, 7.00:1    expect BB40022
+///   96. Search hint 20pt          #595959 on #FFFFFF, 7.00:1    expect BB40022
+///   97. Link in text 24pt         #595959 on #FFFFFF, 7.00:1    expect BB40022
+///   98. Link 17pt                 #595959 on #FFFFFF, 7.00:1    expect BB40024
+///   99. Menu button 20pt bold     #595959 on #FFFFFF, 7.00:1    expect BB40022
+///   100. Button subtitle 18pt      #595959 on #FFFFFF, 7.00:1    expect BB40022
+///   101. Segments 14pt bold        #595959 on #FFFFFF, 7.00:1    expect BB40022
+///   102. Search scopes 14pt bold   #595959 on #E6E6E6, 5.61:1    expect BB40022
+///   103. Tab bar item 14pt bold    #1C1C1E on #EBEBEB, 14.27:1   expect BB40022
+///   104. Tab badge 14pt bold       #FFFFFF on #0B5FA5, 6.57:1    expect BB40022
+///   105. Bar title 20pt bold       #595959 on #FFFFFF, 7.00:1    expect BB40022
+///   106. Toolbar button 20pt bold  #1C1C1E on #FFFFFF, 17.01:1   expect BB40022
+///   107. Table row 24pt            #595959 on #FFFFFF, 7.00:1    expect BB40022
+///   108. Table header 13pt         #595959 on #FFFFFF, 7.00:1    expect BB40024
+///   109. Collection cell 24pt      #595959 on #FFFFFF, 7.00:1    expect BB40022
+///   110. Empty state 22pt bold     #595959 on #FFFFFF, 7.00:1    expect BB40022
 final class AccessibleTextContrastPassViewController: UIViewController {
 
     private let contentStack = UIStackView()
     private let manualCheckSource = ManualCheckSource()
+    private let sizeSource = SizeSource()
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -325,6 +380,12 @@ final class AccessibleTextContrastPassViewController: UIViewController {
         manualChecks.backgroundColor = .systemBackground
         contentStack.addArrangedSubview(manualChecks)
         manualChecks.widthAnchor.constraint(equalTo: contentStack.widthAnchor).isActive = true
+
+        // Rows 82 to 110 have fixed colors, like rows 1 to 41.
+        for row in sizeTextRows() + sizeComponentRows() {
+            row.overrideUserInterfaceStyle = .light
+            contentStack.addArrangedSubview(row)
+        }
 
         let scrollView = UIScrollView()
         scrollView.translatesAutoresizingMaskIntoConstraints = false
@@ -1289,6 +1350,386 @@ final class AccessibleTextContrastPassViewController: UIViewController {
         ]
     }
 
+    // MARK: - BB40022 and BB40024: text that passes
+
+    private func sizeTextRows() -> [UIView] {
+        // 82. Expect BB40024. Standard text needs 4.5:1.
+        let poolHours = UILabel().srcLine()
+        poolHours.text = "The pool closes at ten"
+        poolHours.font = .systemFont(ofSize: 17, weight: .regular)
+        poolHours.textColor = UIColor(hex: "#767676")
+        poolHours.backgroundColor = UIColor(hex: "#FFFFFF")
+
+        // 83. Expect BB40022. From 18pt, text is large and needs only 3:1.
+        let timetable = UILabel().srcLine()
+        timetable.text = "Class timetable"
+        timetable.font = .systemFont(ofSize: 18, weight: .regular)
+        timetable.textColor = UIColor(hex: "#949494")
+        timetable.backgroundColor = UIColor(hex: "#FFFFFF")
+
+        // 84. Expect BB40024. Bold text is large from 14pt. This is one point smaller.
+        let towels = UILabel().srcLine()
+        towels.text = "Towels are free"
+        towels.font = .systemFont(ofSize: 13, weight: .bold)
+        towels.textColor = UIColor(hex: "#767676")
+        towels.backgroundColor = UIColor(hex: "#FFFFFF")
+
+        // 85. Expect BB40022. The smallest bold text that is large.
+        let holidays = UILabel().srcLine()
+        holidays.text = "Open on holidays"
+        holidays.font = .systemFont(ofSize: 14, weight: .bold)
+        holidays.textColor = UIColor(hex: "#949494")
+        holidays.backgroundColor = UIColor(hex: "#FFFFFF")
+
+        // 86. Expect BB40022. Heavy is bolder than bold, so 14pt is large text.
+        let beginners = UILabel().srcLine()
+        beginners.text = "Beginners are welcome"
+        beginners.font = .systemFont(ofSize: 14, weight: .heavy)
+        beginners.textColor = UIColor(hex: "#949494")
+        beginners.backgroundColor = UIColor(hex: "#FFFFFF")
+
+        // 87. Expect BB40024. The size comes from a text style.
+        let mat = UILabel().srcLine()
+        mat.text = "Bring your own mat"
+        mat.font = .preferredFont(forTextStyle: .body)
+        mat.textColor = UIColor(hex: "#767676")
+        mat.backgroundColor = UIColor(hex: "#FFFFFF")
+
+        // 88. Expect BB40022. The size comes from a text style.
+        let winterCourse = UILabel().srcLine()
+        winterCourse.text = "Winter course"
+        winterCourse.font = .preferredFont(forTextStyle: .title1)
+        winterCourse.textColor = UIColor(hex: "#949494")
+        winterCourse.backgroundColor = UIColor(hex: "#FFFFFF")
+
+        // 89. Expect BB40022. A font from its name and size.
+        let swim = UILabel().srcLine()
+        swim.text = "Swim with us"
+        swim.font = UIFont(name: "Georgia", size: 18)
+        swim.textColor = UIColor(hex: "#949494")
+        swim.backgroundColor = UIColor(hex: "#FFFFFF")
+
+        // 90. Expect BB40024. The background is darker than the text.
+        let lightsOff = UILabel().srcLine()
+        lightsOff.text = "Lights go off at eleven"
+        lightsOff.font = .systemFont(ofSize: 17, weight: .regular)
+        lightsOff.textColor = UIColor(hex: "#8E8E93")
+        lightsOff.backgroundColor = UIColor(hex: "#1C1C1E")
+
+        // 91. Expect BB40022. The background is darker than the text.
+        let nightSession = UILabel().srcLine()
+        nightSession.text = "Night session"
+        nightSession.font = .systemFont(ofSize: 24, weight: .regular)
+        nightSession.textColor = UIColor(hex: "#6C6C70")
+        nightSession.backgroundColor = UIColor(hex: "#1C1C1E")
+
+        // 92. Expect no result. Nobody can see this text, so there is nothing to pass.
+        let updated = UILabel().srcLine()
+        updated.text = "Updated by the coach"
+        updated.font = .systemFont(ofSize: 17, weight: .regular)
+        updated.textColor = UIColor(hex: "#595959")
+        updated.backgroundColor = UIColor(hex: "#FFFFFF")
+        updated.alpha = 0
+
+        return [
+            row("82. Text 17pt. Expect BB40024", poolHours),
+            row("83. Text 18pt. Expect BB40022", timetable),
+            row("84. Text 13pt bold. Expect BB40024", towels),
+            row("85. Text 14pt bold. Expect BB40022", holidays),
+            row("86. Text 14pt heavy. Expect BB40022", beginners),
+            row("87. Body style 17pt. Expect BB40024", mat),
+            row("88. Title style 28pt. Expect BB40022", winterCourse),
+            row("89. Custom font 18pt. Expect BB40022", swim),
+            row("90. Light on dark 17pt. Expect BB40024", lightsOff),
+            row("91. Light on dark 24pt. Expect BB40022", nightSession),
+            row("92. Invisible text 17pt. Expect no result", updated)
+        ]
+    }
+
+    // MARK: - BB40022 and BB40024: the other components that show text
+
+    private func sizeComponentRows() -> [UIView] {
+        // 93. Expect BB40022. The hint of an empty field takes the size of the field.
+        let firstNameLabel = fieldLabel("First name")
+        let firstName = UITextField().srcLine()
+        firstName.borderStyle = .roundedRect
+        firstName.font = .systemFont(ofSize: 24, weight: .regular)
+        firstName.textColor = UIColor(hex: "#3D3D3D")
+        firstName.backgroundColor = UIColor(hex: "#FFFFFF")
+        firstName.attributedPlaceholder = NSAttributedString(
+            string: "As on your card",
+            attributes: [.foregroundColor: UIColor(hex: "#595959")]
+        )
+        firstName.textContentType = .givenName
+        firstName.accessibilityLabel = "First name"
+        firstName.widthAnchor.constraint(equalToConstant: 300).isActive = true
+
+        // 94. Expect BB40022. The hint of a password field.
+        let clubPasswordLabel = fieldLabel("Club password")
+        let clubPassword = UITextField().srcLine()
+        clubPassword.borderStyle = .roundedRect
+        clubPassword.isSecureTextEntry = true
+        clubPassword.font = .systemFont(ofSize: 24, weight: .regular)
+        clubPassword.textColor = UIColor(hex: "#3D3D3D")
+        clubPassword.backgroundColor = UIColor(hex: "#FFFFFF")
+        clubPassword.attributedPlaceholder = NSAttributedString(
+            string: "Your password",
+            attributes: [.foregroundColor: UIColor(hex: "#595959")]
+        )
+        clubPassword.textContentType = .password
+        clubPassword.accessibilityLabel = "Club password"
+        clubPassword.widthAnchor.constraint(equalToConstant: 300).isActive = true
+
+        // 95. Expect BB40022. The search text. The bar's own field draws it.
+        let classSearch = UISearchBar().srcLine()
+        classSearch.searchBarStyle = .minimal
+        classSearch.searchTextField.font = .systemFont(ofSize: 20, weight: .regular)
+        classSearch.searchTextField.backgroundColor = UIColor(hex: "#FFFFFF")
+        classSearch.searchTextField.textColor = UIColor(hex: "#595959")
+        classSearch.text = "Yoga for two"
+        classSearch.searchTextField.accessibilityLabel = "Search classes"
+        classSearch.widthAnchor.constraint(equalToConstant: 300).isActive = true
+
+        // 96. Expect BB40022. The hint of an empty search bar.
+        let coachSearch = UISearchBar().srcLine()
+        coachSearch.searchBarStyle = .minimal
+        coachSearch.searchTextField.font = .systemFont(ofSize: 20, weight: .regular)
+        coachSearch.searchTextField.backgroundColor = UIColor(hex: "#FFFFFF")
+        coachSearch.searchTextField.attributedPlaceholder = NSAttributedString(
+            string: "Search coaches",
+            attributes: [.foregroundColor: UIColor(hex: "#595959")]
+        )
+        coachSearch.searchTextField.accessibilityLabel = "Search coaches"
+        coachSearch.widthAnchor.constraint(equalToConstant: 300).isActive = true
+
+        // 97. Expect BB40022. Only the link has this color. The rest of the sentence is dark.
+        let rulesText = NSMutableAttributedString(
+            string: "See the house rules first.",
+            attributes: [.font: UIFont.systemFont(ofSize: 24, weight: .regular), .foregroundColor: UIColor(hex: "#3D3D3D")]
+        )
+        rulesText.addAttribute(.link, value: "https://example.com/rules", range: NSRange(location: 8, length: 11))
+        let houseRules = UITextView().srcLine()
+        houseRules.isScrollEnabled = false
+        houseRules.isEditable = false
+        houseRules.backgroundColor = UIColor(hex: "#FFFFFF")
+        houseRules.attributedText = rulesText
+        houseRules.linkTextAttributes = [
+            .foregroundColor: UIColor(hex: "#595959"),
+            .underlineStyle: NSUnderlineStyle.single.rawValue
+        ]
+        houseRules.widthAnchor.constraint(equalToConstant: 320).isActive = true
+
+        // 98. Expect BB40024. A link on its own, in standard text.
+        let findClub = UIButton(type: .custom).srcLine()
+        findClub.setTitle("Find a club near you", for: .normal)
+        findClub.setTitleColor(UIColor(hex: "#595959"), for: .normal)
+        findClub.titleLabel?.font = .systemFont(ofSize: 17, weight: .regular)
+        findClub.backgroundColor = UIColor(hex: "#FFFFFF")
+        findClub.accessibilityTraits = .link
+
+        // 99. Expect BB40022. A button that opens a menu.
+        let level = UIButton(type: .custom).srcLine()
+        level.setTitle("Choose a level", for: .normal)
+        level.setTitleColor(UIColor(hex: "#595959"), for: .normal)
+        level.titleLabel?.font = .systemFont(ofSize: 20, weight: .bold)
+        level.backgroundColor = UIColor(hex: "#FFFFFF")
+        level.menu = UIMenu(children: [
+            UIAction(title: "Easy") { _ in },
+            UIAction(title: "Hard") { _ in }
+        ])
+        level.showsMenuAsPrimaryAction = true
+
+        // 100. Expect BB40022. The second line of a button. Its title is dark.
+        var dayPassStyle = UIButton.Configuration.plain()
+        dayPassStyle.attributedTitle = AttributedString(
+            "Day pass",
+            attributes: AttributeContainer([
+                .font: UIFont.systemFont(ofSize: 20, weight: .regular),
+                .foregroundColor: UIColor(hex: "#3D3D3D")
+            ])
+        )
+        dayPassStyle.attributedSubtitle = AttributedString(
+            "Valid until midnight",
+            attributes: AttributeContainer([
+                .font: UIFont.systemFont(ofSize: 18, weight: .regular),
+                .foregroundColor: UIColor(hex: "#595959")
+            ])
+        )
+        dayPassStyle.background.backgroundColor = UIColor(hex: "#FFFFFF")
+        let dayPass = UIButton(configuration: dayPassStyle).srcLine()
+
+        // 101. Expect BB40022. The titles of a segmented control, on a white track.
+        let duration = UISegmentedControl(items: ["Short", "Long"]).srcLine()
+        let durationText: [NSAttributedString.Key: Any] = [
+            .foregroundColor: UIColor(hex: "#595959"),
+            .font: UIFont.systemFont(ofSize: 14, weight: .bold)
+        ]
+        duration.setTitleTextAttributes(durationText, for: .normal)
+        duration.setTitleTextAttributes(durationText, for: .selected)
+        duration.setBackgroundImage(UIImage(), for: .normal, barMetrics: .default)
+        duration.backgroundColor = UIColor(hex: "#FFFFFF")
+        duration.selectedSegmentIndex = 0
+        duration.heightAnchor.constraint(greaterThanOrEqualToConstant: 44).isActive = true
+        duration.widthAnchor.constraint(equalToConstant: 200).isActive = true
+
+        // 102. Expect BB40022. The scope buttons below a search bar.
+        let kindSearch = UISearchBar().srcLine()
+        kindSearch.searchBarStyle = .minimal
+        kindSearch.searchTextField.textColor = UIColor(hex: "#3D3D3D")
+        kindSearch.searchTextField.backgroundColor = UIColor(hex: "#FFFFFF")
+        kindSearch.text = "Rowing"
+        kindSearch.searchTextField.accessibilityLabel = "Search by kind"
+        kindSearch.scopeButtonTitles = ["Courses", "Trainers"]
+        kindSearch.showsScopeBar = true
+        for state in [UIControl.State.normal, .selected] {
+            kindSearch.setScopeBarButtonTitleTextAttributes([
+                .foregroundColor: UIColor(hex: "#595959"),
+                .font: UIFont.systemFont(ofSize: 14, weight: .bold)
+            ], for: state)
+        }
+        kindSearch.widthAnchor.constraint(equalToConstant: 300).isActive = true
+
+        // 103. Expect BB40022. The chosen tab. iOS draws the title of the other tab in a color of
+        // its own.
+        let trainingTabsStyle = UITabBarAppearance()
+        trainingTabsStyle.configureWithOpaqueBackground()
+        trainingTabsStyle.backgroundColor = UIColor(hex: "#FFFFFF")
+        for item in [trainingTabsStyle.stackedLayoutAppearance, trainingTabsStyle.inlineLayoutAppearance, trainingTabsStyle.compactInlineLayoutAppearance] {
+            item.normal.titleTextAttributes = [
+                .foregroundColor: UIColor(hex: "#1C1C1E"),
+                .font: UIFont.systemFont(ofSize: 14, weight: .bold)
+            ]
+            item.selected.titleTextAttributes = [
+                .foregroundColor: UIColor(hex: "#1C1C1E"),
+                .font: UIFont.systemFont(ofSize: 14, weight: .bold)
+            ]
+        }
+        let trainingTabs = UITabBar().srcLine()
+        trainingTabs.items = [
+            UITabBarItem(title: "Train", image: UIImage(systemName: "figure.run"), tag: 0),
+            UITabBarItem(title: "Relax", image: UIImage(systemName: "leaf"), tag: 1)
+        ]
+        trainingTabs.selectedItem = trainingTabs.items?.first
+        trainingTabs.standardAppearance = trainingTabsStyle
+        trainingTabs.scrollEdgeAppearance = trainingTabsStyle
+        trainingTabs.widthAnchor.constraint(equalToConstant: 300).isActive = true
+
+        // 104. Expect BB40022. The badge on a tab.
+        let clubTabsStyle = UITabBarAppearance()
+        clubTabsStyle.configureWithOpaqueBackground()
+        clubTabsStyle.backgroundColor = UIColor(hex: "#FFFFFF")
+        for item in [clubTabsStyle.stackedLayoutAppearance, clubTabsStyle.inlineLayoutAppearance, clubTabsStyle.compactInlineLayoutAppearance] {
+            for state in [item.normal, item.selected] {
+                state.badgeBackgroundColor = UIColor(hex: "#0B5FA5")
+                state.badgeTextAttributes = [
+                    .foregroundColor: UIColor(hex: "#FFFFFF"),
+                    .font: UIFont.systemFont(ofSize: 14, weight: .bold)
+                ]
+                state.titleTextAttributes = [.foregroundColor: UIColor(hex: "#1C1C1E")]
+            }
+        }
+        let clubTabs = UITabBar().srcLine()
+        clubTabs.items = [
+            UITabBarItem(title: "Plans", image: UIImage(systemName: "calendar"), tag: 0),
+            UITabBarItem(title: "Club", image: UIImage(systemName: "building"), tag: 1)
+        ]
+        clubTabs.items?.first?.badgeValue = "Hot"
+        clubTabs.selectedItem = clubTabs.items?.last
+        clubTabs.standardAppearance = clubTabsStyle
+        clubTabs.scrollEdgeAppearance = clubTabsStyle
+        clubTabs.widthAnchor.constraint(equalToConstant: 300).isActive = true
+
+        // 105. Expect BB40022. The title of a navigation bar.
+        let planBarStyle = UINavigationBarAppearance()
+        planBarStyle.configureWithOpaqueBackground()
+        planBarStyle.backgroundColor = UIColor(hex: "#FFFFFF")
+        planBarStyle.titleTextAttributes = [
+            .foregroundColor: UIColor(hex: "#595959"),
+            .font: UIFont.systemFont(ofSize: 20, weight: .bold)
+        ]
+        let planBar = UINavigationBar().srcLine()
+        planBar.standardAppearance = planBarStyle
+        planBar.scrollEdgeAppearance = planBarStyle
+        planBar.items = [UINavigationItem(title: "Training plan")]
+        planBar.widthAnchor.constraint(equalToConstant: 300).isActive = true
+
+        // 106. Expect BB40022. A text button in a toolbar. iOS lightens a pure gray here, so this
+        // one is slightly blue.
+        let pause = UIBarButtonItem(title: "Pause", style: .plain, target: nil, action: nil)
+        for state in [UIControl.State.normal, .highlighted] {
+            pause.setTitleTextAttributes([
+                .foregroundColor: UIColor(hex: "#1C1C1E"),
+                .font: UIFont.systemFont(ofSize: 20, weight: .bold)
+            ], for: state)
+        }
+        let pauseBarStyle = UIToolbarAppearance()
+        pauseBarStyle.configureWithOpaqueBackground()
+        pauseBarStyle.backgroundColor = UIColor(hex: "#FFFFFF")
+        let pauseBar = UIToolbar(frame: CGRect(x: 0, y: 0, width: 300, height: 44)).srcLine()
+        pauseBar.standardAppearance = pauseBarStyle
+        pauseBar.scrollEdgeAppearance = pauseBarStyle
+        pauseBar.items = [pause]
+        pauseBar.widthAnchor.constraint(equalToConstant: 300).isActive = true
+
+        // 107. Expect BB40022. A row of a table.
+        // 108. Expect BB40024. The header above it. Both are in the class at the end of this file.
+        let workouts = UITableView(frame: .zero, style: .plain).srcLine()
+        workouts.dataSource = sizeSource
+        workouts.delegate = sizeSource
+        workouts.isScrollEnabled = false
+        workouts.backgroundColor = UIColor(hex: "#FFFFFF")
+        workouts.heightAnchor.constraint(equalToConstant: 120).isActive = true
+        workouts.widthAnchor.constraint(equalToConstant: 300).isActive = true
+
+        // 109. Expect BB40022. A cell of a collection view. It is in the class at the end of this
+        // file.
+        var sportsStyle = UICollectionLayoutListConfiguration(appearance: .plain)
+        sportsStyle.backgroundColor = UIColor(hex: "#FFFFFF")
+        let sports = UICollectionView(
+            frame: .zero,
+            collectionViewLayout: UICollectionViewCompositionalLayout.list(using: sportsStyle)
+        ).srcLine()
+        sports.register(UICollectionViewListCell.self, forCellWithReuseIdentifier: "sport")
+        sports.dataSource = sizeSource
+        sports.isScrollEnabled = false
+        sports.backgroundColor = UIColor(hex: "#FFFFFF")
+        sports.heightAnchor.constraint(equalToConstant: 64).isActive = true
+        sports.widthAnchor.constraint(equalToConstant: 300).isActive = true
+
+        // 110. Expect BB40022. The title of an empty screen. Its message is dark.
+        var noWorkoutsStyle = UIContentUnavailableConfiguration.empty()
+        noWorkoutsStyle.text = "No workouts yet"
+        noWorkoutsStyle.textProperties.font = .systemFont(ofSize: 22, weight: .bold)
+        noWorkoutsStyle.textProperties.color = UIColor(hex: "#595959")
+        noWorkoutsStyle.secondaryText = "Your workouts appear here"
+        noWorkoutsStyle.secondaryTextProperties.font = .systemFont(ofSize: 15, weight: .regular)
+        noWorkoutsStyle.secondaryTextProperties.color = UIColor(hex: "#3D3D3D")
+        noWorkoutsStyle.background.backgroundColor = UIColor(hex: "#FFFFFF")
+        let noWorkouts = UIContentUnavailableView(configuration: noWorkoutsStyle).srcLine()
+        noWorkouts.heightAnchor.constraint(equalToConstant: 110).isActive = true
+        noWorkouts.widthAnchor.constraint(equalToConstant: 300).isActive = true
+
+        return [
+            row("93. Placeholder 24pt. Expect BB40022", labeled(firstNameLabel, firstName)),
+            row("94. Password hint 24pt. Expect BB40022", labeled(clubPasswordLabel, clubPassword)),
+            row("95. Search text 20pt. Expect BB40022", classSearch),
+            row("96. Search hint 20pt. Expect BB40022", coachSearch),
+            row("97. Link in text 24pt. Expect BB40022", houseRules),
+            row("98. Link 17pt. Expect BB40024", findClub),
+            row("99. Menu button 20pt bold. Expect BB40022", level),
+            row("100. Button subtitle 18pt. Expect BB40022", dayPass),
+            row("101. Segments 14pt bold. Expect BB40022", duration),
+            row("102. Search scopes 14pt bold. Expect BB40022", kindSearch),
+            row("103. Tab bar item 14pt bold. Expect BB40022", trainingTabs),
+            row("104. Tab badge 14pt bold. Expect BB40022", clubTabs),
+            row("105. Bar title 20pt bold. Expect BB40022", planBar),
+            row("106. Toolbar button 20pt bold. Expect BB40022", pauseBar),
+            row("107. Table row 24pt. Expect BB40022. 108. Table header 13pt. Expect BB40024", workouts),
+            row("109. Collection cell 24pt. Expect BB40022", sports),
+            row("110. Empty state 22pt bold. Expect BB40022", noWorkouts)
+        ]
+    }
+
     /// The small label above a field. It follows dark mode, as the page behind it does.
     private func fieldLabel(_ text: String) -> UILabel {
         let l = UILabel()
@@ -1507,6 +1948,56 @@ extension ManualCheckSource: UICollectionViewDataSource {
         content.textProperties.color = .label
         cell.contentConfiguration = content
         cell.backgroundColor = .systemBackground
+        return cell
+    }
+}
+
+// MARK: - The table and the collection of BB40022 and BB40024 (rows 107, 108, and 109)
+
+/// Gives the table and the collection of rows 107, 108, and 109 their content.
+private final class SizeSource: NSObject, UITableViewDataSource, UITableViewDelegate, UICollectionViewDataSource {
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int { 1 }
+
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        // 107. Expect BB40022. A row of a table.
+        let cell = UITableViewCell(style: .default, reuseIdentifier: nil).srcLine()
+        var content = cell.defaultContentConfiguration()
+        content.text = "Stretching"
+        content.textProperties.font = .systemFont(ofSize: 24, weight: .regular)
+        content.textProperties.color = UIColor(hex: "#595959")
+        cell.contentConfiguration = content
+        cell.backgroundColor = UIColor(hex: "#FFFFFF")
+        return cell
+    }
+
+    func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
+        // 108. Expect BB40024. The header above the row.
+        let header = UITableViewHeaderFooterView(reuseIdentifier: nil).srcLine()
+        var content = header.defaultContentConfiguration()
+        content.text = "Before you start"
+        content.textProperties.font = .systemFont(ofSize: 13, weight: .regular)
+        content.textProperties.color = UIColor(hex: "#595959")
+        header.contentConfiguration = content
+        var background = UIBackgroundConfiguration.clear()
+        background.backgroundColor = UIColor(hex: "#FFFFFF")
+        header.backgroundConfiguration = background
+        header.accessibilityTraits.insert(.header)
+        return header
+    }
+
+    func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat { 50 }
+
+    func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int { 1 }
+
+    func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
+        // 109. Expect BB40022. A cell of a collection view.
+        let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "sport", for: indexPath).srcLine()
+        var content = UIListContentConfiguration.cell()
+        content.text = "Table tennis"
+        content.textProperties.font = .systemFont(ofSize: 24, weight: .regular)
+        content.textProperties.color = UIColor(hex: "#595959")
+        cell.contentConfiguration = content
+        cell.backgroundColor = UIColor(hex: "#FFFFFF")
         return cell
     }
 }
